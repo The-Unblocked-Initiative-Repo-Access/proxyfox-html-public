@@ -43,4 +43,14 @@ jobs:
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add proxyfox.swbn update.json
           git commit -m "Build the IWA (${GITHUB_SHA::7})"
-          git push
+          # main can move between checkout and push (a production update that changes proxyfox.html
+          # triggers this run and merges meanwhile), which rejects the push as non-fast-forward. The
+          # bundle is built only from proxyfox.html, so rebasing it onto the latest main is safe.
+          for i in 1 2 3 4 5; do
+            if git push; then exit 0; fi
+            echo "push rejected; rebasing onto the latest main and retrying ($i)"
+            git fetch origin main
+            git rebase origin/main || { git rebase --abort; echo "::error::IWA bundle could not be rebased onto main"; exit 1; }
+            sleep $((RANDOM % 5 + 2))
+          done
+          echo "::error::could not push the IWA bundle after several retries"; exit 1
