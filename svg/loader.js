@@ -108,7 +108,10 @@ function race(queue, name, progress, range) {
 const RACE_AT_ONCE = 20;
 const RACE_TIMEOUT = 3000;
 const RELAY_STATS = 'proxyfox-svg-relay-stats';
+// Retried in the background after a day if it answered, a week if it didn't (each dead one is a red
+// "WebSocket connection failed" line in the console, which the browser writes itself).
 const RELAY_RETEST = 24 * 3600 * 1000;
+const RELAY_RETEST_DEAD = 7 * 24 * 3600 * 1000;
 function relayStats() {
   try { return JSON.parse(localStorage.getItem(RELAY_STATS) || '{}') || {}; } catch { return {}; }
 }
@@ -176,7 +179,7 @@ function fastestRelay(list) {
 }
 async function checkAllRelays() {
   const stats = relayStats(), now = Date.now();
-  const todo = relays().filter((u) => !stats[u] || now - (stats[u].at || 0) > RELAY_RETEST);
+  const todo = relays().filter((u) => { const st = stats[u]; return !st || now - (st.at || 0) > (st.ms >= 0 ? RELAY_RETEST : RELAY_RETEST_DEAD); });
   for (let i = 0; i < todo.length; i += 2) {
     const batch = await Promise.all(todo.slice(i, i + 2).map((u) => new Promise((r) => tryRelay(u, r))));
     saveRelayStats(Object.fromEntries(batch.map((r) => [r.relay, { ms: r.ms, at: Date.now() }])));
