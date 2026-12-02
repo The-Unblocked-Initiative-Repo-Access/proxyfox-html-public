@@ -15,75 +15,32 @@
 import { httpsGet } from './tls.js';
 
 const BASE = 'https://raw.githubusercontent.com/The-Unblocked-Initiative-Repo-Access/proxyfox-html-public/main/';
-// The relays, per web filter ({ "GoGuardian": [relays], ..., "Not sure": [...] }; an old plain list is
-// one filter). The person picks their filter (Choose your filter, the first time), and for each
-// request its relays are tried top to bottom, then the other filters': the next one only when one
-// refuses, fails or stops answering. Built in from wisps.json (svg/make-svg.mjs); once a download
-// worked, the repository's newest wisps.json is kept (localStorage) and used from the next open,
-// followed by the built-in relays it doesn't list. The chosen filter is kept under the name
-// Proxyfox reads too (proxyfox-filter), and the frame is named after it for a loader opened from a
-// file, so Proxyfox doesn't ask again.
+// The relays: one list (["wss://...", ...]; an older list per web filter is joined into one). All of
+// them are raced (fastestRelay) and the first to answer as a WISP relay gets the downloads; if it
+// fails, the race runs again without it. Built in from wisps.json
+// (svg/make-svg.mjs); once a download worked, the repository's newest wisps.json is kept
+// (localStorage) and used from the next open, followed by the built-in relays it doesn't list.
 const BUILT_IN = __WISPS__;
 const WISPS_KEY = 'proxyfox-svg-wisps';
-const FILTER_KEY = 'proxyfox-filter';
 const isRelay = (u) => typeof u === 'string' && /^wss?:\/\/[^\s"]+$/.test(u);
-function parseFilters(data) {
-  if (Array.isArray(data)) data = { 'All relays': data };
-  if (!data || typeof data !== 'object') return null;
-  const out = {};
-  for (const [name, list] of Object.entries(data)) {
-    const urls = Array.isArray(list) ? [...new Set(list.filter(isRelay))] : [];
-    if (name.trim() && urls.length) out[name.trim()] = urls;
-  }
-  return Object.keys(out).length ? out : null;
+function parseRelays(data) {
+  if (data && !Array.isArray(data) && typeof data === 'object') data = Object.values(data).flat();
+  if (!Array.isArray(data)) return null;
+  const urls = [...new Set(data.filter(isRelay))];
+  return urls.length ? urls : null;
 }
-function filters() {
-  try { return parseFilters(JSON.parse(localStorage.getItem(WISPS_KEY) || 'null')) || BUILT_IN; } catch { return BUILT_IN; }
-}
-let chosen = '';
 function relays() {
-  const f = filters();
-  return [...new Set([...(f[chosen] || []), ...Object.values(f).flat(), ...Object.values(BUILT_IN).flat()])];
+  let kept = null;
+  try { kept = parseRelays(JSON.parse(localStorage.getItem(WISPS_KEY) || 'null')); } catch {}
+  return [...new Set([...(kept || []), ...BUILT_IN])];
 }
 async function refreshRelays() {
   try {
     const list = JSON.parse(new TextDecoder().decode(await get(`wisps.json?t=${Date.now()}`)));
-    if (parseFilters(list)) localStorage.setItem(WISPS_KEY, JSON.stringify(list));
+    if (parseRelays(list)) localStorage.setItem(WISPS_KEY, JSON.stringify(list));
   } catch (e) {
     console.warn('[proxyfox.svg] wisps.json not updated:', e?.message || e);
   }
-}
-// The filter: the kept one if the list still has it, the only one if there is just one, else asked.
-async function chooseFilter() {
-  const names = Object.keys(filters());
-  let name = '';
-  try { name = localStorage.getItem(FILTER_KEY) || ''; } catch {}
-  if (!names.includes(name)) name = names.length === 1 ? names[0] : await askFilter(names);
-  try { localStorage.setItem(FILTER_KEY, name); } catch {}
-  chosen = name;
-}
-function askFilter(names) {
-  const select = $('pf-filter-select'), go = $('pf-filter-go');
-  const option = (value, text) => {
-    const o = document.createElementNS('http://www.w3.org/1999/xhtml', 'option'); // an SVG page has no new Option()
-    o.value = value;
-    o.textContent = text;
-    return o;
-  };
-  select.replaceChildren(option('', 'Select your filter'), ...names.map((n) => option(n, n)));
-  select.firstChild.disabled = true;
-  select.value = '';
-  go.disabled = true;
-  go.style.opacity = '.5';
-  $('pf-filter').style.display = 'flex';
-  return new Promise((resolve) => {
-    select.onchange = () => { go.disabled = !select.value; go.style.opacity = select.value ? '1' : '.5'; };
-    go.onclick = () => {
-      if (!select.value) return;
-      $('pf-filter').style.display = 'none';
-      resolve(select.value);
-    };
-  });
 }
 // svg/sign.mjs --new-key prints this (and the private key, for the PROXYFOX_SIGNING_KEY secret).
 const PUBLIC_KEY = { kty: 'EC', crv: 'P-256', x: 'g6ninswrJTM9o-G1PSQXPRAXvrOILC7-fVOIVR8plng', y: 'x9iac4XTqmRNVRoynlrAeW1nkSoyyL4ijBX5LL0Xiz8' };
@@ -139,24 +96,107 @@ function race(queue, name, progress, range) {
     for (const relay of all) start(relay);
   });
 }
-// The relays for a file: the one that last worked (this page load) on its own, then every relay of
-// the chosen filter at once, then, if none of those got it, every other relay at once.
-async function viaRelays(name, progress, range) {
-  const all = (TEST?.relays || relays()).filter((r) => !failed.has(r));
-  const mine = new Set(filters()[chosen] || []);
-  let rounds = TEST ? [all] : [all.filter((r) => mine.has(r)), all.filter((r) => !mine.has(r))];
-  if (preferred && all.includes(preferred)) rounds = [[preferred], ...rounds.map((q) => q.filter((r) => r !== preferred))];
-  let last = new Error('no relay left to try');
-  for (const round of rounds.filter((q) => q.length)) {
-    const queue = round.filter((r) => !failed.has(r));
-    while (queue.length) {
-      const r = await race(queue, name, progress, range);
-      if (r.body) return r.body;
-      if (r.last) last = r.last;
-      if (!r.retry) break;
-    }
+// The WISP race, before a download: each relay only up to its first message. The first whose
+// first message is a WISP packet for stream 0 (CONTINUE, or INFO from a WISP 2 relay) is the
+// fastest; an address that accepts a WebSocket but isn't a WISP relay counts as failed. RACE_AT_ONCE
+// at a time: in Chrome, past about 20 waiting WebSockets the others are held back by up to 5 s, and
+// more than about 20 failed ones at once hold back every new WebSocket of the page (the downloads
+// too) by 2 to 3 s for a while. The ones that answered before go first, fastest first (RELAY_STATS:
+// what each relay did when last tried), then the ones not tried yet, then the ones that didn't
+// answer. After the downloads, every
+// relay not tried for a day is tried in the background, two a second (checkAllRelays).
+const RACE_AT_ONCE = 20;
+const RACE_TIMEOUT = 3000;
+const RELAY_STATS = 'proxyfox-svg-relay-stats';
+const RELAY_RETEST = 24 * 3600 * 1000;
+function relayStats() {
+  try { return JSON.parse(localStorage.getItem(RELAY_STATS) || '{}') || {}; } catch { return {}; }
+}
+function saveRelayStats(results) {
+  try { localStorage.setItem(RELAY_STATS, JSON.stringify(Object.assign(relayStats(), results))); } catch {}
+}
+function raceOrder(list) {
+  const stats = relayStats();
+  const rank = (u) => { const s = stats[u]; return !s ? [1, 0] : s.ms >= 0 ? [0, s.ms] : [2, s.at || 0]; };
+  return list.map((u, i) => ({ u, i, r: rank(u) })).sort((x, y) => x.r[0] - y.r[0] || x.r[1] - y.r[1] || x.i - y.i).map((x) => x.u);
+}
+// One relay up to its first message: done({ relay, ms }), ms -1 when it isn't a working WISP relay.
+function tryRelay(relay, done) {
+  const t0 = performance.now();
+  let ws, over = false;
+  const end = (ok) => {
+    if (over) return;
+    over = true;
+    clearTimeout(t);
+    if (ws) { ws.onmessage = ws.onerror = null; try { ws.close(); } catch {} }
+    done({ relay, ms: ok ? Math.round(performance.now() - t0) : -1 });
+  };
+  const t = setTimeout(() => end(false), RACE_TIMEOUT);
+  try { ws = new WebSocket(relay); } catch { setTimeout(() => end(false)); return; }
+  ws.binaryType = 'arraybuffer';
+  ws.onmessage = (e) => {
+    const b = e.data instanceof ArrayBuffer ? new Uint8Array(e.data) : null;
+    end(!!b && b.length >= 5 && (b[0] === 3 || b[0] === 5) && !(b[1] | b[2] | b[3] | b[4]));
+  };
+  ws.onerror = () => end(false);
+}
+// Resolves to the fastest relay of `list` (null when none answers), and stops there. Callers at the
+// same time share one race.
+let racing = null;
+function fastestRelay(list) {
+  racing ??= new Promise((resolve) => {
+    const queue = raceOrder([...new Set(list)]), total = queue.length, t0 = performance.now(), results = {};
+    let running = 0, won = false;
+    const end = (relay) => {
+      if (won) return;
+      won = true;
+      queue.length = 0;
+      saveRelayStats(results);
+      if (relay) console.log(`[proxyfox.svg] relay race: ${relay} answered first, in ${Math.round(performance.now() - t0)} ms, of ${total} relays`);
+      else console.warn(`[proxyfox.svg] none of the ${total} relays answered`);
+      resolve(relay);
+    };
+    const next = () => {
+      while (!won && running < RACE_AT_ONCE && queue.length) {
+        running++;
+        tryRelay(queue.shift(), (r) => {
+          running--;
+          if (won) return;
+          results[r.relay] = { ms: r.ms, at: Date.now() };
+          if (r.ms >= 0) return end(r.relay);
+          failed.add(r.relay);
+          next();
+        });
+      }
+      if (!won && !running && !queue.length) end(null);
+    };
+    next();
+  }).finally(() => { racing = null; });
+  return racing;
+}
+async function checkAllRelays() {
+  const stats = relayStats(), now = Date.now();
+  const todo = relays().filter((u) => !stats[u] || now - (stats[u].at || 0) > RELAY_RETEST);
+  for (let i = 0; i < todo.length; i += 2) {
+    const batch = await Promise.all(todo.slice(i, i + 2).map((u) => new Promise((r) => tryRelay(u, r))));
+    saveRelayStats(Object.fromEntries(batch.map((r) => [r.relay, { ms: r.ms, at: Date.now() }])));
+    await new Promise((r) => setTimeout(r, 1000));
   }
-  throw last;
+}
+// The relay for a file: the one that last worked (this page load), else the fastest of a new race.
+// When it fails, it's left out and the race runs again among the others.
+async function viaRelays(name, progress, range) {
+  const list = TEST?.relays || relays();
+  let last = new Error('no relay left to try');
+  for (;;) {
+    if (!preferred || failed.has(preferred)) preferred = await fastestRelay(list.filter((r) => !failed.has(r)));
+    const relay = preferred;
+    if (!relay) throw last;
+    const r = await race([relay], name, progress, range);
+    if (r.body) return r.body;
+    if (r.last) last = r.last;
+    if (!failed.has(relay)) throw last; // GitHub's own answer: another relay gets the same
+  }
 }
 // range = [first, last]: only those bytes (partial updates).
 async function get(name, progress, range) {
@@ -403,7 +443,6 @@ async function lighten(full) {
 let running = ''; // the SHA-256 of the proxyfox.html the frame runs
 async function show(body, sha256 = '') {
   const frame = $('pf-frame');
-  frame.name = `proxyfox-filter:${chosen}`;
   const full = body instanceof Blob ? body : new Blob([body], { type: 'text/html' });
   const old = frame.src;
   running = sha256;
@@ -529,8 +568,7 @@ async function reportOpen() {
 
 async function start() {
   await registerAppWorker();
-  void reportOpen(); // not after the filter question: someone who never answers it is counted too
-  await chooseFilter();
+  void reportOpen();
   const cache = await openCache();
   const kept = cache ? await cache.match(KEY()).catch(() => null) : null;
   if (kept) {
@@ -572,4 +610,5 @@ async function start() {
   }
 }
 
-void start();
+// After the downloads: every relay gets tried in the background, so the next open's race knows them.
+void start().finally(() => setTimeout(() => void checkAllRelays(), 20000));
