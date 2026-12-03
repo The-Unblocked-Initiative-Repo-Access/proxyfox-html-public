@@ -14,16 +14,26 @@ const OUT = path.join(HERE, '..', 'loader.svg'); // proxyfox.svg is a redirect t
 // The tab icon: the site's favicon at 32 px (svg/icon32.png), in the SVG so it shows anywhere.
 const ICON = fs.readFileSync(path.join(HERE, 'icon32.png')).toString('base64');
 
-// The relays (wisps.json at the repository's root, copied from the private repository): one list,
-// built in, so the first download needs nothing else. The loader also takes the repository's newest
-// wisps.json for later. An older list per web filter is joined into one.
-let WISPS = JSON.parse(fs.readFileSync(path.join(HERE, '..', 'wisps.json'), 'utf8'));
-if (WISPS && !Array.isArray(WISPS) && typeof WISPS === 'object') WISPS = Object.values(WISPS).flat();
+// The relays, built into the loader as invisible characters (hidden-list.js; update 73), so the loader
+// carries them but no file here shows them. wisps.json is only present while the private
+// repository's wisps-sync workflow builds the loader (it isn't kept in this repository). Any other
+// build (build-loader.yml after a change to the loader's code) reuses the hidden list of the loader
+// built before.
+import { hideText, revealText } from './hidden-list.js';
+const HIDDEN_RUN = /[\uFE00-\uFE0F\u{E0100}-\u{E01EF}]{64,}/u;
 const isRelay = (u) => typeof u === 'string' && /^wss?:\/\/[^\s"]+$/.test(u);
-if (!Array.isArray(WISPS) || !WISPS.length || !WISPS.every(isRelay)) {
-  throw new Error('wisps.json must list wss:// relay addresses, e.g. ["wss://itcode.vip/api/"]');
+const listFile = path.join(HERE, '..', 'wisps.json');
+let hidden;
+if (fs.existsSync(listFile)) {
+  let list = JSON.parse(fs.readFileSync(listFile, 'utf8'));
+  if (list && !Array.isArray(list) && typeof list === 'object') list = Object.values(list).flat();
+  if (!Array.isArray(list) || !list.length || !list.every(isRelay)) throw new Error('wisps.json must list wss:// relay addresses');
+  hidden = hideText(JSON.stringify([...new Set(list)]));
+} else {
+  hidden = fs.readFileSync(path.join(HERE, '..', 'loader.svg'), 'utf8').match(HIDDEN_RUN)?.[0];
+  if (!hidden) throw new Error('no wisps.json, and loader.svg has no hidden relay list to reuse');
 }
-WISPS = [...new Set(WISPS)];
+const relayCount = JSON.parse(revealText(hidden)).length;
 const bundle = await build({
   entryPoints: [path.join(HERE, 'loader.js')],
   bundle: true,
@@ -33,7 +43,8 @@ const bundle = await build({
   legalComments: 'inline',
   write: false,
   logLevel: 'warning',
-  define: { __WISPS__: JSON.stringify(WISPS) },
+  define: { __WISPS__: JSON.stringify(hidden) },
+  charset: 'utf8', // the invisible characters stay as they are (not \u escapes)
 });
 // Inside CDATA only "]]>" can end the script early: split it across two CDATA sections.
 const js = bundle.outputFiles[0].text.replace(/]]>/g, ']]]]><![CDATA[>');
