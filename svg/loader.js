@@ -420,8 +420,11 @@ async function lighten(full) {
       const close = near.indexOf('>', t);
       const name = near.slice(t + ASSET_TAG.length).split('"')[0];
       const a = assets[name];
-      if (close < 0 || !a || a.encoding !== 'base64') break;
-      const start = pos + close + 1, end = start + 4 * Math.ceil(a.stored / 3);
+      // A block's length in the file: Base64's from its size; since update 70 (7-bit ASCII) the
+      // manifest gives it.
+      const len = a?.encoding === 'base64' ? 4 * Math.ceil(a.stored / 3) : a?.encodedLength;
+      if (close < 0 || !a || !Number.isInteger(len)) break;
+      const start = pos + close + 1, end = start + len;
       if ((await ascii(full, end, end + 9)) !== '</script>') break; // not laid out as expected: stop here
       const entry = kept.files[a.sha256Raw];
       if (ENGINE_ASSETS.includes(name) && entry?.name === name && entry.size === a.size) {
