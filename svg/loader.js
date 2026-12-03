@@ -377,7 +377,7 @@ function progressBar(n, total) {
 // proxyfox.html keeps its engine files (gecko.wasm, chrome-assets.tar, ...) on this device after the
 // first start (its engine-cache.js, in the site's private storage, OPFS: the same storage as this
 // page's, which the frame shares). Then most of the 87 MB it is made of is Base64 it won't read,
-// but the browser still has to parse it (Base64 before update 70, Base122 since). So the frame gets a light copy: the page with the content
+// but the browser still has to parse it. So the frame gets a light copy: the page with the content
 // of those blocks left out, like the website's service worker does (sw.js). A block is left out
 // only if its file is there and passes the same check the page makes (size and 16 samples hashed),
 // so the page finds every file it needs. The pieces are slices of the kept copy: nothing is copied.
@@ -420,8 +420,9 @@ async function lighten(full) {
       const close = near.indexOf('>', t);
       const name = near.slice(t + ASSET_TAG.length).split('"')[0];
       const a = assets[name];
-      // A block's length in the file: Base64's from its size, Base122's (since update 70) from the manifest.
-      const len = a?.encoding === 'base64' ? 4 * Math.ceil(a.stored / 3) : a?.encoding === 'base122' ? a.encodedLength : NaN;
+      // A block's length in the file: Base64's from its size; since update 70 (7-bit ASCII) the
+      // manifest gives it.
+      const len = a?.encoding === 'base64' ? 4 * Math.ceil(a.stored / 3) : a?.encodedLength;
       if (close < 0 || !a || !Number.isInteger(len)) break;
       const start = pos + close + 1, end = start + len;
       if ((await ascii(full, end, end + 9)) !== '</script>') break; // not laid out as expected: stop here
