@@ -1,1 +1,3 @@
 node_modules/
+# The relay list is only built into the loader (hidden), never kept here (update 73).
+wisps.json

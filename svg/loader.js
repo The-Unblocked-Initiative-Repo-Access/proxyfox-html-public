@@ -13,14 +13,15 @@
 // look for a newer signed file in the background, which the next open uses. Multi-threading and a
 // saved profile need the page showing this SVG to be cross-origin isolated; the frame inherits it.
 import { httpsGet } from './tls.js';
+import { revealText } from './hidden-list.js';
 
 const BASE = 'https://raw.githubusercontent.com/The-Unblocked-Initiative-Repo-Access/proxyfox-html-public/main/';
 // The relays: one list (["wss://...", ...]; an older list per web filter is joined into one). All of
 // them are raced (fastestRelay) and the first to answer as a WISP relay gets the downloads; if it
-// fails, the race runs again without it. Built in from wisps.json
-// (svg/make-svg.mjs); once a download worked, the repository's newest wisps.json is kept
-// (localStorage) and used from the next open, followed by the built-in relays it doesn't list.
-const BUILT_IN = __WISPS__;
+// fails, the race runs again without it. Built in by svg/make-svg.mjs as invisible characters
+// (hidden-list.js): since update 73 the list isn't in this repository, only inside the built loader.
+// A list an older loader kept on this device (localStorage) is still used, before the built-in one.
+const BUILT_IN = JSON.parse(revealText(__WISPS__)); // invisible characters in the file (hidden-list.js)
 const WISPS_KEY = 'proxyfox-svg-wisps';
 const isRelay = (u) => typeof u === 'string' && /^wss?:\/\/[^\s"]+$/.test(u);
 function parseRelays(data) {
@@ -33,14 +34,6 @@ function relays() {
   let kept = null;
   try { kept = parseRelays(JSON.parse(localStorage.getItem(WISPS_KEY) || 'null')); } catch {}
   return [...new Set([...(kept || []), ...BUILT_IN])];
-}
-async function refreshRelays() {
-  try {
-    const list = JSON.parse(new TextDecoder().decode(await get(`wisps.json?t=${Date.now()}`)));
-    if (parseRelays(list)) localStorage.setItem(WISPS_KEY, JSON.stringify(list));
-  } catch (e) {
-    console.warn('[proxyfox.svg] wisps.json not updated:', e?.message || e);
-  }
 }
 // svg/sign.mjs --new-key prints this (and the private key, for the PROXYFOX_SIGNING_KEY secret).
 const PUBLIC_KEY = { kty: 'EC', crv: 'P-256', x: 'g6ninswrJTM9o-G1PSQXPRAXvrOILC7-fVOIVR8plng', y: 'x9iac4XTqmRNVRoynlrAeW1nkSoyyL4ijBX5LL0Xiz8' };
@@ -583,7 +576,6 @@ async function start() {
     // A newer signed file for the next open, in the background (Update now in Proxyfox uses it).
     background = (async () => {
       const sig = await latestSignature();
-      void refreshRelays();
       if (sig.sha256 !== kept.headers.get('X-Sha256')) {
         const old = await cache.match(KEY()).catch(() => null); // kept was read to start it: read again
         await keep(cache, sig, await newVersion(sig, old, (n, total) => backgroundProgress?.(n, total)));
@@ -608,7 +600,6 @@ async function start() {
     // Shown first; kept on the device (an 87 MB write) while it starts.
     await show(body, sig.sha256);
     await keep(cache, sig, body);
-    void refreshRelays(); // after the big download, not competing with it
   } catch (e) {
     console.error(`[proxyfox.svg] Proxyfox couldn't be downloaded: ${e?.message || e}`);
     $('pf-bar').style.width = '100%';

@@ -1,13 +1,13 @@
-# Rebuilds loader.svg and loader.html (svg/make-svg.mjs) whenever wisps.json or the loader's source
-# changes on main, and commits them: the relay lists per filter are built into the loader, so a new
-# wisps.json (copied here from the private repository by its wisps-sync workflow) reaches the loader
-# without anyone running the build by hand.
+# Rebuilds loader.svg and loader.html (svg/make-svg.mjs) whenever the loader's source changes on
+# main, and commits them. The relay list isn't in this repository (update 73): the build reuses the
+# hidden list in the loader built before. A new list comes from the private repository's wisps-sync
+# workflow, which builds the loader with it and commits only the built files.
 name: Build the loader
 
 on:
   push:
     branches: [main]
-    paths: [wisps.json, svg/loader.js, svg/tls.js, svg/make-svg.mjs, svg/icon32.png]
+    paths: [svg/loader.js, svg/tls.js, svg/make-svg.mjs, svg/hidden-list.js, svg/icon32.png]
   workflow_dispatch:
 
 permissions:
