@@ -11,8 +11,8 @@ import { fileURLToPath } from 'node:url';
 
 const HERE = path.dirname(fileURLToPath(import.meta.url));
 const OUT = path.join(HERE, '..', 'loader.svg'); // proxyfox.svg is a redirect to loader.html (old links)
-// The tab icon: the site's favicon at 32 px (svg/icon32.png), in the SVG so it shows anywhere.
-const ICON = fs.readFileSync(path.join(HERE, 'icon32.png')).toString('base64');
+// No tab icon (update 74): nothing in the loader says what it is while it loads. Once Przyfox runs
+// in its frame, it puts its own icon and name on this page (app.js brandLoaderTab).
 
 // The relays, built into the loader as invisible characters (hidden-list.js; update 73), so the loader
 // carries them but no file here shows them. wisps.json is only present while the private
@@ -50,15 +50,14 @@ const bundle = await build({
 const js = bundle.outputFiles[0].text.replace(/]]>/g, ']]]]><![CDATA[>');
 
 const svg = `<?xml version="1.0" encoding="UTF-8"?>
-<!-- Proxyfox: Made by CodedbyZach, zaka13alt and cdrlol. A loader that downloads proxyfox.html
+<!-- Przyfox: Made by CodedbyZach, zaka13alt and cdrlol. A loader that downloads proxyfox.html
      through a WISP relay and runs it. Licensed under the GNU AGPL 3.0 with an attribution term
      (LICENSE in https://github.com/The-Unblocked-Initiative-Repo-Access/proxyfox-html-public).
-     It runs only a proxyfox.html signed by Proxyfox (proxyfox.html.sig).
+     It runs only a proxyfox.html signed by Przyfox (proxyfox.html.sig).
      Built from svg/loader.js by svg/make-svg.mjs. -->
 <svg xmlns="http://www.w3.org/2000/svg" xmlns:xhtml="http://www.w3.org/1999/xhtml"
      width="100%" height="100%" style="display:block;margin:0;padding:0;background:#131211;">
-  <title>Proxyfox</title>
-  <xhtml:link rel="icon" type="image/png" href="data:image/png;base64,${ICON}"/>
+  <title>Przyfox</title>
   <foreignObject x="0" y="0" width="100%" height="100%">
     <xhtml:iframe id="pf-frame"
       allow="cross-origin-isolated; clipboard-read; clipboard-write; fullscreen; geolocation; autoplay; publickey-credentials-create; publickey-credentials-get"
@@ -79,17 +78,16 @@ console.log(`make-svg: wrote ${OUT} (${(svg.length / 1048576).toFixed(2)} MB)`);
 // In HTML a script can't contain "</script", so that is escaped instead of "]]>".
 const htmlJs = bundle.outputFiles[0].text.replace(/<\/(script)/gi, '<\\/$1').replace(/<!--/g, '<\\!--');
 const html = `<!doctype html>
-<!-- Proxyfox: Made by CodedbyZach, zaka13alt and cdrlol. A loader that downloads proxyfox.html
+<!-- Przyfox: Made by CodedbyZach, zaka13alt and cdrlol. A loader that downloads proxyfox.html
      through a WISP relay and runs it. Licensed under the GNU AGPL 3.0 with an attribution term
      (LICENSE in https://github.com/The-Unblocked-Initiative-Repo-Access/proxyfox-html-public).
-     It runs only a proxyfox.html signed by Proxyfox (proxyfox.html.sig).
+     It runs only a proxyfox.html signed by Przyfox (proxyfox.html.sig).
      Built from svg/loader.js by svg/make-svg.mjs. -->
 <html lang="en">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Proxyfox</title>
-<link rel="icon" type="image/png" href="data:image/png;base64,${ICON}">
+<title>Przyfox</title>
 <link rel="manifest" href="manifest.webmanifest">
 <meta name="theme-color" content="#131211">
 <style>html, body { margin: 0; height: 100%; background: #131211; overflow: hidden; }</style>

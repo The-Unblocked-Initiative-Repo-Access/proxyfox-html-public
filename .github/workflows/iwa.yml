@@ -1,4 +1,4 @@
-# Builds Proxyfox as an Isolated Web App (iwa/build.mjs) whenever proxyfox.html or iwa/ changes on
+# Builds Przyfox as an Isolated Web App (iwa/build.mjs) whenever proxyfox.html or iwa/ changes on
 # main, and commits the signed bundle (proxyfox.swbn) and update.json. Installed copies check
 # https://pr0xyfox.dev/update.json and take the new bundle.
 #

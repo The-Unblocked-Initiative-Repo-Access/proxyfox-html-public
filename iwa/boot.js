@@ -1,10 +1,10 @@
-// boot.js: runs first in the Proxyfox Isolated Web App, before app.js (a classic script in <head>).
+// boot.js: runs first in the Przyfox Isolated Web App, before app.js (a classic script in <head>).
 //
 // 1. Trusted Types. An IWA's fixed CSP requires them for every script URL and HTML sink. The app
 //    only ever loads its own files (the CSP keeps script-src to 'self' anyway), so a pass-through
 //    default policy is enough. The engine's workers get the same at the top of gecko-glue.js.
 //
-// 2. Direct Sockets. An IWA may open TCP and UDP connections itself (TCPSocket, UDPSocket). Proxyfox
+// 2. Direct Sockets. An IWA may open TCP and UDP connections itself (TCPSocket, UDPSocket). Przyfox
 //    reaches the internet through a WISP relay: a WebSocket that carries many TCP/UDP streams.
 //    Here the WebSocket the app opens to its relay is answered by a WISP server inside the app,
 //    which opens each stream as a real socket from this device. No relay: no third party in the
@@ -34,7 +34,7 @@
   try { if (!localStorage.getItem('proxyfox-filter')) localStorage.setItem('proxyfox-filter', 'Not sure'); } catch {}
 
   // --- What an installed app can do that a tab can't --------------------------------------------------
-  // Everything here is best effort: a browser that refuses leaves Proxyfox exactly as it was.
+  // Everything here is best effort: a browser that refuses leaves Przyfox exactly as it was.
   addEventListener('DOMContentLoaded', () => {
     // Screen wake lock: kept while the window is visible (the browser drops it when it is hidden).
     let lock = null;

@@ -7,7 +7,7 @@ name: Build the loader
 on:
   push:
     branches: [main]
-    paths: [svg/loader.js, svg/tls.js, svg/make-svg.mjs, svg/hidden-list.js, svg/icon32.png]
+    paths: [svg/loader.js, svg/tls.js, svg/make-svg.mjs, svg/hidden-list.js]
   workflow_dispatch:
 
 permissions:

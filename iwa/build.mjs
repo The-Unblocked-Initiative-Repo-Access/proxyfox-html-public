@@ -1,5 +1,5 @@
 #!/usr/bin/env node
-// Builds Proxyfox as an Isolated Web App: a signed web bundle (proxyfox.swbn) made from proxyfox.html.
+// Builds Przyfox as an Isolated Web App: a signed web bundle (proxyfox.swbn) made from proxyfox.html.
 //
 //   PROXYFOX_IWA_KEY="$(cat iwa-key.pem)" node iwa/build.mjs [proxyfox.html] [--dir out/]
 //
@@ -185,8 +185,8 @@ const b = manifest.build || {};
 const IWA_REVISION = 0;
 const version = `${b.update?.id ?? 0}.${(b.date || '1970-01-01').replace(/-/g, '')}.${IWA_REVISION}`;
 const webManifest = {
-  name: b.brandName || 'Proxyfox',
-  short_name: b.brandName || 'Proxyfox',
+  name: b.brandName || 'Przyfox',
+  short_name: b.brandName || 'Przyfox',
   description: `Firefox ${b.geckoVersion || ''} (Gecko compiled to WebAssembly), as an installed app that connects on its own`.replace(/\s+/g, ' '),
   id: '/',
   start_url: '/',
@@ -215,7 +215,7 @@ const webManifest = {
     'publickey-credentials-get': ['self'],
     'publickey-credentials-create': ['self'],
     'keyboard-lock': ['self'], // Ctrl+T, Ctrl+W, Ctrl+Tab ... go to Firefox, not to the browser hosting the app
-    'screen-wake-lock': ['self'], // the screen stays on while Proxyfox is in use (video, reading)
+    'screen-wake-lock': ['self'], // the screen stays on while Przyfox is in use (video, reading)
     'window-management': ['self'], // full screen on the display the person chooses
   },
 };
