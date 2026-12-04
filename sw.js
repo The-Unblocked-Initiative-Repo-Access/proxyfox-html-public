@@ -156,7 +156,7 @@ function checkForUpdate(cache, cached) {
     const response = await fetch(url(APP), { cache: 'no-store', headers, signal: abort.signal });
     // No access (worker/proxyfox-gate.js's answer without a valid access code, as when a code
     // was deleted; not a Cloudflare challenge, which is a 403 too): this device stops keeping
-    // Przyfox, so the next opening asks for a code. The page already open keeps running.
+    // Proxyfox, so the next opening asks for a code. The page already open keeps running.
     if (response.status === 403 && response.headers.get('X-Proxyfox-Access') === 'denied') {
       abort.abort();
       await cache.delete(url(APP));
