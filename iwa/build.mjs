@@ -74,9 +74,37 @@ const MANIFEST_RE = /<script type="application\/json" id="asset-manifest">([^<]*
 const mm = MANIFEST_RE.exec(html) || fail('no asset manifest');
 const manifest = JSON.parse(mm[1]);
 const assets = new Map();
-for (const m of html.matchAll(/<script type="application\/octet-stream" data-asset="([^"]+)" data-encoding="base64">([^<]*)<\/script>/g)) {
+// The asset blocks: Base64, or ascii7 since update 70 (7 bits per character; NUL, CR, "<" and "~"
+// written as "~a".."~d"; exactly `stored` bytes, the last group's padding dropped).
+const ASCII7_SPECIAL = [0, 13, 60, 126];
+function ascii7Decode(text, size) {
+  const src = Buffer.from(text, 'latin1');
+  const out = Buffer.alloc(size + 7);
+  const g = new Uint8Array(8);
+  let o = 0, k = 0;
+  while (k < src.length && o < size) {
+    let j = 0;
+    for (; j < 8 && k < src.length; j++) {
+      let c = src[k++];
+      if (c === 126) c = ASCII7_SPECIAL[src[k++] - 97];
+      g[j] = c;
+    }
+    for (let q = j; q < 8; q++) g[q] = 0;
+    out[o] = (g[0] << 1) | (g[1] >> 6);
+    out[o + 1] = (g[1] << 2) | (g[2] >> 5);
+    out[o + 2] = (g[2] << 3) | (g[3] >> 4);
+    out[o + 3] = (g[3] << 4) | (g[4] >> 3);
+    out[o + 4] = (g[4] << 5) | (g[5] >> 2);
+    out[o + 5] = (g[5] << 6) | (g[6] >> 1);
+    out[o + 6] = (g[6] << 7) | g[7];
+    o += 7;
+  }
+  if (o < size) fail(`ascii7: decoded ${o} bytes, expected ${size}`);
+  return out.subarray(0, size);
+}
+for (const m of html.matchAll(/<script type="application\/octet-stream" data-asset="([^"]+)" data-encoding="(base64|ascii7)">([^<]*)<\/script>/g)) {
   const a = manifest.assets[m[1]] || fail(`${m[1]} isn't in the manifest`);
-  const bytes = Buffer.from(m[2], 'base64');
+  const bytes = m[2] === 'ascii7' ? ascii7Decode(m[3], a.stored) : Buffer.from(m[3], 'base64');
   if (bytes.length !== a.stored || sha(bytes) !== a.sha256) fail(`${m[1]} doesn't match its manifest entry`);
   assets.set(m[1], bytes);
 }
@@ -140,8 +168,9 @@ js('/engine/gecko-glue.js', `if (self.trustedTypes && !self.trustedTypes.default
 // ------------------------------------------------------------------ the page's module --
 // The engine: its patched glue is a file now, not a blob: URL made at start.
 app = once(app, 'var geckoBlobUrl = () => _geckoUrl ??= toBlobUrl(geckoGlueSource);', 'var geckoBlobUrl = () => "/engine/gecko-glue.js";', 'engine script');
-// wasm-bindgen (epoxy) asks for Function("return this") to find the global object.
-app = once(app, 'const ret = new Function(getStringFromWasm0(arg0, arg1));',
+// wasm-bindgen (epoxy, in builds before update 77) asks for Function("return this") to find the
+// global object. Update 77 and later have their own HTTPS client and no epoxy.
+if (app.includes('const ret = new Function(getStringFromWasm0(arg0, arg1));')) app = once(app, 'const ret = new Function(getStringFromWasm0(arg0, arg1));',
   'const src = getStringFromWasm0(arg0, arg1);\n    const ret = /^\\s*return this;?\\s*$/.test(src) ? function() { return globalThis; } : new Function(src);', 'Function("return this")');
 // The thread check's tiny worker.
 const PROBE = 'onmessage=e=>{Atomics.store(new Int32Array(e.data.buffer),0,7);postMessage(1)}';
@@ -151,9 +180,22 @@ js('/engine/probe-worker.js', PROBE + '\n');
 app = once(app, 'function siteStorage() {\n  return ', 'function siteStorage() {\n  return location.protocol === "isolated-app:" || ', 'site storage');
 // The assets: files of the bundle, read as they are stored (no Base64).
 app = once(app, 'async function decodeAssets() {', 'var iwaAsset = async (name) => new Uint8Array(await (await fetch("/assets/" + name)).arrayBuffer());\nasync function decodeAssets() {', 'asset reader');
-app = once(app, 'const bytes = await base64ToBytes(takeBase64(name));', 'const bytes = await iwaAsset(name);', 'asset decoding');
-app = once(app, 'const block2 = document.querySelector(\'script[data-asset="mpl-source.zip"]\');\n  if (!block2?.firstChild) return;\n  const bytes = await base64ToBytes(block2.textContent);',
-  'const bytes = await iwaAsset("mpl-source.zip");', 'MPL source download');
+// The first of `edits` ([from, to]) that the module has (its code changed over the updates).
+const onceOf = (src, edits, what) => {
+  const e = edits.find(([from]) => src.includes(from));
+  if (!e) fail(`${what}: none of its ${edits.length} forms found (proxyfox.html changed: update iwa/build.mjs)`);
+  return once(src, e[0], e[1], what);
+};
+app = onceOf(app, [
+  ['const bytes2 = await blockBytes(takeBase64(name), meta);', 'const bytes2 = await iwaAsset(name);'], // update 70+
+  ['const bytes = await base64ToBytes(takeBase64(name));', 'const bytes = await iwaAsset(name);'],
+], 'asset decoding');
+app = onceOf(app, [
+  ['const block2 = document.querySelector(\'script[data-asset="mpl-source.zip"]\');\n  if (!block2?.firstChild) return;\n  const bytes2 = await blockBytes(block2.textContent, manifest.assets["mpl-source.zip"]);',
+    'const bytes2 = await iwaAsset("mpl-source.zip");'], // update 70+
+  ['const block2 = document.querySelector(\'script[data-asset="mpl-source.zip"]\');\n  if (!block2?.firstChild) return;\n  const bytes = await base64ToBytes(block2.textContent);',
+    'const bytes = await iwaAsset("mpl-source.zip");'],
+], 'MPL source download');
 js('/app.js', app);
 js('/boot.js', fs.readFileSync(path.join(HERE, 'boot.js'), 'utf8'));
 for (const [name, bytes] of assets) files.set(`/assets/${name}`, [bytes, 'application/octet-stream']);
