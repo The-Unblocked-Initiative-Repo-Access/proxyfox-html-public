@@ -39,8 +39,18 @@ function relays() {
 const PUBLIC_KEY = { kty: 'EC', crv: 'P-256', x: 'g6ninswrJTM9o-G1PSQXPRAXvrOILC7-fVOIVR8plng', y: 'x9iac4XTqmRNVRoynlrAeW1nkSoyyL4ijBX5LL0Xiz8' };
 const CACHE = 'proxyfox-svg';
 const TEST = globalThis.__proxyfoxSvgTest || null; // local tests only: { base, relays, noDirect }
-const base = () => TEST?.base || BASE;
-const KEY = () => `${base()}proxyfox.html`; // the kept copy's key in Cache Storage
+// Beta updates (Przyfox's launch page, update 92: the same storage key): the beta branch, which has
+// every update as soon as it's built (signed like main). If it can't be had, main for this load.
+const BETA_BASE = BASE.replace(/main\/$/, 'beta/');
+const BETA_KEY = 'proxyfox-beta';
+let betaFailed = false;
+const beta = () => { if (betaFailed || TEST) return false; try { return localStorage.getItem(BETA_KEY) === '1'; } catch { return false; } };
+const base = () => TEST?.base || (beta() ? BETA_BASE : BASE);
+const KEY = () => `${base()}proxyfox.html`; // the kept copy's key in Cache Storage (one per branch)
+const OTHER_KEY = () => `${base() === BETA_BASE ? BASE : BETA_BASE}proxyfox.html`;
+// The kept copy of this branch, else the other branch's (after a switch: shown until the new one is
+// here, and the new one is downloaded as an update of it, only the parts that changed).
+const keptCopy = async (cache) => (cache ? (await cache.match(KEY()).catch(() => null)) || (TEST ? null : await cache.match(OTHER_KEY()).catch(() => null)) : null);
 
 const $ = (id) => document.getElementById(id);
 const hex = (b) => Array.from(new Uint8Array(b), (x) => x.toString(16).padStart(2, '0')).join('');
@@ -222,6 +232,16 @@ async function get(name, progress, range) {
 
 // The newest signature, checked. Asked for with a fresh address each time, so no cache answers.
 async function latestSignature() {
+  try {
+    return await branchSignature();
+  } catch (e) {
+    if (!beta()) throw e;
+    console.warn(`[proxyfox.svg] the beta version couldn't be had (${e?.message || e}): the stable version this time`);
+    betaFailed = true;
+    return branchSignature();
+  }
+}
+async function branchSignature() {
   const sig = JSON.parse(new TextDecoder().decode(await get(`proxyfox.html.sig?t=${Date.now()}`)));
   const key = await crypto.subtle.importKey('jwk', PUBLIC_KEY, { name: 'ECDSA', namedCurve: 'P-256' }, false, ['verify']);
   const ok = sig?.format === 1 && /^[0-9a-f]{64}$/.test(sig.sha256) && Number.isInteger(sig.size) && await crypto.subtle.verify(
@@ -355,6 +375,7 @@ async function keep(cache, sig, body) {
     const headers = { 'Content-Type': 'text/html', 'X-Sha256': sig.sha256 };
     if (validParts(sig)) headers['X-Parts'] = JSON.stringify(sig.parts); // for the next partial update
     await cache.put(KEY(), new Response(body, { headers }));
+    if (!TEST) await cache.delete(OTHER_KEY()).catch(() => {}); // the other branch's copy isn't needed now
   } catch (e) {
     console.warn('[proxyfox.svg] not kept on this device:', e?.message || e);
   }
@@ -498,10 +519,10 @@ addEventListener('message', async (e) => {
     const sig = await latestSignature();
     if (sig.sha256 === running) { tell({ type: 'proxyfox-update-none' }); return; }
     const cache = await openCache();
-    const kept = cache ? await cache.match(KEY()).catch(() => null) : null;
+    const kept = await keptCopy(cache);
     let body = kept && kept.headers.get('X-Sha256') === sig.sha256 ? await kept.blob() : null;
     if (!body) {
-      body = await newVersion(sig, kept && await cache.match(KEY()).catch(() => null), (n, total) => progress(n, total || sig.size));
+      body = await newVersion(sig, kept && await keptCopy(cache), (n, total) => progress(n, total || sig.size));
       await keep(cache, sig, body);
     }
     tell({ type: 'proxyfox-update-ready' });
@@ -570,7 +591,7 @@ async function start() {
   await registerAppWorker();
   void reportOpen();
   const cache = await openCache();
-  const kept = cache ? await cache.match(KEY()).catch(() => null) : null;
+  const kept = await keptCopy(cache);
   if (kept) {
     progressBar(1, 1);
     await show(await kept.blob(), kept.headers.get('X-Sha256') || '');
@@ -578,7 +599,7 @@ async function start() {
     background = (async () => {
       const sig = await latestSignature();
       if (sig.sha256 !== kept.headers.get('X-Sha256')) {
-        const old = await cache.match(KEY()).catch(() => null); // kept was read to start it: read again
+        const old = await keptCopy(cache); // kept was read to start it: read again
         await keep(cache, sig, await newVersion(sig, old, (n, total) => backgroundProgress?.(n, total)));
         console.log('[proxyfox.svg] a newer Przyfox was downloaded; it opens next time');
       }
