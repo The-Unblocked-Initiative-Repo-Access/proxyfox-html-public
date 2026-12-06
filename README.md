@@ -8,7 +8,7 @@ A Firefox-engine browser that runs inside a web page, connected through WISP rel
 
 [![Discord](https://img.shields.io/badge/Discord-join-5865F2?logo=discord&logoColor=white)](https://discord.gg/przyfox)
 
-[How it works](#how-it-works) / [Build](#build) / [Privacy and security](#privacy-and-security) / [License](#license)
+[Build](#build) / [Privacy and security](#privacy-and-security) / [License](#license)
 
 </div>
 
