@@ -9,7 +9,7 @@ name: Sign proxyfox.html
 
 on:
   push:
-    branches: [main]
+    branches: [main, beta] # beta: Beta updates (svg/loader.js), pushed by the private repository
     paths: [proxyfox.html, svg/sign.mjs] # the signature file's format changes with sign.mjs
   workflow_dispatch:
 
