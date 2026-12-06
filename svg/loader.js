@@ -397,7 +397,8 @@ async function lighten(full) {
     try { if (JSON.parse(localStorage.getItem(OPTS_KEY) || '{}').engineCache === false) return full; } catch {}
     const dir = await (await navigator.storage.getDirectory()).getDirectoryHandle(ENGINE_DIR);
     const kept = JSON.parse(await (await (await dir.getFileHandle('meta.json')).getFile()).text());
-    if (kept?.format !== 1 || !kept.files) return full;
+    // Format 2 (update 87) only adds the list of the files inside each tar: the same files, the same check.
+    if (![1, 2].includes(kept?.format) || !kept.files) return full;
     const head = await ascii(full, 0, 1 << 20);
     const m = head.indexOf(MANIFEST_TAG);
     if (m < 0) return full;
