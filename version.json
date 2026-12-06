@@ -1,0 +1,951 @@
+{
+  "format": 1,
+  "file": "proxyfox.html",
+  "buildId": "ae2f317e7f07201e",
+  "date": "2026-12-06",
+  "size": 73296486,
+  "sha256": "57ae7d23d713163ae8ae48d55bfa866159764926fd7a5aa0c02d4927c20ff79c",
+  "update": {
+    "id": 92,
+    "date": "2026-12-06",
+    "name": "Beta updates, and proxyfox.codedbyzach.com without an access code"
+  },
+  "parts": [
+    {
+      "at": 0,
+      "len": 233565,
+      "sha256": "a1dfdc95fc6267236b5f86a47f040dff0488e9376f611a287234fe6cd502acad"
+    },
+    {
+      "at": 233565,
+      "len": 128391,
+      "sha256": "e8a560bef16e016e54f827e57c0276e101d219720f6589a660c5f72a1f4d7784"
+    },
+    {
+      "at": 361956,
+      "len": 97,
+      "sha256": "de8ac5e972d1e1de3a1995c77eda88f0089342a44d8b52d229aacfcc4e6b4a49"
+    },
+    {
+      "at": 362053,
+      "len": 2915168,
+      "sha256": "669b15fc3895e7af36ecab892379c7ec20ee77efe1fedfd9545bf6b3a62c30f0"
+    },
+    {
+      "at": 3277221,
+      "len": 104,
+      "sha256": "27cd44ac88678e939d45aa038c4bb16b7a756602d552f2ba442443b6c4701999"
+    },
+    {
+      "at": 3277325,
+      "len": 18727426,
+      "sha256": "43db9cdd7ce3e1de143c16efeda1fe4d084e3889276d72c2c1016ac15c084b6f"
+    },
+    {
+      "at": 22004751,
+      "len": 97,
+      "sha256": "8b02da3d2d83a6223d54383745a7bf3482e89f32358b97d4a095cb9ff6ffa141"
+    },
+    {
+      "at": 22004848,
+      "len": 40161720,
+      "sha256": "faf406d35021e59e3ef5bb9882c4ae0745eed04161c177056bf630e23818303c"
+    },
+    {
+      "at": 62166568,
+      "len": 96,
+      "sha256": "05d8d0f748301b1138ea17a01fd5aca1bc0b22a2ed9acd7f5b754c1fe3c1d6a4"
+    },
+    {
+      "at": 62166664,
+      "len": 2979670,
+      "sha256": "b7a29e34526fc767e57d22ec45350ed9e56abd387beeae4c45bd40d366e2f23f"
+    },
+    {
+      "at": 65146334,
+      "len": 96,
+      "sha256": "21f582eedf1681ddba3bbcc3078b51afe6363b3c51492f4997e77cdb704305e8"
+    },
+    {
+      "at": 65146430,
+      "len": 6321046,
+      "sha256": "7f9498a219642919daa3b79b0b6532db46b5f5e42aecfc53b280340ced1e311c"
+    },
+    {
+      "at": 71467476,
+      "len": 99,
+      "sha256": "e404ae48cb263b99bfaf90e3c82c11747a14f68704264fc08caefeedcaa118b5"
+    },
+    {
+      "at": 71467575,
+      "len": 414885,
+      "sha256": "17eab85e29a0fc9d1c5f7c153d32764f22a6aa045c12e9bda4be51b2809b010c"
+    },
+    {
+      "at": 71882460,
+      "len": 101,
+      "sha256": "1ae390ba4c19e53357e72e5d4c8b7d209ec85122782f6ff5f90a83c66ad6f61f"
+    },
+    {
+      "at": 71882561,
+      "len": 340369,
+      "sha256": "60147b11640a72598230f0452fba101da5041482c4a8224abe51b333ff1005f1"
+    },
+    {
+      "at": 72222930,
+      "len": 1073556,
+      "sha256": "40e4ea580563375e35bc796f11115c82317cd08fa30e741f3fb82fe67fa50199"
+    }
+  ],
+  "updates": [
+    {
+      "id": 92,
+      "date": "2026-12-06",
+      "name": "Beta updates, and proxyfox.codedbyzach.com without an access code",
+      "changes": [
+        "Beta updates: at the bottom of Przyfox's launch page (opened from pr0xyfox.dev or another Przyfox site). On, you get every new update as soon as it's built, a few days before everyone; it can have bugs. Update now installs the newest one, and turning it off goes back to the stable version. Beta builds are signed and checked like the stable ones.",
+        "proxyfox.codedbyzach.com no longer asks for an access code: it's public like every Przyfox site. It always has the newest updates."
+      ]
+    },
+    {
+      "id": 91,
+      "date": "2026-12-06",
+      "name": "Cloud gaming through the relays (first version)",
+      "changes": [
+        "Sites that stream games with WebRTC, like GeForce NOW, can now connect. Firefox inside Przyfox has no WebRTC of its own, so a site's RTCPeerConnection now runs in Przyfox's page, and everything it sends and receives goes through a relay that carries UDP, never straight to the game's servers. Your browser decodes the game's picture (with its hardware decoder where it has one) and shows it over the site's video; the sound plays as usual. In testing, a 1080p, 15 Mbps H.264 stream ran at 28 frames a second with 34 ms of delay (median), the same frame rate as Chrome's own WebRTC, and all of the work happens off the page's main thread.",
+        "The stream follows the network: with 1% or 5% of packets lost it stayed at 1080p with no dropped frames (lost packets are sent again), and with a 6 Mbps limit the game dropped to 540p and came back up when the limit was lifted.",
+        "The relay has to carry UDP: Przyfox uses the one in use if it does, else the fastest relay known to (Options > UDP relays only lists which do). The Cloudflare Worker relay can't carry UDP.",
+        "On game sites the mouse locks to the game when the site asks (raw mouse movement, as games want), game controllers work, and GeForce NOW's sites see Chrome's user agent, since they only allow Chrome. GeForce NOW itself hasn't been tried yet: what it needs that's missing comes next. ?rtcdebug at the end of the address logs the game stream bridge in the console."
+      ]
+    },
+    {
+      "id": 90,
+      "date": "2026-12-06",
+      "name": "Pages you leave are freed from memory",
+      "changes": [
+        "With the JavaScript JIT on, every page you visited stayed in memory until Przyfox restarted, because the JIT held on to what its compiled code used from each page. Now the JIT lets go of its compiled code each time the engine has grown by a sixteenth of its memory limit, and before Firefox is told memory is low, so those pages can be freed. Code still in use compiles again: a busy test page ran once at 32 ms instead of 7 ms right after, then as fast as before. In testing, 10 visits of a test page took the engine to 1,226 MB instead of 1,448 MB, and with a 2 GB device's memory limit the engine stayed at 1 GB instead of filling up and restarting Przyfox. ?jitrelease=0 at the end of the address turns it off.",
+        "A site's WebAssembly (games, video players, many big sites) is now freed with its page, its memory included. Before, it stayed in memory until Przyfox restarted: about 100 MB for each visit of a test page. With this and the JIT change, 10 visits of a test page using WebAssembly took the engine to 1,203 MB instead of 1,535 MB. In testing, WebAssembly in pages and in their Workers passed every check while memory was being collected, including Workers ended in the middle of running. ?env.GECKO_INTERP_GC_OWNED= at the end of the address turns it off."
+      ]
+    },
+    {
+      "id": 89,
+      "date": "2026-12-06",
+      "name": "Site WebAssembly checked before it calls the page; memory fixes to test",
+      "changes": [
+        "Before a site's WebAssembly calls one of the page's functions, Firefox now checks that the function, its code and the variables it uses still exist. If one is gone, the site gets an error naming the function and the console says what was missing, instead of Firefox stopping with \"memory access out of bounds\". A crash on Twitch stopped Firefox at that point (in one of the page's Workers); if it happens again, the crash report will say what was gone. A function is checked again only after a garbage collection, since nothing can disappear in between.",
+        "Two fixes for memory that long sessions never get back are built in, off until they are tested. The JavaScript JIT can let go of the code it compiled, and of the pages that code kept in memory, when memory runs low (?jitrelease=1 at the end of the address). A site's WebAssembly can be freed with its page, its memory included (?env.GECKO_INTERP_GC_OWNED=1). In testing, every visit to a test page kept about 40 MB with the JIT on, and a page using WebAssembly kept about 100 MB with or without the JIT."
+      ]
+    },
+    {
+      "id": 88,
+      "date": "2026-12-06",
+      "name": "Loader launches fixed, less memory and CPU",
+      "changes": [
+        "Fixed Przyfox stopping at launch with \"... isn't on this device\" when opened from a loader (proxyfox.svg or loader.html) on a device that kept the engine with update 86 or earlier. Update 87 took those kept files for none, while the loader had already left them out of its copy. They are used again, and if a kept file really is missing, the loader page reloads with its full copy instead of stopping.",
+        "Without GPU acceleration, a page that isn't changing no longer keeps your computer busy. Przyfox's own background checks of Firefox (its open tabs, every 3 s) counted as typing or clicking, so for a second and a half after each one the whole window was redrawn on every frame. On such a page Przyfox used about 5% of a CPU core instead of about 57%, in testing; a change on an idle page shows in about 30 ms, and pages loaded as fast or faster.",
+        "Less memory while pages load: Firefox looked up a page's site names with up to 64 threads at once (each a browser Worker of about 10 MB), though a lookup takes no time here. Now it uses 2 of each kind. After a page with images from 30 sites, the tab used about 200 MB less, and pages loaded no slower, in testing.",
+        "On a device with less than 8 GB of memory, 4 idle engine threads are kept ready instead of 8: about 45 MB less at rest.",
+        "Without GPU acceleration, Firefox's drawing keeps its shared textures in smaller pieces: about 18 MB less on a page of text, drawn the same.",
+        "The launch page's WebGL check releases its GPU context right away."
+      ]
+    },
+    {
+      "id": 87,
+      "date": "2026-12-05",
+      "name": "Faster start on slow networks, less memory at launch",
+      "changes": [
+        "Firefox no longer waits for the relay race before it starts: it starts at once, and a connection it opens before a relay has answered waits for the winner. With a relay that took 3.5 s to answer, Firefox was ready 2.5 s sooner and the first page loaded 2.1 s sooner, in testing.",
+        "With Keep the engine ready on this device on, launches after the first read Firefox's front-end files (its window, fonts, emoji, uBlock Origin) from the kept files as Firefox asks for them, instead of holding all 111 MB in the page's memory while Firefox starts. The files Firefox's last start read are read ahead in a few large reads while the engine starts, so it starts as fast as before; the tab used about 80 MB less while Firefox started, in testing. The kept engine files are written again once, at the first launch of this update."
+      ]
+    },
+    {
+      "id": 86,
+      "date": "2026-12-05",
+      "name": "Crash reports name the open sites; JIT off after a crash",
+      "changes": [
+        "After Firefox stops with \"memory access out of bounds\" with the JavaScript JIT on, the next launch runs without the JIT once (a notice in Firefox says so), as it already did after a crash inside the JIT. A crash report from that launch says the JIT was off after a crash, so whether the crash still happens without it shows.",
+        "Crash reports list the sites that were open in Firefox (host names only, the one on screen first), so a crash can be tried again on the same site."
+      ]
+    },
+    {
+      "id": 85,
+      "date": "2026-12-05",
+      "name": "JIT crash fix, crash reports from every copy",
+      "changes": [
+        "Fixed Firefox stopping with \"memory access out of bounds\" with the JavaScript JIT on. The JIT kept a shortcut for creating objects of a class with the addresses of two objects that the garbage collector moves; after a move it could write into memory that now belonged to something else, and the next garbage collection crashed on it.",
+        "Crash reports from copies on other websites, downloaded files and the installed app now reach the developers: they go to pr0xyfox.dev (through the relays first) when the copy's own site can't take them. Before, they were lost (\"Failed to fetch\")."
+      ]
+    },
+    {
+      "id": 84,
+      "date": "2026-12-05",
+      "name": "Camera and microphone",
+      "changes": [
+        "Sites can use your camera and microphone. Przyfox asks which site wants what (Allow or Block), then your browser asks for the device as usual; the sound and picture go to the site. Voice and video recording, mic tests, voice search and webcam previews work.",
+        "Before, a site asking for the camera or microphone waited forever: Firefox in Przyfox had no devices. Calls (Discord, Meet) still don't work: they also need WebRTC, which this Firefox doesn't have."
+      ]
+    },
+    {
+      "id": 83,
+      "date": "2026-12-05",
+      "name": "Google as the start page; blob URL button",
+      "changes": [
+        "Firefox opens Google in its first tab, and the Home button goes there too. Options > Open after launch still takes any other page (about:home for Firefox's own).",
+        "At the bottom of the launch page: \"On Deledao? Open Przyfox in a blob URL\" reopens Przyfox in this tab at a blob: address."
+      ]
+    },
+    {
+      "id": 82,
+      "date": "2026-12-05",
+      "name": "Popups no longer stop Firefox; better relay choice",
+      "changes": [
+        "Fixed: when Firefox was ready before the relay race had picked a relay (often, with the engine kept on the device), it started with no relay at all and no site loaded until Przyfox was reopened. Firefox now always waits for the race's relay.",
+        "A site opening a popup (a login window, say) from a page with strict popup isolation (Cross-Origin-Opener-Policy) stopped Firefox with \"RuntimeError: unreachable\". The popup now opens without a link back to the page that opened it, which is what normal Firefox ends up doing too.",
+        "The relay race only counts a relay once a real HTTPS connection works through it, to a site on Cloudflare. Some relays answered fastest but couldn't reach any site on Cloudflare (Discord, Truffle and many more), so those showed \"not a secure connection\"."
+      ]
+    },
+    {
+      "id": 81,
+      "date": "2026-12-05",
+      "name": "UDP relays option for everyone",
+      "changes": [
+        "Options > UDP relays only is always shown now (it needed ?beta=1 at the end of the address). It makes the relay race use only relays that also carry UDP. Firefox doesn't send UDP yet, so for now it only narrows the list."
+      ]
+    },
+    {
+      "id": 80,
+      "date": "2026-12-04",
+      "name": "Opens straight into Firefox",
+      "changes": [
+        "Przyfox starts Firefox by itself: the page shows only a loading bar with what it's doing, and Firefox opens as soon as it's ready, with no Launch button to press.",
+        "The launch page (updates, credits, licenses) shows as a window over Firefox when it opens; close it with X, Close or Esc.",
+        "Ctrl + Q closes Firefox and brings you back to the full launch page, as before. ?autostart=0 opens the full launch page instead of starting Firefox by itself."
+      ]
+    },
+    {
+      "id": 79,
+      "date": "2026-12-04",
+      "name": "uBlock works right after Install",
+      "changes": [
+        "uBlock Origin installed from the launch page's Options is in Firefox at once when you press Launch. It used to come only from the next start, since the launch page had already prepared Firefox's files before you pressed Install.",
+        "Uninstall removes uBlock Origin from Firefox at its next start (Apply). It was only being turned off."
+      ]
+    },
+    {
+      "id": 78,
+      "date": "2026-12-04",
+      "name": "Options: uBlock Install button, Apply stays open",
+      "changes": [
+        "Options > uBlock Origin has an Install button: it downloads uBlock Origin (it says Installing... meanwhile) and keeps it on this device, then the switch turns it on and off without downloading again. Once installed, the button is Uninstall, which deletes it (Firefox removes the add-on at its next start).",
+        "Apply saves your options and restarts Firefox with them, and the Options window stays open; Apply can't be pressed again until Firefox has started.",
+        "Scrolling inside Options never scrolls the page behind it.",
+        "The launch page says Ctrl + Alt + R for Options, and under Licenses it says Ctrl + Alt + B sends your console log to the developers.",
+        "The activity report and Przyfox's other own requests now go through the relay that won the relay race first. They used to try the first relays in the list, which can be down, so the activity report was often not sent."
+      ]
+    },
+    {
+      "id": 77,
+      "date": "2026-12-03",
+      "name": "Own relay and HTTPS code, license fixes",
+      "changes": [
+        "Przyfox now uses its own WISP client for every website connection through the relay, instead of a third-party one. Same speed or slightly faster (10 to 20% on a fast relay in testing).",
+        "Report Bug, crash reports and Przyfox's other own requests use its own HTTPS client. It still checks each website's certificate, so a relay can't pretend to be Discord or pr0xyfox.dev.",
+        "License: Przyfox's own code is under its own license now (credit, Discord button and Proxyfox name on the launch page; no source has to be published). Gecko, Firefox and firefox-wasm, and Przyfox's changes to them, stay under the Mozilla Public License 2.0 only, with none of Przyfox's conditions added. Their source is in Licenses > Download (zip), which now also has the loader's scrolling changes, the scripts that make the changes, and the root certificate list."
+      ]
+    },
+    {
+      "id": 76,
+      "date": "2026-12-03",
+      "name": "Two speed options",
+      "changes": [
+        "Options > Smoother scrolling without a GPU (draw once): when Firefox draws on the CPU, its finished picture is shown as it is instead of being drawn twice. About 16% smoother scrolling in testing, with the same picture; it can use more CPU while a page sits still, so it's off by default.",
+        "Options > Remember sites' scripts: Firefox keeps the compiled form of sites' scripts with their saved files, so sites you open again run them sooner. It was already on; now it can be turned off."
+      ]
+    },
+    {
+      "id": 75,
+      "date": "2026-12-03",
+      "name": "Crash reports from loaders reach the website",
+      "changes": [
+        "A Przyfox opened by a loader on any other site sent its crash report to that site, which had nowhere to take it, so it was lost. It now goes to pr0xyfox.dev, which keeps it (30 days, no IP address) with the name of the site it came from.",
+        "Crash reports from proxyfox.codedbyzach.com are kept the same way."
+      ]
+    },
+    {
+      "id": 74,
+      "date": "2026-12-03",
+      "name": "Przyfox",
+      "changes": [
+        "Proxyfox is now called Przyfox everywhere it shows its name: the launch page, Firefox's logos and About window, messages, and the loader's tab.",
+        "The loader has no tab icon of its own any more, so nothing in it says what it is while it loads. Once Przyfox runs, it puts its icon and name on the loader's tab. Przyfox's own tab icon is built in, so it shows in every copy, a downloaded file too."
+      ]
+    },
+    {
+      "id": 73,
+      "date": "2026-12-03",
+      "name": "Relay list hidden",
+      "changes": [
+        "The relay list is no longer readable anywhere public: proxyfox.html and the loader carry it as invisible characters (each byte is one of the 256 Unicode variation selectors), and wisps.json is no longer in the public repository or on pr0xyfox.dev. Searching the files for \"wss://\" or a relay's name finds nothing.",
+        "Options > WISP server starts empty and shows the relay the race picks."
+      ]
+    },
+    {
+      "id": 72,
+      "date": "2026-12-03",
+      "name": "Options shows the relay in use",
+      "changes": [
+        "Options > WISP server shows the relay Proxyfox is actually using (the fastest one this time), not the first one in the list (itcode.vip). A relay you typed yourself stays as you typed it."
+      ]
+    },
+    {
+      "id": 71,
+      "date": "2026-12-03",
+      "name": "Relays checked for UDP (beta option)",
+      "changes": [
+        "The background relay check also finds out which relays carry UDP as well as TCP (some, like wisp.plutoniumnet.work, carry TCP only).",
+        "With ?beta=1 in the address, Options has \"UDP relays only\": only relays known to carry UDP are used. Nothing in Firefox uses UDP yet, so it changes nothing else for now."
+      ]
+    },
+    {
+      "id": 70,
+      "date": "2026-12-03",
+      "name": "Smaller proxyfox.html: 7-bit text and uBlock on demand",
+      "changes": [
+        "proxyfox.html is about 15 MB smaller: its engine files are stored as 7-bit text (18% bigger than the files themselves) instead of Base64 (33%). It still loads as fast; the first start on a device decodes them in about 0.2 s more.",
+        "uBlock Origin is no longer inside proxyfox.html (4 MB). The first time it's on, its files download through the relay from GitHub, are checked against the SHA-256 the page carries, and stay on this device for later launches."
+      ]
+    },
+    {
+      "id": 69,
+      "date": "2026-12-02",
+      "name": "YouTube loads fully with the JIT on",
+      "changes": [
+        "YouTube's scripts run in the interpreter while the JavaScript JIT stays on for every other site. With the JIT, YouTube's main script stopped with \"too much recursion\", so the video played but the comments, channel and account pictures never appeared, and Firefox then stopped with \"unreachable\". In testing, the whole page loads this way, with no errors and no crash."
+      ]
+    },
+    {
+      "id": 68,
+      "date": "2026-12-02",
+      "name": "Bug report note is optional",
+      "changes": [
+        "Report Bug (after a crash) and Ctrl+Alt+B send without a note: writing what happened is optional."
+      ]
+    },
+    {
+      "id": 67,
+      "date": "2026-12-02",
+      "name": "JIT crash fallback works again",
+      "changes": [
+        "When Firefox stops with an error inside the JavaScript JIT (\"index out of bounds\" was one), the next start runs with the JIT off once, as it was meant to. It hadn't worked since the engine's function names were left out of proxyfox.html: it looked for them in the crash's stack, which now only has numbers."
+      ]
+    },
+    {
+      "id": 66,
+      "date": "2026-12-02",
+      "name": "Options window tidied, GPU texts back to how they were",
+      "changes": [
+        "The GPU line on the launch page and the GPU notes in Options say what they said before update 65, without the speed numbers. With GPU acceleration chosen in Options, the gaming line shows your GPU's name instead of \"your GPU is fast\".",
+        "The Options window (Ctrl+Alt+R) shows the settings straight away, without a second Options heading inside it, and Improve Gaming Performance is at the top."
+      ]
+    },
+    {
+      "id": 65,
+      "date": "2026-12-02",
+      "name": "Options window, GPU details, quieter console",
+      "changes": [
+        "Ctrl+Alt+R opens Options as a window in the same tab, over the launch page or over Firefox, instead of reloading the page. Apply restarts Firefox with your changes when it's running (your tabs come back); Close or the X at the top right keeps them for its next start.",
+        "The GPU line shows your GPU's name and its measured speed against the cutoff (for example \"1,413 megapixels a second, fast: 400+\"), not just \"your GPU is fast\". Names like \"Vulkan 1.3.289 (Intel(R) Graphics (ADL-N\" now read \"Intel(R) Graphics (ADL-N)\".",
+        "Fewer red \"WebSocket connection failed\" lines in the console: relays that didn't answer are tried again after a week instead of a day, and the race reaches them last. The browser writes those lines itself, so a page can't hide them."
+      ]
+    },
+    {
+      "id": 64,
+      "date": "2026-12-02",
+      "name": "No more filter picking: the fastest relay wins",
+      "changes": [
+        "There's no Filter to choose any more (the Choose your filter screen and Options > Filter are gone). wisps.json is now one list of 257 relays, every one from the filter lists plus the new ones, without repeats.",
+        "Proxyfox races the relays and uses the first to answer, starting with the ones that were fastest last time. It only counts a relay that answers as a real WISP relay, so an address that merely accepts the connection no longer wins and leaves sites not loading.",
+        "After Firefox has its relay, every relay is tried in the background, two a second, so the next start knows which ones work for you and how fast. The race runs 20 at a time, because Chrome holds back extra connections by up to 5 seconds and slows every new connection after many failed ones at once."
+      ]
+    },
+    {
+      "id": 63,
+      "date": "2026-12-02",
+      "name": "Game crash fix (unreachable)",
+      "changes": [
+        "Fixed Firefox stopping with \"RuntimeError: unreachable\" on some game sites (selenite games). A Firefox safety check that only exists in test (nightly) builds stopped the whole browser when an error was thrown inside a game's frame; release Firefox doesn't have that check, and now Proxyfox doesn't either. Pages also run slightly faster without it."
+      ]
+    },
+    {
+      "id": 62,
+      "date": "2026-12-02",
+      "name": "Crash reports from every copy",
+      "changes": [
+        "Crash reports now come from every copy of Proxyfox: one opened by a loader (most of them), a downloaded file and the installed app, not just the website's own page. Before, those never sent one, so most crashes went unseen.",
+        "Send crash reports is no longer greyed out in a loader's copy."
+      ]
+    },
+    {
+      "id": 61,
+      "date": "2026-12-02",
+      "name": "Bug reports without your IP",
+      "changes": [
+        "Report Bug and Ctrl+Alt+B no longer send your IP address, and every report names only the site you used Proxyfox on, not its full address (a loader's own address is unique to your install)."
+      ]
+    },
+    {
+      "id": 60,
+      "date": "2026-12-02",
+      "name": "Crash reports send themselves",
+      "changes": [
+        "When Firefox stops, its crash report now goes to the Proxyfox team by itself, without your IP address or anything that identifies your device, so crashes get fixed even when nobody reports them. Send crash reports in Options (Ctrl+Alt+R) turns it off.",
+        "On Chromebooks with GPU acceleration, Firefox no longer stops with \"Cannot read properties of null (reading 'defaultFbo')\" when the browser takes the GPU away.",
+        "Activity reports, site checks and bug reports reuse one connection per relay."
+      ]
+    },
+    {
+      "id": 59,
+      "date": "2026-12-02",
+      "name": "Engine groundwork for deep scripts",
+      "changes": [
+        "The engine can now hand very deep JavaScript to Firefox's interpreter instead of stopping it with \"too much recursion\" (off until it is tested), so sites like ChatGPT can work with the JavaScript JIT on."
+      ]
+    },
+    {
+      "id": 58,
+      "date": "2026-12-01",
+      "name": "Deep recursion fixed for good",
+      "changes": [
+        "Scripts that recurse very deeply (through callbacks like map, getters, or a function calling itself), on a page or in a site's Web Worker, now get Firefox's normal \"too much recursion\" error instead of stopping Firefox with \"Maximum call stack size exceeded\". Every pattern was tested on the main thread and in Workers, with the JavaScript JIT on."
+      ]
+    },
+    {
+      "id": 57,
+      "date": "2026-12-01",
+      "name": "Deep recursion no longer stops Firefox",
+      "changes": [
+        "Games and sites whose scripts recurse very deeply (through callbacks like map, getters, or a function calling itself) stopped Firefox with \"Maximum call stack size exceeded\" when the JavaScript JIT was on. Now they get the normal \"too much recursion\" error a real Firefox gives, and Firefox keeps running.",
+        "If an engine thread reports an error, Proxyfox first checks whether Firefox still answers before saying it stopped."
+      ]
+    },
+    {
+      "id": 56,
+      "date": "2026-12-01",
+      "name": "Uses much less memory, same speed",
+      "changes": [
+        "Engine threads that have finished no longer keep their memory for the rest of the session: only a few stay ready, so after a busy page Proxyfox gives back hundreds of MB.",
+        "The engine is unpacked with a decoder that is thrown away afterwards, so the first visit and the first launch after an update no longer keep about 200 MB for nothing.",
+        "Once Firefox has started, the Firefox interface, fonts and uBlock files (about 140 MB) are read from the copy kept on your device instead of being held in memory.",
+        "Websites load just as fast as before: every change was measured on page loads before it went in."
+      ]
+    },
+    {
+      "id": 55,
+      "date": "2026-11-30",
+      "name": "Powered by GoldenUB",
+      "changes": [
+        "The launch page shows a Powered by GoldenUB badge under the credits. Its image loads through the relay, like Firefox's own traffic, never straight from this page."
+      ]
+    },
+    {
+      "id": 54,
+      "date": "2026-11-30",
+      "name": "8x deeper JavaScript, and Ctrl+Alt+B works inside Firefox",
+      "changes": [
+        "Sites that go deep in JavaScript, like ChatGPT and DuckDuckGo, should no longer stop with \"too much recursion\": scripts get 4 MB of stack instead of 512 KB (8 times deeper), from the engine's 64 MB, with no slowdown.",
+        "Ctrl+Alt+B now opens the console report box while Firefox is on screen too, not only on the launch page.",
+        "The console log is shorter: one line for the engine files instead of one per file, and routine lines that said everything was fine are gone, so reports show what matters."
+      ]
+    },
+    {
+      "id": 53,
+      "date": "2026-11-30",
+      "name": "Options behind Ctrl+Alt+R, privacy policy and terms",
+      "changes": [
+        "The launch page is simpler: Options and Improve Gaming Performance are hidden and Proxyfox just starts. Press Ctrl+Alt+R on the launch page to change them (on a phone or tablet, add ?options=1 to the address).",
+        "The launch page links to the new Privacy Policy and Terms of Service."
+      ]
+    },
+    {
+      "id": 52,
+      "date": "2026-11-28",
+      "name": "Send the console with Ctrl+Alt+B",
+      "changes": [
+        "Press Ctrl+Alt+B any time to send the recent console log and a short note to the developers, without waiting for a crash. Only your note, the log and the build details go, never page contents, cookies or your access code."
+      ]
+    },
+    {
+      "id": 51,
+      "date": "2026-11-27",
+      "name": "Long sessions don't crash",
+      "changes": [
+        "Proxyfox keeps its memory in check during long sessions: Firefox's caches are smaller and are freed every 10 minutes once it grows, and the limit now matches your device, so a Chromebook with less memory is protected too.",
+        "Only when memory is nearly full are the tabs you aren't looking at unloaded (they stay open and load again when clicked).",
+        "If memory still runs out, a notice tells you to save your work, and a minute later Proxyfox restarts by itself and reopens your tabs, instead of crashing. Restart now in the notice does it at once."
+      ]
+    },
+    {
+      "id": 50,
+      "date": "2026-11-27",
+      "name": "Stolen copies stay out",
+      "changes": [
+        "A copy of Proxyfox found to be stolen no longer starts the browser at all, not even if its warning screen is taken out. This check is part of the startup, so removing it stops Proxyfox from running."
+      ]
+    },
+    {
+      "id": 49,
+      "date": "2026-11-27",
+      "name": "Stolen copies found by their code",
+      "changes": [
+        "Stolen copies of Proxyfox are recognized by their launcher's code too, not only by their address, so their new addresses are stopped without being added one by one."
+      ]
+    },
+    {
+      "id": 48,
+      "date": "2026-11-27",
+      "name": "Fastest relay of your filter",
+      "changes": [
+        "Proxyfox tries every relay for your filter at once and uses the fastest, not just the first six on the list. If none of them connect, it tries every other relay at once."
+      ]
+    },
+    {
+      "id": 47,
+      "date": "2026-11-27",
+      "name": "Stolen copies stopped",
+      "changes": [
+        "Proxyfox no longer runs on sites that publish stolen, rebranded copies of it. They show a notice pointing to the real Proxyfox instead."
+      ]
+    },
+    {
+      "id": 46,
+      "date": "2026-11-27",
+      "name": "Exact pages in activity",
+      "changes": [
+        "The activity report shows the exact page Proxyfox was opened from (path and query), not just the site. Anything in the address that could be a secret, like an access code, a token or a password, is taken out first."
+      ]
+    },
+    {
+      "id": 45,
+      "date": "2026-11-26",
+      "name": "Finding new Proxyfox sites",
+      "changes": [
+        "Proxyfox tells its activity map which site it was opened from as soon as the page opens, not once Firefox has started, and also when your IP can't be looked up. New sites running Proxyfox (including copies of the loader on hosts like jsDelivr) are found right away.",
+        "Fixed: opened by a loader, Proxyfox couldn't send anything through its relay (activity reports, and Report Bug in the crash dialog): every request failed inside the loader's frame. Both work there now."
+      ]
+    },
+    {
+      "id": 44,
+      "date": "2026-11-26",
+      "name": "Fastest relay",
+      "changes": [
+        "Proxyfox uses whichever relay answers first: purely the fastest, no matter where it is in the list. It also starts using it right away instead of waiting a moment for others."
+      ]
+    },
+    {
+      "id": 43,
+      "date": "2026-11-26",
+      "name": "Activity map",
+      "changes": [
+        "Proxyfox shows up on its activity map wherever it runs (the website, your own domain, a copy of the loader, the app, a saved file): your city goes through the relay, never your IP address itself."
+      ]
+    },
+    {
+      "id": 42,
+      "date": "2026-11-25",
+      "name": "Faster and lighter",
+      "changes": [
+        "Reduce motion (Options, on by default): websites skip decorative animations, so animated pages use far less CPU (Discord's home page: 75% less at rest) and scrolling is smoother. Turn it off to see websites' animations.",
+        "Relays are tried together and the fastest one is used, so a relay that's down no longer delays the start by 3 seconds.",
+        "Less work per network packet, which leaves more time for Firefox during downloads and video.",
+        "Proxyfox is about 2 MB smaller."
+      ]
+    },
+    {
+      "id": 41,
+      "date": "2026-11-25",
+      "name": "Fewer crashes in single-thread mode",
+      "changes": [
+        "Proxyfox no longer stops when a website starts a background worker (YouTube does while it plays) in single-thread mode, which Proxyfox uses when the page isn't cross-origin isolated (opened inside another page, for example)."
+      ]
+    },
+    {
+      "id": 40,
+      "date": "2026-11-25",
+      "name": "Trackpad scrolling",
+      "changes": [
+        "YouTube Shorts moves one Short per swipe on a trackpad, instead of skipping several.",
+        "Scrolling with a trackpad is smoother and stops when your fingers do: scroll steps that arrive while Firefox is busy are combined instead of piling up.",
+        "Small trackpad movements aren't lost, and websites see the right scroll amounts and timing."
+      ]
+    },
+    {
+      "id": 39,
+      "date": "2026-11-24",
+      "name": "Smaller updates",
+      "changes": [
+        "Updates download only the parts of Proxyfox that changed, usually about 2 MB instead of the whole 67 MB, on the website and in the loader. A new Firefox engine still downloads everything."
+      ]
+    },
+    {
+      "id": 38,
+      "date": "2026-11-24",
+      "name": "Update now in the loader",
+      "changes": [
+        "Opened by the loader, Check for updates has Update now, like on the website: the loader downloads the update and Proxyfox restarts with it, instead of waiting for the next time you open Proxyfox."
+      ]
+    },
+    {
+      "id": 37,
+      "date": "2026-11-24",
+      "name": "Choose your filter",
+      "changes": [
+        "The first time Proxyfox opens, it asks which web filter your network uses (Choose your filter), and uses the relays that work on it first. Change it in Options > Filter.",
+        "Opened by the loader, the filter you pick there is used, so it isn't asked again."
+      ]
+    },
+    {
+      "id": 36,
+      "date": "2026-11-22",
+      "name": "Loader fixes",
+      "changes": [
+        "Opened by the loader (loader.html or loader.svg) on a website, Keep the engine ready works again: it was off, as if Proxyfox had been opened from a file.",
+        "Opened by the loader, the note under Send crash reports says why they're off there (they go to the main website, which needs its access code), instead of \"a file opened from disk\"."
+      ]
+    },
+    {
+      "id": 35,
+      "date": "2026-11-22",
+      "name": "Relay check",
+      "changes": [
+        "The launch page's Network check tries the relays in order, as Firefox does, and shows the one that answers, instead of saying the first one isn't reachable."
+      ]
+    },
+    {
+      "id": 34,
+      "date": "2026-11-21",
+      "name": "Relays and updates in the loader",
+      "changes": [
+        "Proxyfox tries 15 relays, top to bottom, instead of one.",
+        "Opened from proxyfox.svg, Check for updates works again (it said \"version.json is not a valid URL\") and says a new version opens by itself the next time."
+      ]
+    },
+    {
+      "id": 33,
+      "date": "2026-11-21",
+      "name": "Report Bug",
+      "changes": [
+        "When Firefox stops, the dialog has a Report Bug button: write what you were doing and press Send report, and your message, the error details, the console log and your IP address go to the Proxyfox team's Discord through the relay. Nothing is sent unless you press Send.",
+        "The installed app's description credits CodedbyZach, zaka13alt and cdrlol."
+      ]
+    },
+    {
+      "id": 32,
+      "date": "2026-11-21",
+      "name": "Nearby relay and Firefox fixes",
+      "changes": [
+        "With Nearby relay servers on, sites no longer stay at \"Connected to ...\" without loading: the nearby relay ignored every connection Firefox asked it to open. It also opens at most 5 connections of its own now (Cloudflare allows 6 at once) and passes the rest to the next relay. Both were fixed on the server, for every copy.",
+        "Opened in Firefox, Proxyfox no longer deletes the engine kept on your device and reloads the page when Firefox runs out of memory for compiled code; it says to close and reopen your browser instead. This happened most after many reloads in one browser session.",
+        "Change options is no longer undone a second later when the page reloads by itself: the options stay unlocked until you press Launch."
+      ]
+    },
+    {
+      "id": 31,
+      "date": "2026-11-21",
+      "name": "New engine build",
+      "changes": [
+        "Built from source with every engine fix: the JavaScript JIT stays off Web Workers, and Back and Forward ask the page itself whether it can be left.",
+        "If Firefox stops inside the JavaScript JIT (some game sites, such as CrazyGames, still make it stop), the next launch runs without the JIT once and says so, so it doesn't stop again right away. Turning the JIT off in Options avoids it for good.",
+        "Firefox no longer tries to start a separate tab process (which this single-process build can't run) on some sites.",
+        "Software mode can copy the frame Firefox's own renderer already drew instead of drawing the whole page again (?drawonce=1 to try it).",
+        "proxyfox.html is 2.7 MB smaller: Firefox's on-device AI libraries, its translations language detector and the AI window's prompts are left out. All three are turned off in Proxyfox, so nothing changes.",
+        "Check for updates and Update now ask the website first again, the fastest way. Only when the website can't be reached (a network that blocks it) do they go through Firefox's relay."
+      ]
+    },
+    {
+      "id": 30,
+      "date": "2026-11-20",
+      "name": "JIT switch fix",
+      "changes": [
+        "The JavaScript JIT switch in Options is now locked while Firefox starts behind the launch page, like the other options. Before, it could be turned off after Firefox had already started with it on, so it looked off but stayed on until the next visit. To change it, use Change options (it reloads the page without starting Firefox early)."
+      ]
+    },
+    {
+      "id": 29,
+      "date": "2026-11-20",
+      "name": "Nearby relay servers",
+      "changes": [
+        "Options > Nearby relay servers (on by default): websites load through a relay in the Cloudflare data center closest to you. Sites it can't reach itself are passed on to the relays in wisps.json, so every site still loads. If Firefox stops with an error, the error box has a button to reload without it.",
+        "Check for updates and Update now go through Firefox and its relay once Firefox runs, so updates work where a network blocks the website but not the relay. Before Firefox starts, the page asks the website as before."
+      ]
+    },
+    {
+      "id": 28,
+      "date": "2026-11-19",
+      "name": "Back from another tab",
+      "changes": [
+        "When your browser takes back the GPU while Proxyfox's tab is in the background, Firefox no longer stops with \"Firefox can't draw\": when you come back it starts again by itself without the GPU for that tab, and your tabs come back. Reloading the page uses the GPU again.",
+        "Back on the tab after more than a minute away, Proxyfox checks the relay still answers and moves to the next one in wisps.json if it doesn't."
+      ]
+    },
+    {
+      "id": 27,
+      "date": "2026-11-19",
+      "name": "Options save right away",
+      "changes": [
+        "Options are saved the moment you change them. Before, only Launch saved them: a change and then a reload (or your next visit) started Firefox with the old options, so a switch you turned off, such as uBlock Origin, came back on."
+      ]
+    },
+    {
+      "id": 26,
+      "date": "2026-11-18",
+      "name": "Back button fix",
+      "changes": [
+        "Back and Forward no longer stop Firefox on pages that ask before you leave (a \"leave page\" handler, as on Forgejo and Gitea sites and many forms) or that use the Navigation API."
+      ]
+    },
+    {
+      "id": 25,
+      "date": "2026-11-18",
+      "name": "Backup relays",
+      "changes": [
+        "Websites load through the first relay in wisps.json that connects; if the top one is down, the next one is used, and so on.",
+        "With no network, Proxyfox says \"Wifi is needed to access sites.\" (on the launch page and in Firefox) and connects by itself when the network is back."
+      ]
+    },
+    {
+      "id": 24,
+      "date": "2026-11-18",
+      "name": "Tabs kept when you quit",
+      "changes": [
+        "Quitting Firefox no longer forgets your tabs: they are saved as you quit, and the empty tab Firefox is reset to behind the launch page no longer replaces them."
+      ]
+    },
+    {
+      "id": 23,
+      "date": "2026-11-18",
+      "name": "A quieter start",
+      "changes": [
+        "The console no longer shows Firefox's start-up complaints that it isn't a desktop install (no command line, no profile lock, no distribution.ini, a process actor registered twice) or its session file error. Instead it says when Proxyfox has saved your open tabs for next time, checked by reading them back."
+      ]
+    },
+    {
+      "id": 22,
+      "date": "2026-11-18",
+      "name": "YouTube's script error fixed",
+      "changes": [
+        "Sites no longer see a Push API this Firefox can't provide: reading it threw an error (NS_ERROR_FACTORY_NOT_REGISTERED) inside sites' own scripts, YouTube's main script among them. Push notifications from sites weren't possible here before either."
+      ]
+    },
+    {
+      "id": 21,
+      "date": "2026-11-18",
+      "name": "A quieter console, and one relay connection again",
+      "changes": [
+        "The console no longer fills with the engine's noise (thousands of JavaScript JIT \"unsupported\" lines a minute on busy sites, sites' \"unreachable code\" warnings, Firefox's blocked remote settings), so real errors stay visible. ?verbose=1 shows everything.",
+        "Firefox uses one connection to the relay again, as before update 19, while crashes reported since then (YouTube) are looked into. ?relays=3 turns the three connections back on."
+      ]
+    },
+    {
+      "id": 20,
+      "date": "2026-11-18",
+      "name": "AI chatbot sidebar works",
+      "changes": [
+        "The AI chatbot sidebar (ChatGPT, Claude, Gemini, Copilot, Le Chat) loads the chatbot you choose. Before, it stayed blank: it opened the chatbot in a separate Firefox process, which this one-process Firefox doesn't have."
+      ]
+    },
+    {
+      "id": 19,
+      "date": "2026-11-17",
+      "name": "Three connections to the relay",
+      "changes": [
+        "Firefox's connections now go over 3 connections to the relay instead of 1, each new one on the least busy. On Wi-Fi or a busy network, a lost packet used to hold up every page, image and script at once until it was sent again; now it holds up only what shares its connection. ?relays=N sets how many (1 to 8)."
+      ]
+    },
+    {
+      "id": 18,
+      "date": "2026-11-17",
+      "name": "JavaScript JIT on by default",
+      "changes": [
+        "Fixed the rare stop with the JavaScript JIT on: a site's Web Worker cleaning up its memory could corrupt Firefox's own (it traced the JIT's objects, which belong to Firefox's main thread). In a stress test the JIT stopped Firefox in 6 of 17 launches before, none in 30 after.",
+        "So the JIT is on by default: sites' JavaScript runs several times faster. Options > JavaScript JIT turns it off; a choice you make there is kept."
+      ]
+    },
+    {
+      "id": 17,
+      "date": "2026-11-17",
+      "name": "Firefox starts early on your first visit too",
+      "changes": [
+        "Firefox now starts behind the launch page as soon as it's ready on your first visit too, as it already did on later visits, so Launch opens it sooner. To change options first, use Change options under them (the page reloads without starting early)."
+      ]
+    },
+    {
+      "id": 16,
+      "date": "2026-11-17",
+      "name": "Firefox shows sooner",
+      "changes": [
+        "Firefox's window shows as soon as it can be used, about 0.3 s sooner: Proxyfox's own setup (passkeys, files and devices, settings) finishes in the moments after, before any page opens."
+      ]
+    },
+    {
+      "id": 15,
+      "date": "2026-11-17",
+      "name": "A faster first page after start",
+      "changes": [
+        "While you type your first address, Firefox's warm-up also does a heavier round of styling, layout and JavaScript (about 0.2 s, out of sight), so the browser has optimized that part of the engine before your page: in testing the first page after start and the next site took about 6% less time."
+      ]
+    },
+    {
+      "id": 14,
+      "date": "2026-11-16",
+      "name": "JavaScript JIT option and a quicker address bar",
+      "changes": [
+        "Options > JavaScript JIT (experimental): sites' JavaScript is compiled instead of interpreted, 3 to 4 times faster in testing. Off by default. It no longer stops Firefox when a site's Web Worker runs JavaScript: Workers keep the interpreter.",
+        "The address bar takes typing right away the first time you click it: what it loads then is loaded while Firefox is idle after starting."
+      ]
+    },
+    {
+      "id": 13,
+      "date": "2026-11-14",
+      "name": "Uploads, downloads, copy and paste, colors, location, notifications and printing",
+      "changes": [
+        "Upload buttons open your computer's file picker, and the files you choose reach the site. Before, they did nothing.",
+        "Finished downloads are saved to your computer like any download. Before, they stayed inside Firefox. Show in folder, or opening a finished download, saves it again.",
+        "Ctrl+V pastes without asking for clipboard permission.",
+        "Color fields open a color picker.",
+        "Sites can get your location and show notifications, through your browser (it asks you the first time).",
+        "Printing (Ctrl+P or a site's Print button) prints a picture of the page through your browser: this Firefox was built without its own printing."
+      ]
+    },
+    {
+      "id": 12,
+      "date": "2026-11-14",
+      "name": "Small fixes for prompts and reopened tabs",
+      "changes": [
+        "While a site's prompt box is open, Tab and Shift+Tab stay inside it instead of moving to the page behind, and screen readers name its text field after the question.",
+        "With Open after launch set, a reopened copy of that page no longer opens next to it."
+      ]
+    },
+    {
+      "id": 11,
+      "date": "2026-11-13",
+      "name": "Passkeys",
+      "changes": [
+        "Sites can save a passkey and sign you in with it. Before, every passkey request failed at once. Each time, Proxyfox asks you first, and when your computer has Windows Hello, it asks for Windows Hello too (the first time, it sets Windows Hello up for Proxyfox's passkeys).",
+        "Passkeys are kept in your Proxyfox profile on this device. Passkeys saved in Windows or on your phone can't be used here, since a passkey only works on its own site's address."
+      ]
+    },
+    {
+      "id": 10,
+      "date": "2026-11-13",
+      "name": "Your tabs come back, and alerts work",
+      "changes": [
+        "A site's alert, confirm and prompt boxes no longer freeze Firefox: they show over Firefox, and the site gets your answer. Before, the box could never be closed and only reloading the page got Firefox back.",
+        "Your tabs come back when Firefox starts: the one you were on loads, the others load when you click them (Options: Reopen your tabs). After Firefox stopped with an error, a Reopen tabs button brings them back instead, in case one of them stopped it.",
+        "Proxyfox asks your browser to keep its storage (your Firefox profile and the engine kept on your device) even when the disk runs low, so it isn't deleted without asking.",
+        "The website sends three more security headers: no MIME sniffing, no Referer to other sites, and only this site may show Proxyfox in a frame."
+      ]
+    },
+    {
+      "id": 9,
+      "date": "2026-11-13",
+      "name": "Fewer out-of-memory crashes",
+      "changes": [
+        "When the engine's memory nears its 4 GB limit, Firefox is told memory is low, as an operating system would tell it, so it frees decoded images, pages kept for Back and Forward and its other caches, and collects garbage. It never heard that before, so a big site (Discord, for example) could fill the 4 GB until Firefox stopped or froze, however much memory your computer has.",
+        "Firefox keeps at most 256 MB of decoded images (it kept up to 1 GB) and 2 previous pages for Back and Forward (it kept up to 8). It had sized these for a device with 4 GB to spare, while the engine has 4 GB for everything.",
+        "After Firefox stops with an error, the next launch doesn't open your Open after launch page by itself, and a notice in Firefox says so: a page that made Firefox stop no longer stops it again at every launch. The launch after that opens it as before.",
+        "Error details (and crash reports) say how much memory the engine had reached, whether Firefox had been told memory was low, and how many other Proxyfox tabs were open."
+      ]
+    },
+    {
+      "id": 8,
+      "date": "2026-11-13",
+      "name": "Proxyfox app name and a sharper picture",
+      "changes": [
+        "The installed app is called Proxyfox.",
+        "On a high-resolution screen (a laptop at 125% or 150% scaling, for example) with a fast GPU, Firefox is now drawn with as many pixels as your screen has, so text and images are sharp instead of slightly blurry. Options > Resolution still lets you pick another step, and your choice is kept."
+      ]
+    },
+    {
+      "id": 7,
+      "date": "2026-11-13",
+      "name": "Faster pages and a smaller download",
+      "changes": [
+        "The first website you open after Firefox starts loads much faster: the warm-up from update 4 now really runs (it never had in a released build), it also warms up Firefox's network code, images, stylesheets and scripts, and it loads the parts of Firefox that page used to wait for.",
+        "Going back to a site loads faster: scripts Firefox already compiled are reused instead of compiled again (a page with 3 MB of scripts: 0.19 s instead of 0.35 s).",
+        "HTTPS downloads are 10 to 15% faster: Firefox now prefers the encryption that runs fastest without the processor's AES instructions (ChaCha20).",
+        "proxyfox.html is 5 MB smaller, and the engine kept on your device 55 MB smaller.",
+        "Right after Firefox starts, it connects to the sites you visit most, so the first of them opens sooner.",
+        "Pop-ups that sites open with a size (sign-in windows, for example) open as tabs. They didn't open at all before: Firefox's own defaults had been overriding several of Proxyfox's settings.",
+        "Less background work: no profile backups, and with Block Firefox's background calls no telemetry pings, Mozilla experiments, in-product messages or translations. Tabs' state is saved every 60 seconds instead of every 15, and a site gets up to 10 connections at once instead of 6."
+      ]
+    },
+    {
+      "id": 6,
+      "date": "2026-11-12",
+      "name": "Faster, and text in every language",
+      "changes": [
+        "Firefox draws with your GPU when the launch page's short test finds one faster than drawing on the CPU: pages, scrolling, animation and video take much less of your computer's time. Unchecking GPU acceleration in Options keeps it off.",
+        "On later visits Firefox starts while the launch page is open, so Launch shows it at once or as soon as it's up (Change options reloads the page without that).",
+        "Sites' scripts are kept compiled from their first visit (it was the fifth), so repeat visits skip compiling them.",
+        "Text in every language and most symbols shows instead of boxes with a code in them: Chinese, Japanese, Korean, Arabic, Hebrew, Hindi and India's other scripts, Thai, Burmese, Khmer, arrows, math, stars, checks and more. Serif text and code have their own fonts.",
+        "Licenses, at the bottom of this page, has the source of the Mozilla Public License files the page changes, as a zip."
+      ]
+    },
+    {
+      "id": 5,
+      "date": "2026-11-12",
+      "name": "Color emoji, sound fixes and crash reports",
+      "changes": [
+        "Emoji are in color (Noto Color Emoji) instead of black and white.",
+        "Firefox no longer stops when a site plays sound with Web Audio (games, music players, many ads).",
+        "Sound no longer starts by itself when you open a site: as in Firefox, a site can play sound once you click or type on it. Firefox's settings (Privacy & Security, Autoplay) change this.",
+        "Muted videos stay silent, and video volume and mute buttons work.",
+        "Videos play smoothly again without GPU acceleration: about 26 of a video's 30 frames a second reach the screen (about 12 did since the last update).",
+        "Several tabs' Web Audio plays together, and a page's sound ending no longer leaves noise behind.",
+        "When Firefox stops with an error, the error details go to the website so the problem can be fixed (Options: Send crash reports)."
+      ]
+    },
+    {
+      "id": 4,
+      "date": "2026-11-11",
+      "name": "Faster first page and later launches",
+      "changes": [
+        "The first website you open after Firefox starts loads about a third faster: while you type its address, Firefox warms up on a small built-in page you don't see.",
+        "Pages with many files load 20 to 50% faster: Firefox no longer holds back a page's requests (request pacing).",
+        "Later launches from the website are faster: the launch page loads without the engine files your device already keeps, and Firefox keeps its compiled start-up scripts in your saved profile.",
+        "The connection to the relay opens while Firefox starts, so the first page doesn't wait for it.",
+        "Without GPU acceleration, Firefox's window is only drawn again when something changed, which leaves more time for loading pages."
+      ]
+    },
+    {
+      "id": 3,
+      "date": "2026-11-11",
+      "name": "Faster launch",
+      "changes": [
+        "The launch page is ready about half a second sooner: the unpacked engine isn't checked a second time (the packed copy still is).",
+        "Firefox can start about a second sooner: the engine compiles straight from memory while the launch page is open, without a 222 MB copy.",
+        "On the website, the unpacked engine is kept on your device (about 340 MB), so later launches skip unpacking it. Options > Keep the engine ready on this device turns it off."
+      ]
+    },
+    {
+      "id": 2,
+      "date": "2026-11-11",
+      "name": "Green look and the Proxyfox icon",
+      "changes": [
+        "The launch page is green instead of orange.",
+        "The launch page and the installed app show the Proxyfox icon (the site's tab icon) instead of a globe."
+      ]
+    },
+    {
+      "id": 1,
+      "date": "2026-11-10",
+      "name": "Discord and hCaptcha fix, color emoji, Check for updates",
+      "changes": [
+        "Fixed Firefox stopping with \"index out of bounds\" (or \"function signature mismatch\") when a website's Web Worker that used the Cache API ended, as on Discord with hCaptcha.",
+        "Emoji draw in color instead of boxes with their code.",
+        "With GPU acceleration on: the screen is drawn again when you come back to the tab, and if your browser takes the GPU surface back, a message says so and offers to reload without GPU acceleration.",
+        "Check for updates at the bottom of the launch page."
+      ]
+    }
+  ]
+}
