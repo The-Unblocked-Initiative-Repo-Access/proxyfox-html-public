@@ -11,7 +11,7 @@ import { fileURLToPath } from 'node:url';
 
 const HERE = path.dirname(fileURLToPath(import.meta.url));
 const OUT = path.join(HERE, '..', 'loader.svg'); // proxyfox.svg is a redirect to loader.html (old links)
-// No tab icon (update 74): nothing in the loader says what it is while it loads. Once Przyfox runs
+// No tab icon (update 74): nothing in the loader says what it is while it loads. Once Proxyfox runs
 // in its frame, it puts its own icon and name on this page (app.js brandLoaderTab).
 
 // The relays, built into the loader as invisible characters (hidden-list.js; update 73), so the loader
@@ -46,18 +46,25 @@ const bundle = await build({
   define: { __WISPS__: JSON.stringify(hidden) },
   charset: 'utf8', // the invisible characters stay as they are (not \u escapes)
 });
+// The name where a web filter can read it (update 95): the tab title, and "Proxyfox" as a word in
+// the script's text, spelled with a Cyrillic "о" (U+043E) in place of the Latin "o". It looks the
+// same, but a filter searching for "proxy" doesn't find it. Identifiers, header names and storage
+// keys stay as they are (only the whole word, not part of a longer name). proxyfox.html does the
+// same for its own page (resources/pack.mjs in the private repository).
+const TITLE = 'Prоxyfox';
+const loaderJs = bundle.outputFiles[0].text.replace(/(?<![\w$-])Proxyfox(?![\w$])/g, TITLE);
 // Inside CDATA only "]]>" can end the script early: split it across two CDATA sections.
-const js = bundle.outputFiles[0].text.replace(/]]>/g, ']]]]><![CDATA[>');
+const js = loaderJs.replace(/]]>/g, ']]]]><![CDATA[>');
 
 const svg = `<?xml version="1.0" encoding="UTF-8"?>
-<!-- Przyfox: Made by CodedbyZach, zaka13alt and cdrlol. A loader that downloads proxyfox.html
+<!-- Proxyfox: Made by CodedbyZach, zaka13alt and cdrlol. A loader that downloads proxyfox.html
      through a WISP relay and runs it. Licensed under the GNU AGPL 3.0 with an attribution term
      (LICENSE in https://github.com/The-Unblocked-Initiative-Repo-Access/proxyfox-html-public).
-     It runs only a proxyfox.html signed by Przyfox (proxyfox.html.sig).
+     It runs only a proxyfox.html signed by Proxyfox (proxyfox.html.sig).
      Built from svg/loader.js by svg/make-svg.mjs. -->
 <svg xmlns="http://www.w3.org/2000/svg" xmlns:xhtml="http://www.w3.org/1999/xhtml"
      width="100%" height="100%" style="display:block;margin:0;padding:0;background:#131211;">
-  <title>Przyfox</title>
+  <title>${TITLE}</title>
   <foreignObject x="0" y="0" width="100%" height="100%">
     <xhtml:iframe id="pf-frame"
       allow="cross-origin-isolated; clipboard-read; clipboard-write; fullscreen; geolocation; autoplay; publickey-credentials-create; publickey-credentials-get"
@@ -76,18 +83,18 @@ console.log(`make-svg: wrote ${OUT} (${(svg.length / 1048576).toFixed(2)} MB)`);
 
 // The same loader as an HTML page (loader.html), for hosts that take HTML but not SVG.
 // In HTML a script can't contain "</script", so that is escaped instead of "]]>".
-const htmlJs = bundle.outputFiles[0].text.replace(/<\/(script)/gi, '<\\/$1').replace(/<!--/g, '<\\!--');
+const htmlJs = loaderJs.replace(/<\/(script)/gi, '<\\/$1').replace(/<!--/g, '<\\!--');
 const html = `<!doctype html>
-<!-- Przyfox: Made by CodedbyZach, zaka13alt and cdrlol. A loader that downloads proxyfox.html
+<!-- Proxyfox: Made by CodedbyZach, zaka13alt and cdrlol. A loader that downloads proxyfox.html
      through a WISP relay and runs it. Licensed under the GNU AGPL 3.0 with an attribution term
      (LICENSE in https://github.com/The-Unblocked-Initiative-Repo-Access/proxyfox-html-public).
-     It runs only a proxyfox.html signed by Przyfox (proxyfox.html.sig).
+     It runs only a proxyfox.html signed by Proxyfox (proxyfox.html.sig).
      Built from svg/loader.js by svg/make-svg.mjs. -->
 <html lang="en">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Przyfox</title>
+<title>${TITLE}</title>
 <link rel="manifest" href="manifest.webmanifest">
 <meta name="theme-color" content="#131211">
 <style>html, body { margin: 0; height: 100%; background: #131211; overflow: hidden; }</style>

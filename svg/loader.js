@@ -39,7 +39,7 @@ function relays() {
 const PUBLIC_KEY = { kty: 'EC', crv: 'P-256', x: 'g6ninswrJTM9o-G1PSQXPRAXvrOILC7-fVOIVR8plng', y: 'x9iac4XTqmRNVRoynlrAeW1nkSoyyL4ijBX5LL0Xiz8' };
 const CACHE = 'proxyfox-svg';
 const TEST = globalThis.__proxyfoxSvgTest || null; // local tests only: { base, relays, noDirect }
-// Beta updates (Przyfox's launch page, update 92: the same storage key): the beta branch, which has
+// Beta updates (Proxyfox's launch page, update 92: the same storage key): the beta branch, which has
 // every update as soon as it's built (signed like main). If it can't be had, main for this load.
 const BETA_BASE = BASE.replace(/main\/$/, 'beta/');
 const BETA_KEY = 'proxyfox-beta';
@@ -247,7 +247,7 @@ async function branchSignature() {
   const ok = sig?.format === 1 && /^[0-9a-f]{64}$/.test(sig.sha256) && Number.isInteger(sig.size) && await crypto.subtle.verify(
     { name: 'ECDSA', hash: 'SHA-256' }, key, Uint8Array.from(atob(sig.signature), (c) => c.charCodeAt(0)),
     new TextEncoder().encode(`proxyfox.html\n${sig.sha256}\n${sig.size}\n`));
-  if (!ok) throw new Error('proxyfox.html.sig is not signed by Przyfox');
+  if (!ok) throw new Error('proxyfox.html.sig is not signed by Proxyfox');
   return sig;
 }
 
@@ -381,7 +381,7 @@ async function keep(cache, sig, body) {
   }
 }
 
-// The loading bar: while Przyfox downloads (or, from this device, starts); gone once it shows.
+// The loading bar: while Proxyfox downloads (or, from this device, starts); gone once it shows.
 function progressBar(n, total) {
   $('pf-progress').style.display = 'flex';
   const pct = total ? Math.min(n >= total ? 100 : 99, (n / total) * 100) : 0;
@@ -478,7 +478,7 @@ async function show(body, sha256 = '') {
 // Installable app (PWA): loader-sw.js keeps this page so the installed app opens without a network.
 // Its scope is /loader (loader.html, loader.svg): sw.js keeps the rest of the site.
 //
-// It also gives Przyfox real threads: Przyfox is multi-threaded (and keeps its profile) only on a
+// It also gives Proxyfox real threads: Proxyfox is multi-threaded (and keeps its profile) only on a
 // cross-origin isolated page, which takes COOP/COEP headers that some hosts (GitHub Pages, a CDN
 // pull zone) don't send. loader-sw.js adds them to the loader page it serves; on the first visit
 // there is no worker yet, so once it is active the page reloads once under it.
@@ -499,9 +499,9 @@ async function registerAppWorker() {
   }
 }
 
-// Update now (Przyfox's Check for updates, inside this frame): Przyfox can't replace itself here, so
+// Update now (Proxyfox's Check for updates, inside this frame): Proxyfox can't replace itself here, so
 // it asks this page, which gets the newest signed proxyfox.html (the one the background check already
-// downloaded, or now, through the relays), keeps it and restarts the frame with it. Przyfox shows the
+// downloaded, or now, through the relays), keeps it and restarts the frame with it. Proxyfox shows the
 // progress it's sent: proxyfox-update-started, -progress { got, total }, -ready, -none, -error { message }.
 let background = null; // the background update check of this open (start)
 let backgroundProgress = null; // set while Update now waits for that download
@@ -540,7 +540,7 @@ addEventListener('message', async (e) => {
 // runs (pr0xyfox.dev, a BYOD domain, a copy on another site, a file), with the exact page it is on
 // (no fragment, and no query parameter that could be a secret) and the visitor's IP for the map.
 // Sent through the relays like the download (a network that blocks pr0xyfox.dev doesn't stop it),
-// else straight from the page. Przyfox reports again when it starts (kind app).
+// else straight from the page. Proxyfox reports again when it starts (kind app).
 const REPORT = 'https://pr0xyfox.dev/v';
 const SECRET_PARAM = /code|token|key|pass|pwd|secret|sess|auth|sig|otp|pin|jwt|cred|login|mail|user|account|phone/i;
 function pageAddress() {
@@ -595,13 +595,13 @@ async function start() {
   if (kept) {
     progressBar(1, 1);
     await show(await kept.blob(), kept.headers.get('X-Sha256') || '');
-    // A newer signed file for the next open, in the background (Update now in Przyfox uses it).
+    // A newer signed file for the next open, in the background (Update now in Proxyfox uses it).
     background = (async () => {
       const sig = await latestSignature();
       if (sig.sha256 !== kept.headers.get('X-Sha256')) {
         const old = await keptCopy(cache); // kept was read to start it: read again
         await keep(cache, sig, await newVersion(sig, old, (n, total) => backgroundProgress?.(n, total)));
-        console.log('[proxyfox.svg] a newer Przyfox was downloaded; it opens next time');
+        console.log('[proxyfox.svg] a newer Proxyfox was downloaded; it opens next time');
       }
     })().catch((e) => console.warn('[proxyfox.svg] update check failed:', e?.message || e));
     await background;
@@ -623,7 +623,7 @@ async function start() {
     await show(body, sig.sha256);
     await keep(cache, sig, body);
   } catch (e) {
-    console.error(`[proxyfox.svg] Przyfox couldn't be downloaded: ${e?.message || e}`);
+    console.error(`[proxyfox.svg] Proxyfox couldn't be downloaded: ${e?.message || e}`);
     $('pf-bar').style.width = '100%';
     $('pf-bar').style.background = '#d03b3b'; // red: it failed (the console says why)
   }

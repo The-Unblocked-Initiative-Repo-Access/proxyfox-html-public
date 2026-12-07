@@ -226,9 +226,12 @@ const b = manifest.build || {};
 // iwa/ changes without a new proxyfox.html, or installed copies would not take the new bundle.
 const IWA_REVISION = 0;
 const version = `${b.update?.id ?? 0}.${(b.date || '1970-01-01').replace(/-/g, '')}.${IWA_REVISION}`;
+// The app's name as people see it (update 95): "Proxyfox" spelled with a Cyrillic "о" (U+043E)
+// in place of the Latin "o", like the page's title, so a filter searching for "proxy" doesn't find it.
+const appName = (b.brandName || 'Proxyfox').replace(/(pr)(o)(xyfox)/gi, (m, a, o, c) => a + (o === 'O' ? 'О' : 'о') + c);
 const webManifest = {
-  name: b.brandName || 'Przyfox',
-  short_name: b.brandName || 'Przyfox',
+  name: appName,
+  short_name: appName,
   description: `Firefox ${b.geckoVersion || ''} (Gecko compiled to WebAssembly), as an installed app that connects on its own`.replace(/\s+/g, ' '),
   id: '/',
   start_url: '/',

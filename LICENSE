@@ -1,4 +1,4 @@
-Przyfox (proxyfox.html)
+Proxyfox (proxyfox.html)
 Made by CodedbyZach, zaka13alt and cdrlol.
 Copyright (C) 2026 CodedbyZach, zaka13alt and cdrlol. All rights reserved, except as granted below.
 
@@ -6,21 +6,21 @@ Copyright (C) 2026 CodedbyZach, zaka13alt and cdrlol. All rights reserved, excep
 1. What this license covers
 ===============================================================================================
 
-This license covers the code written for this project ("the Przyfox code"): everything in this
+This license covers the code written for this project ("the Proxyfox code"): everything in this
 repository except the files listed in sections 4 and 5, and the parts of proxyfox.html built from it.
 
 It does NOT cover the Mozilla Public License files in section 4. Those are under the Mozilla Public
 License 2.0 only (section 4), and nothing in this license applies to them.
 
 ===============================================================================================
-2. What you may do with the Przyfox code
+2. What you may do with the Proxyfox code
 ===============================================================================================
 
-You may use, copy, host and share proxyfox.html and the Przyfox code, unchanged or changed, free of
-charge, as long as you meet these conditions. They apply to the Przyfox code only, never to the
+You may use, copy, host and share proxyfox.html and the Proxyfox code, unchanged or changed, free of
+charge, as long as you meet these conditions. They apply to the Proxyfox code only, never to the
 Mozilla Public License files in section 4:
 
-  1. Any copy of the Przyfox code, and any changed version of it or work based on it, must keep the
+  1. Any copy of the Proxyfox code, and any changed version of it or work based on it, must keep the
      author attribution "Made by CodedbyZach, zaka13alt and cdrlol" clearly visible on its launch
      page and in its credits (the Licenses section at the bottom of the page).
   2. As part of that attribution, it must keep the authors' Discord button on its launch page:
@@ -38,7 +38,7 @@ section, as they are here); in easily readable text, not much smaller than the p
 text, in a color that contrasts with what is behind it; and not covered, faded, shrunk, cut off,
 placed off screen or shown only briefly.
 
-You don't have to publish the source code of the Przyfox code, or of your changes to it. Only the
+You don't have to publish the source code of the Proxyfox code, or of your changes to it. Only the
 Mozilla Public License files have a source requirement, and it is theirs (section 4).
 
 If you break these conditions, this permission ends for you.
@@ -53,11 +53,11 @@ site's or domain's access to those services, at any time, if they believe it bre
 conditions. A copy on such a site may then stop working or refuse to run. This describes how the
 authors run their own services; it is not a condition on the Mozilla Public License files.
 
-THE PRZYFOX CODE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLIED, INCLUDING
+THE PROXYFOX CODE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLIED, INCLUDING
 BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND
 NONINFRINGEMENT. IN NO EVENT SHALL THE AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES
 OR OTHER LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM, OUT OF OR IN
-CONNECTION WITH THE PRZYFOX CODE OR THE USE OR OTHER DEALINGS IN IT.
+CONNECTION WITH THE PROXYFOX CODE OR THE USE OR OTHER DEALINGS IN IT.
 
 ===============================================================================================
 4. Mozilla Public License 2.0 files (not covered by this license)
@@ -82,7 +82,7 @@ this page changes, as changed, with the upstream commits the engine and loader w
 and this repository. The MPL's full text is in the Licenses section of proxyfox.html and at
 https://mozilla.org/MPL/2.0/.
 
-The Przyfox code is a separate work that uses these files (a "Larger Work", MPL section 3.3).
+The Proxyfox code is a separate work that uses these files (a "Larger Work", MPL section 3.3).
 
 ===============================================================================================
 5. Other third-party code (each under its own license)
