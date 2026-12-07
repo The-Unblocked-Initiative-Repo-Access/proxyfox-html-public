@@ -120,7 +120,7 @@ npm run build
 
 ## License
 
-The code written for this project is under the Przyfox license ([LICENSE](LICENSE)): it may be used,
+The code written for this project is under the Proxyfox license ([LICENSE](LICENSE)): it may be used,
 shared and changed, without publishing source, as long as copies and changed versions keep "Made by
 CodedbyZach, zaka13alt and cdrlol", the Discord button and the Proxyfox name on their launch page.
 Those conditions apply to the project's own code only.

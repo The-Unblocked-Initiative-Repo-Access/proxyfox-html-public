@@ -1,8 +1,8 @@
 {
   "id": "loader.html",
-  "name": "Proxyfox",
-  "short_name": "Proxyfox",
-  "description": "Proxyfox: the real Firefox (Gecko engine and front-end) compiled to WebAssembly, running in your browser. Made by CodedbyZach, zaka13alt and cdrlol.",
+  "name": "Prоxyfox",
+  "short_name": "Prоxyfox",
+  "description": "Prоxyfox: the real Firefox (Gecko engine and front-end) compiled to WebAssembly, running in your browser. Made by CodedbyZach, zaka13alt and cdrlol.",
   "start_url": "loader.html",
   "scope": "loader",
   "display": "standalone",
