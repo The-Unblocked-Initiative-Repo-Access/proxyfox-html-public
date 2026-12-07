@@ -9,8 +9,9 @@ name: Sign proxyfox.html
 
 on:
   push:
-    branches: [main, beta] # beta: Beta updates (svg/loader.js), pushed by the private repository
-    paths: [proxyfox.html, svg/sign.mjs] # the signature file's format changes with sign.mjs
+    branches: [main]
+    tags: [beta] # Beta updates (svg/loader.js), pushed by the private repository: a tag, so no "Compare & pull request"
+    paths: [proxyfox.html, svg/sign.mjs] # the signature file's format changes with sign.mjs (not checked for tags)
   workflow_dispatch:
 
 permissions:
@@ -36,4 +37,5 @@ jobs:
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add proxyfox.html.sig
           git commit -m "Sign proxyfox.html"
-          git push
+          # The beta tag moves to the signed commit, unless a newer build was pushed there meanwhile
+          if [ "$GITHUB_REF_TYPE" = tag ]; then git push origin "HEAD:$GITHUB_REF" --force-with-lease="$GITHUB_REF:$GITHUB_SHA"; else git push; fi
