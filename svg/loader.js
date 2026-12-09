@@ -484,18 +484,27 @@ async function show(body, sha256 = '') {
 // there is no worker yet, so once it is active the page reloads once under it.
 async function registerAppWorker() {
   if (TEST || !/^https?:$/.test(location.protocol) || !navigator.serviceWorker) return;
-  const FLAG = 'proxyfox-svg-isolating';
+  // "Reloaded once already", for this page only and only for a few seconds: Chrome can give a page
+  // back an older sessionStorage when it switches to or from cross-origin isolation, and a flag left
+  // there by another loader page of the site (or an earlier visit) kept this one from reloading.
+  const FLAG = 'proxyfox-svg-isolating:' + location.pathname;
+  const reloadedJustNow = () => Date.now() - Number(sessionStorage.getItem(FLAG) || 0) < 15000;
   try {
-    const reg = await navigator.serviceWorker.register(new URL('loader-sw.js', location.href), { scope: new URL('loader', location.href).pathname });
-    if (globalThis.crossOriginIsolated) return;
-    if (sessionStorage.getItem(FLAG)) { sessionStorage.removeItem(FLAG); return; } // reloaded once already
+    // A copy hosted under another name (index.html, game.svg, or a folder's address) isn't under
+    // /loader: its worker then covers that page itself, so it gets real threads too.
+    const name = location.pathname.slice(location.pathname.lastIndexOf('/') + 1);
+    const scope = name.startsWith('loader') ? new URL('loader', location.href).pathname : location.pathname;
+    const reg = await navigator.serviceWorker.register(new URL('loader-sw.js', location.href), { scope });
+    if (globalThis.crossOriginIsolated) { sessionStorage.removeItem(FLAG); return; }
+    if (reloadedJustNow()) { sessionStorage.removeItem(FLAG); return; } // reloaded once already
     await navigator.serviceWorker.ready;
     if (!reg.active) return;
-    sessionStorage.setItem(FLAG, '1');
+    sessionStorage.setItem(FLAG, String(Date.now()));
     location.reload();
     await new Promise(() => {}); // the reload takes over
   } catch (e) {
-    console.warn('[proxyfox.svg] app worker not registered (single-threaded here):', e?.message || e);
+    // Most often: loader-sw.js wasn't uploaded next to this file (Prоxyfox's Threads line says so too).
+    console.warn('[proxyfox.svg] app worker not registered (single-threaded here; upload loader-sw.js next to this file for threads):', e?.message || e);
   }
 }
 
