@@ -103,7 +103,6 @@ npm run build
 | `proxyfox.html`, `proxyfox.html.sig` | The browser in one file, and its signature. |
 | `version.json` | The newest build and its updates, for Check for updates. |
 | `loader.html`, `loader.svg`, `loader-sw.js` | The loader, and its service worker (installable, opens offline). |
-| `kit.html`, `kit/` | The loader kit: a zip of the loader files, `loader-sw.js` and header settings (`_headers`, `vercel.json`), so a loader hosted anywhere is multi-threaded. |
 | `svg/` | The loader's source (`loader.js`, `tls.js`) and its build (`make-svg.mjs`). |
 | `sw.js`, `manifest.webmanifest`, `icons/` | The installable app for `proxyfox.html` opened directly. |
 | `proxyfox.swbn`, `update.json`, `iwa/` | The Isolated Web App build, its update manifest and its source. |
