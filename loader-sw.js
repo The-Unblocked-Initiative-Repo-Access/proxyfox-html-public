@@ -11,13 +11,16 @@ const url = (file) => new URL(file, self.location.href).href;
 const NETWORK_WAIT = 4000; // then the kept loader, if there is one
 
 // Multi-threading needs these on the page: every response this worker gives the loader gets them,
-// so the loader is cross-origin isolated even on a host that doesn't send them.
+// so the loader is cross-origin isolated even on a host that doesn't send them. COOP and COEP work
+// only when the loader is the page itself; Document-Isolation-Policy also isolates it inside another
+// site's frame (Chrome and Edge 137+).
 function isolate(response) {
   if (!response || response.status === 0 || response.type === 'opaque' || response.type === 'opaqueredirect') return response;
   const headers = new Headers(response.headers);
   headers.set('Cross-Origin-Opener-Policy', 'same-origin');
   headers.set('Cross-Origin-Embedder-Policy', 'require-corp');
   headers.set('Cross-Origin-Resource-Policy', 'same-origin');
+  headers.set('Document-Isolation-Policy', 'isolate-and-credentialless');
   // A 204/304 has no body, and a new Response refuses the empty one Chrome hands over.
   const body = [204, 205, 304].includes(response.status) ? null : response.body;
   return new Response(body, { status: response.status, statusText: response.statusText, headers });
