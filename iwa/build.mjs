@@ -202,6 +202,10 @@ for (const [name, bytes] of assets) files.set(`/assets/${name}`, [bytes, 'applic
 
 // ------------------------------------------------------------------ the page --
 let page = html.slice(0, mm.index + mm[0].length);
+// Since update 112 a classic script just before the asset manifest starts unpacking while the page
+// loads (early-unpack.js). Here the assets are files of the bundle, so it is left out; app.js works
+// without it (globalThis.__pfEarly is optional).
+page = page.replace(/<script>(?:(?!<\/script>)[\s\S])*<\/script>\s*(?=<script type="application\/json" id="asset-manifest">)/, '');
 page = once(page, '</title>', '</title>\n<link rel="manifest" href="/.well-known/manifest.webmanifest">\n<script src="/boot.js"></script>', 'title');
 page += '\n<script type="module" src="/app.js"></script>\n</body>\n</html>\n';
 if (/<script(?![^>]*\bsrc=)(?![^>]*type="application\/json")[^>]*>/.test(page)) fail('the page still has an inline script');
