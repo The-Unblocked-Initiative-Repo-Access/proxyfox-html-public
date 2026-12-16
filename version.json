@@ -1,103 +1,127 @@
 {
   "format": 1,
   "file": "proxyfox.html",
-  "buildId": "9a742021f0ef5d4e",
-  "date": "2026-12-15",
-  "size": 73428573,
-  "sha256": "8e1f7630a9a453426526c02ae6843ac514d5b29df0432b5ca60ce04a8a8d08e9",
+  "buildId": "16930c1c5396880a",
+  "date": "2026-12-16",
+  "size": 73565514,
+  "sha256": "4b10e08009501f61c1be464df35e6088eae7c4432749026126695e299b4a57a8",
   "update": {
-    "id": 116,
-    "date": "2026-12-15",
-    "name": "Bug reports reach the developers' crash log too"
+    "id": 119,
+    "date": "2026-12-16",
+    "name": "Privacy Policy and Terms open anywhere"
   },
   "parts": [
     {
       "at": 0,
-      "len": 318906,
-      "sha256": "1d79803ad6e78d3a76d61143d26633947f4f0fc0e83d4fd1116ab5ea4d9ef23b"
+      "len": 326536,
+      "sha256": "9431f0d8254290664c99e548b085f8db5a8aa5c158b80202f9e1b98e9e868cf3"
     },
     {
-      "at": 318906,
-      "len": 40156865,
-      "sha256": "4787e2d916710ccd00a41c5b8bf66c0c200de1c122698d10d22b198f5dc7062c"
+      "at": 326536,
+      "len": 39612513,
+      "sha256": "513a73743f7508755f6a62bb97211f6cef7cbed8846872ae6edb1aeb23996db0"
     },
     {
-      "at": 40475771,
+      "at": 39939049,
       "len": 95,
       "sha256": "efdf741b782a969a63504b2fcfb8dfe133267af6f5ce2658045adba3807138b1"
     },
     {
-      "at": 40475866,
-      "len": 128333,
-      "sha256": "c2df0817ef9d6427806a409aefc08e0c66ac71f7f2490987e8e6145d33bc5900"
+      "at": 39939144,
+      "len": 128437,
+      "sha256": "28167e99b1fee04516ab657adc1b1941912453553cbc1b21ddb35962d0924ec9"
     },
     {
-      "at": 40604199,
+      "at": 40067581,
       "len": 97,
       "sha256": "de8ac5e972d1e1de3a1995c77eda88f0089342a44d8b52d229aacfcc4e6b4a49"
     },
     {
-      "at": 40604296,
-      "len": 2915164,
-      "sha256": "d7037ccfd5e0465f4906a70b32361f9d07253d3fc522250f2827059d6f5ed5c0"
+      "at": 40067678,
+      "len": 2907682,
+      "sha256": "25955ee65fde0c34ce020b3b3e5909dcc3c8bd96e9685da787d55988e5860bd3"
     },
     {
-      "at": 43519460,
+      "at": 42975360,
       "len": 104,
       "sha256": "27cd44ac88678e939d45aa038c4bb16b7a756602d552f2ba442443b6c4701999"
     },
     {
-      "at": 43519564,
-      "len": 18724798,
-      "sha256": "1f7f1d83150b7f0ba0112555b19264516a83af989290a16b4a86e271034eb968"
+      "at": 42975464,
+      "len": 18538626,
+      "sha256": "068e2296a789b6f723d0c63fd44c5c73f9886a949a0248e4b784b10aa24ba67d"
     },
     {
-      "at": 62244362,
+      "at": 61514090,
       "len": 96,
       "sha256": "05d8d0f748301b1138ea17a01fd5aca1bc0b22a2ed9acd7f5b754c1fe3c1d6a4"
     },
     {
-      "at": 62244458,
+      "at": 61514186,
       "len": 2979670,
       "sha256": "b7a29e34526fc767e57d22ec45350ed9e56abd387beeae4c45bd40d366e2f23f"
     },
     {
-      "at": 65224128,
+      "at": 64493856,
       "len": 96,
       "sha256": "21f582eedf1681ddba3bbcc3078b51afe6363b3c51492f4997e77cdb704305e8"
     },
     {
-      "at": 65224224,
+      "at": 64493952,
       "len": 6321046,
       "sha256": "7f9498a219642919daa3b79b0b6532db46b5f5e42aecfc53b280340ced1e311c"
     },
     {
-      "at": 71545270,
+      "at": 70814998,
       "len": 99,
       "sha256": "e404ae48cb263b99bfaf90e3c82c11747a14f68704264fc08caefeedcaa118b5"
     },
     {
-      "at": 71545369,
+      "at": 70815097,
       "len": 414856,
       "sha256": "03fb6c21f95ed4d06cc2d03e61c5f08234cb730b15364ed5cf247de6538c04ae"
     },
     {
-      "at": 71960225,
+      "at": 71229953,
       "len": 101,
       "sha256": "1ae390ba4c19e53357e72e5d4c8b7d209ec85122782f6ff5f90a83c66ad6f61f"
     },
     {
-      "at": 71960326,
-      "len": 359847,
-      "sha256": "b4246d89a43c93cc51faf8bb5988bce55d4ee48a48b05764c114974eecb14f2e"
+      "at": 71230054,
+      "len": 1225585,
+      "sha256": "7ca72ea4ae478b4cee53d5acfcbd37051e5d1c838098c097d00e9b835fc0c446"
     },
     {
-      "at": 72320173,
-      "len": 1108400,
-      "sha256": "7db58547e67f1fb23d73ca96aebcaa1146280d8ba89748e2d3f40d8b44e5c9b1"
+      "at": 72455639,
+      "len": 1109875,
+      "sha256": "d183dad10de08656a42b5a834c02bdda064c4e21edf3a4bbc4fa3ad42387cbc4"
     }
   ],
   "updates": [
+    {
+      "id": 119,
+      "date": "2026-12-16",
+      "name": "Privacy Policy and Terms open anywhere",
+      "changes": [
+        "The Privacy Policy and Terms of Service links at the bottom of the launch page open in a window on the page itself instead of loading them from our website, so they work in a downloaded copy, offline and on every mirror."
+      ]
+    },
+    {
+      "id": 118,
+      "date": "2026-12-16",
+      "name": "A slightly smaller page",
+      "changes": [
+        "Four files Firefox never loads here are left out (React's development copies, a DevTools test helper and the translation model list): 0.2 MB less."
+      ]
+    },
+    {
+      "id": 117,
+      "date": "2026-12-16",
+      "name": "Firefox 153 ESR: about 700 security fixes",
+      "changes": [
+        "Firefox inside Prоxyfox is now built from Mozilla's Firefox 153 ESR (153.9), the long-term version Mozilla keeps fixing until September 2027, instead of a June 2026 test build. It brings in the fixes Mozilla made since then: about 700 security fixes and the stability fixes that went into Firefox 153 itself. Websites see the same Firefox 153."
+      ]
+    },
     {
       "id": 116,
       "date": "2026-12-15",
