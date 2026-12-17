@@ -1,14 +1,14 @@
 {
  "format": 1,
  "file": "proxyfox.html",
- "sha256": "06457b81aeda001c3311dca5bbf3f8e499e77141921cd90257c4d093ecf37142",
- "size": 73569649,
- "signature": "khLg1zMnAtvlux2vtQhVfFAsq2CnLQOucGCFHNT1PMRbypt1udyCTFANvKyM2Xz8CGeZRGDVtLLowCvyUk5osg==",
+ "sha256": "bf1637155f34dedddc21e8bd337e20d2ce46a972d719793d6f93c6675bfe34bd",
+ "size": 73570083,
+ "signature": "Enm91+DM0/8ZHUVHClQ5k04B/3Iw1gOPdTTqWFahXL5ESPdIDMD5T02hZt/jLKJ0WC3y92NySJ95Ie2qmrUA0A==",
  "parts": [
   {
    "at": 0,
    "len": 326803,
-   "sha256": "6ed9ae0d90ac3008428bbdfbce7f042e51201a250fe28d6c27d651a4c3b1f4ce"
+   "sha256": "33a413142265d9a57b0ceb22fbbc208f71d6045a9855069771b66d0caf8620a2"
   },
   {
    "at": 326803,
@@ -87,8 +87,8 @@
   },
   {
    "at": 72456761,
-   "len": 1112888,
-   "sha256": "17833a13b88c685b9eb85cf7d3ecd54e5be9fa3548f5d908acbd86523ee34428"
+   "len": 1113322,
+   "sha256": "05d579402f53eecc72e12cd8d7aeff078dcd82f582c93001d81bd8aebea0baa9"
   }
  ]
 }
