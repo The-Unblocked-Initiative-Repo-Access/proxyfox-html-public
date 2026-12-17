@@ -1,20 +1,20 @@
 {
   "format": 1,
   "file": "proxyfox.html",
-  "buildId": "8d314cc0d49b9969",
+  "buildId": "595310bd998123c4",
   "date": "2026-12-17",
-  "size": 73569649,
-  "sha256": "06457b81aeda001c3311dca5bbf3f8e499e77141921cd90257c4d093ecf37142",
+  "size": 73570083,
+  "sha256": "bf1637155f34dedddc21e8bd337e20d2ce46a972d719793d6f93c6675bfe34bd",
   "update": {
-    "id": 121,
+    "id": 122,
     "date": "2026-12-17",
-    "name": "Fewer lost tabs when memory runs low"
+    "name": "uBlock Origin on by default"
   },
   "parts": [
     {
       "at": 0,
       "len": 326803,
-      "sha256": "6ed9ae0d90ac3008428bbdfbce7f042e51201a250fe28d6c27d651a4c3b1f4ce"
+      "sha256": "33a413142265d9a57b0ceb22fbbc208f71d6045a9855069771b66d0caf8620a2"
     },
     {
       "at": 326803,
@@ -93,11 +93,19 @@
     },
     {
       "at": 72456761,
-      "len": 1112888,
-      "sha256": "17833a13b88c685b9eb85cf7d3ecd54e5be9fa3548f5d908acbd86523ee34428"
+      "len": 1113322,
+      "sha256": "05d579402f53eecc72e12cd8d7aeff078dcd82f582c93001d81bd8aebea0baa9"
     }
   ],
   "updates": [
+    {
+      "id": 122,
+      "date": "2026-12-17",
+      "name": "uBlock Origin on by default",
+      "changes": [
+        "uBlock Origin is now on by default: Firefox's next launch downloads it (15 MB) and it blocks ads from then on. You can turn it off, or uninstall it, in Options, and that choice is kept."
+      ]
+    },
     {
       "id": 121,
       "date": "2026-12-17",
