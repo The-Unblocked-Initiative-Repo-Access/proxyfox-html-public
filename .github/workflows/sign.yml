@@ -38,4 +38,16 @@ jobs:
           git add proxyfox.html.sig
           git commit -m "Sign proxyfox.html"
           # The beta tag moves to the signed commit, unless a newer build was pushed there meanwhile
-          if [ "$GITHUB_REF_TYPE" = tag ]; then git push origin "HEAD:$GITHUB_REF" --force-with-lease="$GITHUB_REF:$GITHUB_SHA"; else git push; fi
+          if [ "$GITHUB_REF_TYPE" = tag ]; then git push origin "HEAD:$GITHUB_REF" --force-with-lease="$GITHUB_REF:$GITHUB_SHA"; exit; fi
+          # main can move between checkout and push (Build the IWA runs on the same production merge
+          # and pushes its bundle), which rejects the push as non-fast-forward. The signature is made
+          # only from proxyfox.html, so rebasing it onto the latest main is safe; a newer proxyfox.html
+          # pushed meanwhile starts its own signing run after this one (concurrency group).
+          for i in 1 2 3 4 5; do
+            if git push; then exit 0; fi
+            echo "push rejected; rebasing onto the latest main and retrying ($i)"
+            git fetch origin main
+            git rebase origin/main || { git rebase --abort; echo "::error::the signature could not be rebased onto main"; exit 1; }
+            sleep $((RANDOM % 5 + 2))
+          done
+          echo "::error::could not push the signature after several retries"; exit 1
