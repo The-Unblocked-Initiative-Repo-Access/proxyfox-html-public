@@ -136,7 +136,7 @@ body[data-blocked="1"] .blocked { display: block; }
 .opt-grid label.toggle input { margin-top: 4px; accent-color: var(--accent); }
 .opt-grid small { display: block; color: var(--muted); }
 .opt-grid .field span { display: block; font-weight: 600; }
-.opt-grid input[type="text"] { width: 100%; margin-top: 6px; padding: 8px 10px; border: 1px solid var(--line); border-radius: 6px; background: var(--bg); color: var(--text); font: 13px ui-monospace, "Cascadia Code", Consolas, monospace; }
+.opt-grid input[type="text"], .opt-grid textarea { box-sizing: border-box; resize: vertical; width: 100%; margin-top: 6px; padding: 8px 10px; border: 1px solid var(--line); border-radius: 6px; background: var(--bg); color: var(--text); font: 13px ui-monospace, "Cascadia Code", Consolas, monospace; }
 .opt-grid input[type="range"] { width: 100%; margin: 10px 0 6px; accent-color: var(--accent); }
 .opt-grid input[type="range"]:disabled { opacity: .45; }
 .res-row { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 8px 12px; }
@@ -2674,7 +2674,7 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
           </div>
           <label class="toggle"><input type="checkbox" id="opt-gpu"><span><b>GPU acceleration</b><small>WebRender through your browser's WebGL2: much less work for your computer, smoother scrolling and animation. On by itself when your GPU is faster than drawing in software (a short test when this page opens); uncheck it to draw on the CPU.</small><small id="gpu-forced" class="forced" hidden>On because Resolution is above Current.</small><small id="gpu-game" class="forced" hidden>On because Improve Gaming Performance is on and your GPU is faster than drawing in software.</small><small id="gpu-auto" class="forced" hidden>On because your GPU is faster than drawing in software.</small></span></label>
           <label class="toggle" id="opt-udp-row"><input type="checkbox" id="opt-udp"><span><b>UDP relays only</b><small>Uses only relays that also carry UDP, not just TCP. Prоxyfox finds out which do in the background after each start. Nothing in Firefox uses UDP yet (HTTP/3 and calls would), so for now this only narrows the list. If no relay is known to carry UDP yet, all of them are used.</small></span></label>
-          <label class="toggle"><input type="checkbox" id="opt-nearby"><span><b>Nearby relay servers</b><small>Websites load through a relay in the Cloudflare data center closest to you, which opens each connection from nearby, instead of only the relays in the list below. Sites it can't reach itself are passed on to the next relay, so every site still loads. It needs the website's access code, so a downloaded copy of this page uses the list. On by default; turn it off if sites fail to load.</small></span></label>
+          <label class="toggle"><input type="checkbox" id="opt-nearby"><span><b>Nearby relay servers</b><small>Websites load through a relay in the Cloudflare data center closest to you, which opens each connection from nearby, instead of only the relays in the list below. Sites it can't reach itself are passed on to the next relay, so every site still loads. It only works on the website, so a downloaded copy of this page uses the list. On by default; turn it off if sites fail to load.</small></span></label>
           <label class="toggle"><input type="checkbox" id="opt-jsjit"><span><b>JavaScript JIT</b><small>Compiles sites' JavaScript to WebAssembly as it runs, instead of interpreting it: heavy sites run their scripts several times faster. Off by default: with it on, Firefox can stop with an error on some sites (most crash reports came from it). Web Workers keep the interpreter.</small></span></label>
           <label class="toggle"><input type="checkbox" id="opt-motion"><span><b>Reduce motion (less CPU)</b><small>Asks websites to skip decorative animations, as your system's reduce-motion setting would. Animated pages (like Discord's home page) stop using the CPU while you only look at them, and scrolling is smoother on slower computers: on Discord, 75% less CPU at rest. On by default; turn it off to see websites' animations. Applies at once.</small></span></label>
           <label class="toggle"><input type="checkbox" id="opt-quiet"><span><b>Block Firefox's background calls to Mozilla</b><small>Like desktop Firefox, the engine contacts Remote Settings and a region service on its own. On by default: these Firefox prefs keep it local, and turn off telemetry uploads, Mozilla's experiments and in-product messages, translations and AI features, which would otherwise run in the background. Sites you open are unaffected.</small></span></label>
@@ -2684,11 +2684,13 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
           <label class="toggle"><input type="checkbox" id="opt-engine-cache"><span><b>Keep the engine ready on this device</b><small>The unpacked engine (about 330 MB) stays in this site's storage in your browser, so later launches skip unpacking it (about 1 s faster in testing). It's checked before each use, and unpacked again if anything is wrong with it or Firefox stops. On by default; turning it off deletes it.</small><small id="engine-cache-unavailable" class="forced" hidden>Not available here: a file opened from disk has no storage for it.</small></span></label>
           <label class="toggle"><input type="checkbox" id="opt-crash-reports"><span><b>Send crash reports</b><small>When Firefox stops with an error or can't start, its error details (what stopped it, the errors just before, the console log, your Prоxyfox settings and browser version) go to this website and the Prоxyfox team's bug report channel on Discord, without your IP address, so the problem can be fixed. Nothing is sent while Firefox works. On by default.</small><small id="crash-reports-unavailable" class="forced" hidden>Not available here: a file opened from disk has no website to send them to.</small></span></label>
           <label class="toggle"><input type="checkbox" id="opt-adlite"><span><b>Block ad servers</b><small>Firefox's connections to known ad and tracking servers are refused before anything is sent, so ads from those servers never load. No add-on and no slowdown. It doesn't block ads a site serves itself: uBlock Origin below does that too.</small></span></label>
+          <label class="field"><span>Allowed servers</span><small>Servers Block ad servers lets through, one per line (each one with its subdomains), for a site that doesn't work with it on. For example <code>taboola.com</code>. Works right away, without restarting Firefox.</small><textarea id="opt-adallow" rows="2" spellcheck="false" autocomplete="off" placeholder="example.com"></textarea></label>
           <label class="toggle"><input type="checkbox" id="opt-ublock"><span><b>Block ads with uBlock Origin</b><small>Stronger than Block ad servers, but slower to start. Press Install to download it (15 MB, through the relay); it stays on this device, and this switch then turns it on and off. Uninstall deletes it. It comes with its filter lists ready to use, so when Firefox starts with it on it blocks ads within seconds (about 7 seconds the first time, 3 at later launches, in testing), and it uses about 0.2 to 0.6 GB more memory. Its filter lists come with Prоxyfox's updates instead of updating by themselves. A downloaded file or single-thread mode doesn't save the profile, so there it downloads again at each launch. Once it's on, you can also change its settings in Firefox's Add-ons.</small></span></label>
           <div class="ublock-row" id="ublock-row"><button type="button" id="ublock-install">Install</button><small id="ublock-status" aria-live="polite"></small></div>
           <label class="field"><span>WISP server</span><small>WebSocket relay that Gecko's network stack (Necko) tunnels TCP through. Browsers cannot open raw sockets, so websites load through this relay. HTTPS stays encrypted end to end (Gecko does the encryption); plain HTTP pages are visible to the relay. Change it to use another relay, or clear it to load only local pages.</small><input type="text" id="opt-wisp" spellcheck="false" autocomplete="off"></label>
           <label class="toggle"><input type="checkbox" id="opt-reopen"><span><b>Reopen your tabs</b><small>The tabs you had open come back when Firefox starts: the one you were on loads, the others load when you click them. Their Back and Forward history isn't kept. After Firefox stopped with an error, they wait for you to click Reopen tabs instead. On by default.</small></span></label>
-          <label class="field"><span>Open after launch</span><small>The page the first tab opens, and the Home button. Empty: Google. For example <code>https://example.com/</code>, or <code>about:home</code> for Firefox's own page.</small><input type="text" id="opt-start" spellcheck="false" autocomplete="off" placeholder="https://www.google.com/"></label>
+          <label class="field"><span>Open after launch</span><small>The page the first tab opens, and the Home button. Empty: the Prоxyfox start page (search and common options). For example <code>https://example.com/</code>, or <code>about:home</code> for Firefox's own page.</small><input type="text" id="opt-start" spellcheck="false" autocomplete="off" placeholder="https://start.pr0xyfox.dev/"></label>
+          <label class="field"><span>Search engine</span><small>What Firefox searches with when you type in the address bar. Google by default.</small><select id="opt-search"><option>Google</option><option>Bing</option><option>DuckDuckGo</option><option>Perplexity</option><option>Wikipedia (en)</option></select></label>
         </div>
     </section>
     </div>
@@ -3027,7 +3029,7 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
   }
 })();
 </script>
-<script type="application/json" id="asset-manifest">{"format":1,"assets":{"gecko.js":{"encoding":"ascii7","encodedLength":128437,"compression":"zstd","stored":108753,"sha256":"42cd5800626ef7da2ed5c074fb69f2151fb8aaca685cb5ab2fec1bb180621248","size":637725,"sha256Raw":"7ff2403edfc2b31cdc594b886933d2fd9b629eca9281ecb3d6073cc487b41498"},"gecko.data":{"encoding":"ascii7","encodedLength":2907682,"compression":"zstd","stored":2464854,"sha256":"b593b8018051c7abbe8e5c9857d7be5962008f59d4add93dda7dc2b7669381c7","size":12973727,"sha256Raw":"bdcb96e3de4bc139da6754009a3b2058751726242aaa361a29b52452e6761dbb"},"chrome-assets.tar":{"encoding":"ascii7","encodedLength":18538626,"compression":"zstd","stored":15710172,"sha256":"165fed7e05a90246521d519fec5286b3fd07958f87ee4374343e02e78ea14e66","size":86932992,"sha256Raw":"8a61ab221e8b4e7c7c8bd568d59b35b48b90d1846e2e120dd32760fcc61b0ac8"},"gecko.wasm":{"encoding":"ascii7","encodedLength":39612231,"compression":"zstd","stored":33593686,"sha256":"62abdee1f17d8b7fe2ba9cca12b8382f5594c42c9df087243fd886866cd58e9d","size":173152650,"sha256Raw":"c337ab02f4bdd0f234b71b19882660743e32ab9000b92e246c8ab2e7debda9b9"},"emoji.ttf":{"encoding":"ascii7","encodedLength":2979670,"compression":"zstd","stored":2525955,"sha256":"542195f8b94f26fb53d27257c46dcdadc84a55224eab9ed1eac4aefebbaebef5","size":5058876,"sha256Raw":"3e51d279074e506afccf1b6fb4b576385b24bd20ebf94165308cd29825d46270"},"fonts.tar":{"encoding":"ascii7","encodedLength":6321046,"compression":"zstd","stored":5357646,"sha256":"d80c961e1e784a667c339bb89d4ddd9e8f515198b87cfdf83aed6910d88d3646","size":21709824,"sha256Raw":"7825bf433b358bfc5a0652d866941364fe3210599f1dd9cb09857f455344f745"},"branding.tar":{"encoding":"ascii7","encodedLength":414856,"compression":"zstd","stored":351257,"sha256":"ceca68b868fbb6d5e23b3bfa7990703e7c4a9c2e788629155d716152f99b51f4","size":623104,"sha256Raw":"3e2343e9f81fa7e634dafc1e120b99c0e0fe8fcdbdef9669cdb5b04d22461f24"},"mpl-source.zip":{"encoding":"ascii7","encodedLength":1227466,"compression":"none","stored":1040679,"sha256":"035b7d8108d353c3986742e58ebefcacae2b3f7d10f7cdea900ea42c8cb48f7b"}},"build":{"firefoxWasmCommit":"bc69aaa5e2c5388bcf93a43b975b490bb940f4c0","geckoCommit":"ddb95fa1bb32e33d7ed8c6b615d83b0fb18eadd1","geckoVersion":"153.9.0","emscripten":"6.0.1","ublock":{"id":"uBlock0@raymondhill.net","version":"1.75.4","file":{"path":"ublock/1eb5f054aae2df7ac8cbc13076ecc2358aafccd4969224f2da41b61f137b4fff.tar.zst","stored":15464619,"sha256":"10c589bd334082810ab1ceb0d10f50c3a7512648a697df55bceff591841212a0","size":100191232,"sha256Raw":"1eb5f054aae2df7ac8cbc13076ecc2358aafccd4969224f2da41b61f137b4fff"}},"brandName":"Proxyfox","brandIcon":"2c126088a9210f3dceb643d75cf946b071e376f7d66c27baea86ee1bd40e1e64","date":"2026-12-17","defaultWisp":"","jitFunctions":[257166,257170,257183,257192,257206,257207,257216],"wispsHidden":"󠅋󠄒󠅧󠅣󠅣󠄪󠄟󠄟󠅣󠅩󠅞󠅓󠄞󠅓󠅟󠅔󠅕󠅔󠅒󠅩󠅪󠅑󠅓󠅘󠄞󠅓󠅟󠅝󠄟󠄒󠄜󠄒󠅧󠅣󠅣󠄪󠄟󠄟󠅖󠅧󠄞󠅓󠅟󠅔󠅕󠅔󠅒󠅩󠅪󠅑󠅓󠅘󠄞󠅓󠅟󠅝󠄟󠄒󠄜󠄒󠅧󠅣󠅣󠄪󠄟󠄟󠅑󠅠󠅙󠄞󠅪󠅑󠅛󠅑󠄡󠄣󠄞󠅓󠅟󠅝󠄟󠅑󠅠󠅙󠄟󠄒󠄜󠄒󠅧󠅣󠅣󠄪󠄟󠄟󠅙󠅤󠅓󠅟󠅔󠅕󠄞󠅖󠅩󠅙󠄟󠅑󠅠󠅙󠄟󠄒󠄜󠄒󠅧󠅣󠅣󠄪󠄟󠄟󠅕󠅜󠅛󠅑󠅝󠅙󠅣󠅔󠄞󠅟󠅞󠅜󠅙󠅞󠅕󠄟󠅑󠅠󠅙󠄟󠄒󠄜󠄒󠅧󠅣󠅣󠄪󠄟󠄟󠅪󠅑󠅛󠅑󠅟󠅞󠄞󠅤󠅟󠅠󠄟󠅑󠅠󠅙󠄟󠄒󠄜󠄒󠅧󠅣󠅣󠄪󠄟󠄟󠅪󠅑󠅛󠅑󠄞󠅙󠅞󠅔󠅕󠅦󠅣󠄞󠅙󠅞󠄟󠅑󠅠󠅙󠄟󠄒󠄜󠄒󠅧󠅣󠅣󠄪󠄟󠄟󠅓󠅑󠅣󠅑󠅔󠅙󠅠󠅙󠅪󠅪󠅑󠅗󠅑󠅜󠅜󠅟󠅧󠅑󠅩󠅟󠅘󠅙󠅟󠄞󠅓󠅟󠅝󠄟󠅑󠅠󠅙󠄟󠄒󠄜󠄒󠅧󠅣󠅣󠄪󠄟󠄟󠅣󠅕󠅓󠅥󠅢󠅜󠅩󠄞󠅓󠅜󠅟󠅥󠅔󠄟󠅑󠅠󠅙󠄟󠄒󠄜󠄒󠅧󠅣󠅣󠄪󠄟󠄟󠅪󠅑󠅛󠅑󠄞󠅜󠅟󠅜󠄟󠅑󠅠󠅙󠄟󠄒󠄜󠄒󠅧󠅣󠅣󠄪󠄟󠄟󠅙󠅤󠅓󠅟󠅔󠅕󠄞󠅜󠅑󠅤󠄟󠅑󠅠󠅙󠄟󠄒󠄜󠄒󠅧󠅣󠅣󠄪󠄟󠄟󠅦󠅠󠅣󠄝󠄠󠄤󠄨󠄤󠄤󠄩󠅕󠄥󠄞󠅦󠅠󠅣󠄞󠅟󠅦󠅘󠄞󠅥󠅣󠄟󠅑󠅠󠅙󠄟󠄒󠄜󠄒󠅧󠅣󠅣󠄪󠄟󠄟󠅘󠅧󠄞󠅙󠅤󠅓󠅟󠅔󠅕󠄞󠅦󠅙󠅠󠄟󠅑󠅠󠅙󠄟󠄒󠄜󠄒󠅧󠅣󠅣󠄪󠄟󠄟󠄠󠄞󠅜󠅙󠅞󠅛󠅣󠄞󠅗󠅟󠅙󠅞󠅤󠅟󠅣󠅠󠅑󠅓󠅕󠄞󠅑󠅠󠅠󠄟󠅧󠅙󠅣󠅠󠄟󠄒󠄜󠄒󠅧󠅣󠅣󠄪󠄟󠄟󠄠󠄠󠄞󠅜󠅙󠅞󠅛󠅣󠄞󠅗󠅟󠅙󠅞󠅤󠅟󠅣󠅠󠅑󠅓󠅕󠄞󠅑󠅠󠅠󠄟󠅧󠅙󠅣󠅠󠄟󠄒󠄜󠄒󠅧󠅣󠅣󠄪󠄟󠄟󠄠󠅑󠅠󠅙󠄞󠅘󠅖󠅘󠅔󠅗󠅣󠅦󠅔󠅘󠅣󠅒󠅣󠅖󠅚󠅒󠅖󠅒󠅖󠅘󠅔󠅦󠅔󠄞󠅜󠅙󠅞󠅛󠅣󠄞󠅗󠅟󠅙󠅞󠅤󠅟󠅣󠅠󠅑󠅓󠅕󠄞󠅑󠅠󠅠󠄟󠅧󠅙󠅣󠅠󠄟󠄒󠄜󠄒󠅧󠅣󠅣󠄪󠄟󠄟󠄠󠅔󠅕󠅦󠄞󠅘󠅖󠅘󠅔󠅗󠅣󠅦󠅔󠅘󠅣󠅒󠅣󠅖󠅚󠅒󠅖󠅒󠅖󠅘󠅔󠅦󠅔󠄞󠅜󠅙󠅞󠅛󠅣󠄞󠅗󠅟󠅙󠅞󠅤󠅟󠅣󠅠󠅑󠅓󠅕󠄞󠅑󠅠󠅠󠄟󠅧󠅙󠅣󠅠󠄟󠄒󠄜󠄒󠅧󠅣󠅣󠄪󠄟󠄟󠄠󠅕󠄩󠅔󠄦󠄨󠄧󠄤󠄝󠄩󠅑󠅕󠄨󠄝󠄤󠅓󠅔󠄨󠄝󠄨󠄩󠄢󠅖󠄝󠄠󠄨󠄡󠅕󠄦󠅕󠄩󠅒󠄣󠅔󠄥󠅔󠄞󠅔󠅕󠅦󠄞󠅔󠅕󠅦󠄞󠅗󠅘󠅖󠅓󠅘󠅥󠅚󠅕󠅔󠅥󠅚󠅘󠅒󠅘󠅢󠅕󠄞󠅜󠅙󠅞󠅛󠅣󠄞󠅗󠅟󠅙󠅞󠅤󠅟󠅣󠅠󠅑󠅓󠅕󠄞󠅑󠅠󠅠󠄟󠅧󠅙󠅣󠅠󠄟󠄒󠄜󠄒󠅧󠅣󠅣󠄪󠄟󠄟󠄠󠅣󠅤󠅑󠅤󠅥󠅣󠄞󠅧󠅧󠅧󠅗󠅘󠅖󠅓󠅘󠅥󠅚󠅕󠅔󠅥󠅚󠅘󠅒󠅘󠅢󠅕󠄞󠅜󠅙󠅞󠅛󠅣󠄞󠅗󠅟󠅙󠅞󠅤󠅟󠅣󠅠󠅑󠅓󠅕󠄞󠅑󠅠󠅠󠄟󠅧󠅙󠅣󠅠󠄟󠄒󠄜󠄒󠅧󠅣󠅣󠄪󠄟󠄟󠄠󠅧󠅧󠅗󠅘󠅖󠅓󠅘󠅥󠅚󠅕󠅔󠅥󠅚󠅘󠅒󠅘󠅢󠅕󠄞󠅜󠅙󠅞󠅛󠅣󠄞󠅗󠅟󠅙󠅞󠅤󠅟󠅣󠅠󠅑󠅓󠅕󠄞󠅑󠅠󠅠󠄟󠅧󠅙󠅣󠅠󠄟󠄒󠄜󠄒󠅧󠅣󠅣󠄪󠄟󠄟󠄠󠅧󠅧󠅧󠄞󠅥󠅠󠅔󠅑󠅤󠅕󠄞󠅑󠅣󠅣󠅕󠅤󠅣󠄞󠅑󠅞󠅩󠅤󠅘󠅙󠅞󠅗󠄞󠅜󠅙󠅞󠅛󠅣󠄞󠅗󠅟󠅙󠅞󠅤󠅟󠅣󠅠󠅑󠅓󠅕󠄞󠅑󠅠󠅠󠄟󠅧󠅙󠅣󠅠󠄟󠄒󠄜󠄒󠅧󠅣󠅣󠄪󠄟󠄟󠄠󠅧󠅧󠅧󠄞󠅧󠅧󠅧󠄞󠅧󠅧󠅗󠅘󠅖󠅓󠅘󠅥󠅚󠅕󠅔󠅥󠅚󠅘󠅒󠅘󠅢󠅕󠄞󠅜󠅙󠅞󠅛󠅣󠄞󠅗󠅟󠅙󠅞󠅤󠅟󠅣󠅠󠅑󠅓󠅕󠄞󠅑󠅠󠅠󠄟󠅧󠅙󠅣󠅠󠄟󠄒󠄜󠄒󠅧󠅣󠅣󠄪󠄟󠄟󠄡󠄞󠅜󠅙󠅞󠅛󠅣󠄞󠅗󠅟󠅙󠅞󠅤󠅟󠅣󠅠󠅑󠅓󠅕󠄞󠅑󠅠󠅠󠄟󠅧󠅙󠅣󠅠󠄟󠄒󠄜󠄒󠅧󠅣󠅣󠄪󠄟󠄟󠄡󠄠󠄠󠄞󠅜󠅙󠅞󠅛󠅣󠄞󠅗󠅟󠅙󠅞󠅤󠅟󠅣󠅠󠅑󠅓󠅕󠄞󠅑󠅠󠅠󠄟󠅧󠅙󠅣󠅠󠄟󠄒󠄜󠄒󠅧󠅣󠅣󠄪󠄟󠄟󠄡󠄠󠄠󠄠󠄞󠅜󠅙󠅞󠅛󠅣󠄞󠅗󠅟󠅙󠅞󠅤󠅟󠅣󠅠󠅑󠅓󠅕󠄞󠅑󠅠󠅠󠄟󠅧󠅙󠅣󠅠󠄟󠄒󠄜󠄒󠅧󠅣󠅣󠄪󠄟󠄟󠄡󠅣󠅤󠅑󠅗󠅙󠅞󠅗󠄞󠅧󠅧󠅧󠅗󠅘󠅖󠅓󠅘󠅥󠅚󠅕󠅔󠅥󠅚󠅘󠅒󠅘󠅢󠅕󠄞󠅜󠅙󠅞󠅛󠅣󠄞󠅗󠅟󠅙󠅞󠅤󠅟󠅣󠅠󠅑󠅓󠅕󠄞󠅑󠅠󠅠󠄟󠅧󠅙󠅣󠅠󠄟󠄒󠄜󠄒󠅧󠅣󠅣󠄪󠄟󠄟󠄡󠅥󠅠󠅔󠅑󠅤󠅕󠄞󠅑󠅔󠅝󠅙󠅞󠄞󠅧󠅧󠅧󠄞󠅘󠅣󠅔󠅜󠅛󠅣󠅜󠅔󠅛󠅖󠄞󠅜󠅙󠅞󠅛󠅣󠄞󠅗󠅟󠅙󠅞󠅤󠅟󠅣󠅠󠅑󠅓󠅕󠄞󠅑󠅠󠅠󠄟󠅧󠅙󠅣󠅠󠄟󠄒󠄜󠄒󠅧󠅣󠅣󠄪󠄟󠄟󠄡󠅥󠅠󠅔󠅑󠅤󠅕󠄞󠅑󠅠󠅙󠄞󠅗󠅘󠅖󠅓󠅘󠅥󠅚󠅕󠅔󠅥󠅚󠅘󠅒󠅘󠅢󠅕󠄞󠅜󠅙󠅞󠅛󠅣󠄞󠅗󠅟󠅙󠅞󠅤󠅟󠅣󠅠󠅑󠅓󠅕󠄞󠅑󠅠󠅠󠄟󠅧󠅙󠅣󠅠󠄟󠄒󠄜󠄒󠅧󠅣󠅣󠄪󠄟󠄟󠄡󠅧󠅧󠅧󠄞󠅥󠅠󠅔󠅑󠅤󠅕󠄞󠅣󠅤󠅑󠅗󠅙󠅞󠅗󠄞󠅧󠅧󠅧󠄞󠅘󠅖󠅘󠅚󠄞󠅜󠅙󠅞󠅛󠅣󠄞󠅗󠅟󠅙󠅞󠅤󠅟󠅣󠅠󠅑󠅓󠅕󠄞󠅑󠅠󠅠󠄟󠅧󠅙󠅣󠅠󠄟󠄒󠄜󠄒󠅧󠅣󠅣󠄪󠄟󠄟󠄢󠄡󠅥󠅠󠅔󠅑󠅤󠅕󠄞󠅑󠅠󠅙󠄞󠅗󠅘󠅖󠅓󠅘󠅥󠅚󠅕󠅔󠅥󠅚󠅘󠅒󠅘󠅢󠅕󠄞󠅜󠅙󠅞󠅛󠅣󠄞󠅗󠅟󠅙󠅞󠅤󠅟󠅣󠅠󠅑󠅓󠅕󠄞󠅑󠅠󠅠󠄟󠅧󠅙󠅣󠅠󠄟󠄒󠄜󠄒󠅧󠅣󠅣󠄪󠄟󠄟󠄢󠄢󠄞󠅜󠅙󠅞󠅛󠅣󠄞󠅗󠅟󠅙󠅞󠅤󠅟󠅣󠅠󠅑󠅓󠅕󠄞󠅑󠅠󠅠󠄟󠅧󠅙󠅣󠅠󠄟󠄒󠄜󠄒󠅧󠅣󠅣󠄪󠄟󠄟󠄢󠄤󠄞󠅜󠅙󠅞󠅛󠅣󠄞󠅗󠅟󠅙󠅞󠅤󠅟󠅣󠅠󠅑󠅓󠅕󠄞󠅑󠅠󠅠󠄟󠅧󠅙󠅣󠅠󠄟󠄒󠄜󠄒󠅧󠅣󠅣󠄪󠄟󠄟󠄢󠄩󠅧󠅧󠅧󠅔󠅟󠅕󠅣󠄝󠅞󠅟󠄝󠅕󠅨󠅙󠅣󠅤󠄣󠄣󠄞󠅑󠅞󠅩󠅤󠅘󠅙󠅞󠅗󠄞󠅜󠅙󠅞󠅛󠅣󠄞󠅗󠅟󠅙󠅞󠅤󠅟󠅣󠅠󠅑󠅓󠅕󠄞󠅑󠅠󠅠󠄟󠅧󠅙󠅣󠅠󠄟󠄒󠄜󠄒󠅧󠅣󠅣󠄪󠄟󠄟󠄢󠅥󠅠󠅔󠅑󠅤󠅕󠄞󠄣󠄣󠄞󠅧󠅧󠅗󠅘󠅖󠅓󠅘󠅥󠅚󠅕󠅔󠅥󠅚󠅘󠅒󠅘󠅢󠅕󠄞󠅜󠅙󠅞󠅛󠅣󠄞󠅗󠅟󠅙󠅞󠅤󠅟󠅣󠅠󠅑󠅓󠅕󠄞󠅑󠅠󠅠󠄟󠅧󠅙󠅣󠅠󠄟󠄒󠄜󠄒󠅧󠅣󠅣󠄪󠄟󠄟󠄢󠅥󠅠󠅔󠅑󠅤󠅕󠄞󠅑󠅔󠅝󠅙󠅞󠄞󠅕󠅞󠄞󠅑󠅞󠅩󠅤󠅘󠅙󠅞󠅗󠄞󠅜󠅙󠅞󠅛󠅣󠄞󠅗󠅟󠅙󠅞󠅤󠅟󠅣󠅠󠅑󠅓󠅕󠄞󠅑󠅠󠅠󠄟󠅧󠅙󠅣󠅠󠄟󠄒󠄜󠄒󠅧󠅣󠅣󠄪󠄟󠄟󠄢󠅥󠅠󠅔󠅑󠅤󠅕󠄞󠅧󠅧󠅧󠄞󠅑󠅔󠅝󠅙󠅞󠄞󠅕󠅞󠄞󠅑󠅞󠅩󠅤󠅘󠅙󠅞󠅗󠄞󠅜󠅙󠅞󠅛󠅣󠄞󠅗󠅟󠅙󠅞󠅤󠅟󠅣󠅠󠅑󠅓󠅕󠄞󠅑󠅠󠅠󠄟󠅧󠅙󠅣󠅠󠄟󠄒󠄜󠄒󠅧󠅣󠅣󠄪󠄟󠄟󠄢󠅥󠅠󠅔󠅑󠅤󠅕󠄞󠅧󠅧󠅧󠄞󠅧󠅧󠅧󠄞󠅔󠅕󠅦󠄞󠅔󠅕󠅦󠄞󠅖󠅙󠅢󠅣󠅤󠄞󠅜󠅙󠅞󠅛󠅣󠄞󠅗󠅟󠅙󠅞󠅤󠅟󠅣󠅠󠅑󠅓󠅕󠄞󠅑󠅠󠅠󠄟󠅧󠅙󠅣󠅠󠄟󠄒󠄜󠄒󠅧󠅣󠅣󠄪󠄟󠄟󠄢󠅥󠅠󠅔󠅑󠅤󠅕󠄞󠅨󠅗󠅙󠅙󠅞󠅗󠅘󠅖󠅓󠅘󠅥󠅚󠅕󠅔󠅥󠅚󠅘󠅒󠅘󠅢󠅕󠄞󠅜󠅙󠅞󠅛󠅣󠄞󠅗󠅟󠅙󠅞󠅤󠅟󠅣󠅠󠅑󠅓󠅕󠄞󠅑󠅠󠅠󠄟󠅧󠅙󠅣󠅠󠄟󠄒󠄜󠄒󠅧󠅣󠅣󠄪󠄟󠄟󠄢󠅧󠅧󠅧󠄞󠅔󠅟󠅕󠅣󠄝󠅞󠅟󠄝󠅕󠅨󠅙󠅣󠅤󠄣󠄣󠄞󠅧󠅧󠅧󠄞󠅘󠅖󠅘󠅚󠄞󠅜󠅙󠅞󠅛󠅣󠄞󠅗󠅟󠅙󠅞󠅤󠅟󠅣󠅠󠅑󠅓󠅕󠄞󠅑󠅠󠅠󠄟󠅧󠅙󠅣󠅠󠄟󠄒󠄜󠄒󠅧󠅣󠅣󠄪󠄟󠄟󠄢󠅧󠅧󠅧󠄞󠅧󠅧󠅧󠄞󠅧󠅧󠅧󠅧󠅧󠅧󠄞󠅧󠅧󠅧󠄞󠅧󠅧󠅧󠄞󠅖󠅙󠅢󠅣󠅤󠄞󠅜󠅙󠅞󠅛󠅣󠄞󠅗󠅟󠅙󠅞󠅤󠅟󠅣󠅠󠅑󠅓󠅕󠄞󠅑󠅠󠅠󠄟󠅧󠅙󠅣󠅠󠄟󠄒󠄜󠄒󠅧󠅣󠅣󠄪󠄟󠄟󠄣󠄢󠅥󠅠󠅔󠅑󠅤󠅕󠄞󠅧󠅧󠅧󠄞󠅑󠅔󠅝󠅙󠅞󠄞󠅕󠅞󠄞󠅑󠅞󠅩󠅤󠅘󠅙󠅞󠅗󠄞󠅜󠅙󠅞󠅛󠅣󠄞󠅗󠅟󠅙󠅞󠅤󠅟󠅣󠅠󠅑󠅓󠅕󠄞󠅑󠅠󠅠󠄟󠅧󠅙󠅣󠅠󠄟󠄒󠄜󠄒󠅧󠅣󠅣󠄪󠄟󠄟󠄣󠄢󠅥󠅠󠅔󠅑󠅤󠅕󠄞󠅨󠅗󠅙󠅙󠅞󠅗󠅘󠅖󠅓󠅘󠅥󠅚󠅕󠅔󠅥󠅚󠅘󠅒󠅘󠅢󠅕󠄞󠅜󠅙󠅞󠅛󠅣󠄞󠅗󠅟󠅙󠅞󠅤󠅟󠅣󠅠󠅑󠅓󠅕󠄞󠅑󠅠󠅠󠄟󠅧󠅙󠅣󠅠󠄟󠄒󠄜󠄒󠅧󠅣󠅣󠄪󠄟󠄟󠄣󠄣󠄞󠅧󠅧󠅗󠅘󠅖󠅓󠅘󠅥󠅚󠅕󠅔󠅥󠅚󠅘󠅒󠅘󠅢󠅕󠄞󠅜󠅙󠅞󠅛󠅣󠄞󠅗󠅟󠅙󠅞󠅤󠅟󠅣󠅠󠅑󠅓󠅕󠄞󠅑󠅠󠅠󠄟󠅧󠅙󠅣󠅠󠄟󠄒󠄜󠄒󠅧󠅣󠅣󠄪󠄟󠄟󠄣󠄦󠅥󠅠󠅔󠅑󠅤󠅕󠄞󠅙󠅛󠅗󠅡󠅓󠅗󠅨󠅠󠅙󠅠󠅕󠅞󠄞󠅑󠅞󠅩󠅤󠅘󠅙󠅞󠅗󠄞󠅜󠅙󠅞󠅛󠅣󠄞󠅗󠅟󠅙󠅞󠅤󠅟󠅣󠅠󠅑󠅓󠅕󠄞󠅑󠅠󠅠󠄟󠅧󠅙󠅣󠅠󠄟󠄒󠄜󠄒󠅧󠅣󠅣󠄪󠄟󠄟󠄣󠅥󠅠󠅔󠅑󠅤󠅕󠄞󠅑󠅔󠅝󠅙󠅞󠄞󠅗󠅘󠅖󠅓󠅘󠅥󠅚󠅕󠅔󠅥󠅚󠅘󠅒󠅘󠅢󠅕󠄞󠅜󠅙󠅞󠅛󠅣󠄞󠅗󠅟󠅙󠅞󠅤󠅟󠅣󠅠󠅑󠅓󠅕󠄞󠅑󠅠󠅠󠄟󠅧󠅙󠅣󠅠󠄟󠄒󠄜󠄒󠅧󠅣󠅣󠄪󠄟󠄟󠄣󠅥󠅠󠅔󠅑󠅤󠅕󠄞󠅥󠅠󠅔󠅑󠅤󠅕󠄞󠅑󠅔󠅝󠅙󠅞󠄞󠅕󠅕󠅕󠅕󠅘󠅗󠅦󠅚󠅖󠄞󠅜󠅙󠅞󠅛󠅣󠄞󠅗󠅟󠅙󠅞󠅤󠅟󠅣󠅠󠅑󠅓󠅕󠄞󠅑󠅠󠅠󠄟󠅧󠅙󠅣󠅠󠄟󠄒󠄜󠄒󠅧󠅣󠅣󠄪󠄟󠄟󠄣󠅥󠅠󠅔󠅑󠅤󠅕󠄞󠅥󠅠󠅔󠅑󠅤󠅕󠄞󠅕󠅞󠄞󠅘󠅖󠅘󠅚󠄞󠅜󠅙󠅞󠅛󠅣󠄞󠅗󠅟󠅙󠅞󠅤󠅟󠅣󠅠󠅑󠅓󠅕󠄞󠅑󠅠󠅠󠄟󠅧󠅙󠅣󠅠󠄟󠄒󠄜󠄒󠅧󠅣󠅣󠄪󠄟󠄟󠄣󠅥󠅠󠅔󠅑󠅤󠅕󠄞󠅥󠅠󠅔󠅑󠅤󠅕󠄞󠅣󠅤󠅑󠅤󠅥󠅣󠄞󠅑󠅞󠅩󠅤󠅘󠅙󠅞󠅗󠄞󠅜󠅙󠅞󠅛󠅣󠄞󠅗󠅟󠅙󠅞󠅤󠅟󠅣󠅠󠅑󠅓󠅕󠄞󠅑󠅠󠅠󠄟󠅧󠅙󠅣󠅠󠄟󠄒󠄜󠄒󠅧󠅣󠅣󠄪󠄟󠄟󠄣󠅥󠅠󠅔󠅑󠅤󠅕󠄞󠅥󠅠󠅔󠅑󠅤󠅕󠄞󠅧󠅧󠅧󠄞󠅧󠅧󠅧󠄞󠅕󠅞󠄞󠅘󠅖󠅘󠅚󠄞󠅜󠅙󠅞󠅛󠅣󠄞󠅗󠅟󠅙󠅞󠅤󠅟󠅣󠅠󠅑󠅓󠅕󠄞󠅑󠅠󠅠󠄟󠅧󠅙󠅣󠅠󠄟󠄒󠄜󠄒󠅧󠅣󠅣󠄪󠄟󠄟󠄣󠅥󠅠󠅔󠅑󠅤󠅕󠄞󠅥󠅠󠅔󠅑󠅤󠅕󠄞󠅧󠅧󠅧󠄞󠅧󠅧󠅧󠄞󠅧󠅕󠅒󠅝󠅑󠅙󠅜󠄞󠅜󠅙󠅞󠅛󠅣󠄞󠅗󠅟󠅙󠅞󠅤󠅟󠅣󠅠󠅑󠅓󠅕󠄞󠅑󠅠󠅠󠄟󠅧󠅙󠅣󠅠󠄟󠄒󠄜󠄒󠅧󠅣󠅣󠄪󠄟󠄟󠄣󠅥󠅠󠅔󠅑󠅤󠅕󠄞󠅧󠅧󠅧󠄞󠅑󠅔󠅝󠅙󠅞󠄞󠅕󠅞󠄞󠅕󠅕󠅕󠅕󠅘󠅗󠅦󠅚󠅖󠄞󠅜󠅙󠅞󠅛󠅣󠄞󠅗󠅟󠅙󠅞󠅤󠅟󠅣󠅠󠅑󠅓󠅕󠄞󠅑󠅠󠅠󠄟󠅧󠅙󠅣󠅠󠄟󠄒󠄜󠄒󠅧󠅣󠅣󠄪󠄟󠄟󠄤󠄣󠄢󠅥󠅠󠅔󠅑󠅤󠅕󠄞󠅧󠅧󠅧󠄞󠅑󠅔󠅝󠅙󠅞󠄞󠅕󠅞󠄞󠅑󠅞󠅩󠅤󠅘󠅙󠅞󠅗󠄞󠅜󠅙󠅞󠅛󠅣󠄞󠅗󠅟󠅙󠅞󠅤󠅟󠅣󠅠󠅑󠅓󠅕󠄞󠅑󠅠󠅠󠄟󠅧󠅙󠅣󠅠󠄟󠄒󠄜󠄒󠅧󠅣󠅣󠄪󠄟󠄟󠄤󠄣󠅥󠅠󠅔󠅑󠅤󠅕󠄞󠅑󠅔󠅝󠅙󠅞󠄞󠅗󠅘󠅖󠅓󠅘󠅥󠅚󠅕󠅔󠅥󠅚󠅘󠅒󠅘󠅢󠅕󠄞󠅜󠅙󠅞󠅛󠅣󠄞󠅗󠅟󠅙󠅞󠅤󠅟󠅣󠅠󠅑󠅓󠅕󠄞󠅑󠅠󠅠󠄟󠅧󠅙󠅣󠅠󠄟󠄒󠄜󠄒󠅧󠅣󠅣󠄪󠄟󠄟󠄤󠄣󠅥󠅠󠅔󠅑󠅤󠅕󠄞󠅥󠅠󠅔󠅑󠅤󠅕󠄞󠅑󠅔󠅝󠅙󠅞󠄞󠅕󠅕󠅕󠅕󠅘󠅗󠅦󠅚󠅖󠄞󠅜󠅙󠅞󠅛󠅣󠄞󠅗󠅟󠅙󠅞󠅤󠅟󠅣󠅠󠅑󠅓󠅕󠄞󠅑󠅠󠅠󠄟󠅧󠅙󠅣󠅠󠄟󠄒󠄜󠄒󠅧󠅣󠅣󠄪󠄟󠄟󠄤󠅑󠅔󠅝󠅙󠅞󠄞󠅧󠅧󠅧󠄞󠅔󠅟󠅕󠅣󠄝󠅞󠅟󠄝󠅕󠅨󠅙󠅣󠅤󠄣󠄣󠄞󠅘󠅖󠅘󠅚󠄞󠅜󠅙󠅞󠅛󠅣󠄞󠅗󠅟󠅙󠅞󠅤󠅟󠅣󠅠󠅑󠅓󠅕󠄞󠅑󠅠󠅠󠄟󠅧󠅙󠅣󠅠󠄟󠄒󠄜󠄒󠅧󠅣󠅣󠄪󠄟󠄟󠄤󠅥󠅠󠅔󠅑󠅤󠅕󠄞󠅑󠅠󠅙󠄞󠅧󠅧󠅧󠅗󠅘󠅖󠅓󠅘󠅥󠅚󠅕󠅔󠅥󠅚󠅘󠅒󠅘󠅢󠅕󠄞󠅜󠅙󠅞󠅛󠅣󠄞󠅗󠅟󠅙󠅞󠅤󠅟󠅣󠅠󠅑󠅓󠅕󠄞󠅑󠅠󠅠󠄟󠅧󠅙󠅣󠅠󠄟󠄒󠄜󠄒󠅧󠅣󠅣󠄪󠄟󠄟󠄤󠅥󠅠󠅔󠅑󠅤󠅕󠄞󠅥󠅠󠅔󠅑󠅤󠅕󠄞󠅑󠅠󠅙󠄞󠅑󠅞󠅩󠅤󠅘󠅙󠅞󠅗󠄞󠅜󠅙󠅞󠅛󠅣󠄞󠅗󠅟󠅙󠅞󠅤󠅟󠅣󠅠󠅑󠅓󠅕󠄞󠅑󠅠󠅠󠄟󠅧󠅙󠅣󠅠󠄟󠄒󠄜󠄒󠅧󠅣󠅣󠄪󠄟󠄟󠄤󠅥󠅠󠅔󠅑󠅤󠅕󠄞󠅥󠅠󠅔󠅑󠅤󠅕󠄞󠅡󠅔󠅠󠅪󠅕󠅧󠅧󠅖󠅙󠅢󠅣󠅤󠄞󠅜󠅙󠅞󠅛󠅣󠄞󠅗󠅟󠅙󠅞󠅤󠅟󠅣󠅠󠅑󠅓󠅕󠄞󠅑󠅠󠅠󠄟󠅧󠅙󠅣󠅠󠄟󠄒󠄜󠄒󠅧󠅣󠅣󠄪󠄟󠄟󠄤󠅥󠅠󠅔󠅑󠅤󠅕󠄞󠅥󠅠󠅔󠅑󠅤󠅕󠄞󠅡󠅔󠅠󠅪󠅕󠅧󠅧󠅧󠅧󠅧󠄞󠅖󠅙󠅢󠅣󠅤󠄞󠅜󠅙󠅞󠅛󠅣󠄞󠅗󠅟󠅙󠅞󠅤󠅟󠅣󠅠󠅑󠅓󠅕󠄞󠅑󠅠󠅠󠄟󠅧󠅙󠅣󠅠󠄟󠄒󠄜󠄒󠅧󠅣󠅣󠄪󠄟󠄟󠄤󠅥󠅠󠅔󠅑󠅤󠅕󠄞󠅥󠅠󠅔󠅑󠅤󠅕󠄞󠅧󠅧󠅧󠄞󠅑󠅠󠅙󠄞󠅑󠅞󠅩󠅤󠅘󠅙󠅞󠅗󠄞󠅜󠅙󠅞󠅛󠅣󠄞󠅗󠅟󠅙󠅞󠅤󠅟󠅣󠅠󠅑󠅓󠅕󠄞󠅑󠅠󠅠󠄟󠅧󠅙󠅣󠅠󠄟󠄒󠄜󠄒󠅧󠅣󠅣󠄪󠄟󠄟󠄤󠅥󠅠󠅔󠅑󠅤󠅕󠄞󠅥󠅠󠅔󠅑󠅤󠅕󠄞󠅧󠅧󠅧󠄞󠅧󠅧󠅧󠄞󠅧󠅧󠅧󠄞󠅘󠅖󠅘󠅚󠄞󠅜󠅙󠅞󠅛󠅣󠄞󠅗󠅟󠅙󠅞󠅤󠅟󠅣󠅠󠅑󠅓󠅕󠄞󠅑󠅠󠅠󠄟󠅧󠅙󠅣󠅠󠄟󠄒󠄜󠄒󠅧󠅣󠅣󠄪󠄟󠄟󠄤󠅥󠅠󠅔󠅑󠅤󠅕󠄞󠅧󠅧󠅧󠄞󠅧󠅧󠅧󠄞󠅑󠅔󠅝󠅙󠅞󠄞󠅧󠅧󠅧󠄞󠅖󠅙󠅢󠅣󠅤󠄞󠅜󠅙󠅞󠅛󠅣󠄞󠅗󠅟󠅙󠅞󠅤󠅟󠅣󠅠󠅑󠅓󠅕󠄞󠅑󠅠󠅠󠄟󠅧󠅙󠅣󠅠󠄟󠄒󠄜󠄒󠅧󠅣󠅣󠄪󠄟󠄟󠄥󠄞󠅜󠅙󠅞󠅛󠅣󠄞󠅗󠅟󠅙󠅞󠅤󠅟󠅣󠅠󠅑󠅓󠅕󠄞󠅑󠅠󠅠󠄟󠅧󠅙󠅣󠅠󠄟󠄒󠄜󠄒󠅧󠅣󠅣󠄪󠄟󠄟󠄥󠄤󠄣󠅥󠅠󠅔󠅑󠅤󠅕󠄞󠅥󠅠󠅔󠅑󠅤󠅕󠄞󠅑󠅔󠅝󠅙󠅞󠄞󠅕󠅕󠅕󠅕󠅘󠅗󠅦󠅚󠅖󠄞󠅜󠅙󠅞󠅛󠅣󠄞󠅗󠅟󠅙󠅞󠅤󠅟󠅣󠅠󠅑󠅓󠅕󠄞󠅑󠅠󠅠󠄟󠅧󠅙󠅣󠅠󠄟󠄒󠄜󠄒󠅧󠅣󠅣󠄪󠄟󠄟󠄥󠄤󠅥󠅠󠅔󠅑󠅤󠅕󠄞󠅧󠅧󠅧󠄞󠅧󠅧󠅧󠄞󠅑󠅔󠅝󠅙󠅞󠄞󠅧󠅧󠅧󠄞󠅖󠅙󠅢󠅣󠅤󠄞󠅜󠅙󠅞󠅛󠅣󠄞󠅗󠅟󠅙󠅞󠅤󠅟󠅣󠅠󠅑󠅓󠅕󠄞󠅑󠅠󠅠󠄟󠅧󠅙󠅣󠅠󠄟󠄒󠄜󠄒󠅧󠅣󠅣󠄪󠄟󠄟󠄥󠄨󠅥󠅠󠅔󠅑󠅤󠅕󠄞󠅥󠅠󠅔󠅑󠅤󠅕󠄞󠅑󠅔󠅝󠅙󠅞󠄞󠅘󠅣󠅔󠅜󠅛󠅣󠅜󠅔󠅛󠅖󠄞󠅜󠅙󠅞󠅛󠅣󠄞󠅗󠅟󠅙󠅞󠅤󠅟󠅣󠅠󠅑󠅓󠅕󠄞󠅑󠅠󠅠󠄟󠅧󠅙󠅣󠅠󠄟󠄒󠄜󠄒󠅧󠅣󠅣󠄪󠄟󠄟󠄥󠅑󠅔󠅝󠅙󠅞󠄞󠅔󠅟󠅕󠅣󠄝󠅞󠅟󠄝󠅕󠅨󠅙󠅣󠅤󠄣󠄣󠄞󠅕󠅕󠅕󠅕󠅘󠅗󠅦󠅚󠅖󠄞󠅜󠅙󠅞󠅛󠅣󠄞󠅗󠅟󠅙󠅞󠅤󠅟󠅣󠅠󠅑󠅓󠅕󠄞󠅑󠅠󠅠󠄟󠅧󠅙󠅣󠅠󠄟󠄒󠄜󠄒󠅧󠅣󠅣󠄪󠄟󠄟󠄥󠅑󠅠󠅙󠄞󠅧󠅧󠅧󠄞󠅕󠅞󠄞󠅧󠅧󠅧󠄞󠅗󠅘󠅖󠅓󠅘󠅥󠅚󠅕󠅔󠅥󠅚󠅘󠅒󠅘󠅢󠅕󠄞󠅜󠅙󠅞󠅛󠅣󠄞󠅗󠅟󠅙󠅞󠅤󠅟󠅣󠅠󠅑󠅓󠅕󠄞󠅑󠅠󠅠󠄟󠅧󠅙󠅣󠅠󠄟󠄒󠄜󠄒󠅧󠅣󠅣󠄪󠄟󠄟󠄥󠅤󠅨󠅤󠅕󠅟󠅔󠅕󠅦󠄞󠅘󠅖󠅘󠅔󠅗󠅣󠅦󠅔󠅘󠅣󠅒󠅣󠅖󠅚󠅒󠅖󠅒󠅖󠅘󠅔󠅦󠅔󠄞󠅜󠅙󠅞󠅛󠅣󠄞󠅗󠅟󠅙󠅞󠅤󠅟󠅣󠅠󠅑󠅓󠅕󠄞󠅑󠅠󠅠󠄟󠅧󠅙󠅣󠅠󠄟󠄒󠄜󠄒󠅧󠅣󠅣󠄪󠄟󠄟󠄥󠅥󠅠󠅔󠅑󠅤󠅕󠄞󠄩󠅥󠅠󠅔󠅑󠅤󠅕󠄞󠅥󠅠󠅔󠅑󠅤󠅕󠄞󠅕󠅕󠅕󠅕󠅘󠅗󠅦󠅚󠅖󠄞󠅜󠅙󠅞󠅛󠅣󠄞󠅗󠅟󠅙󠅞󠅤󠅟󠅣󠅠󠅑󠅓󠅕󠄞󠅑󠅠󠅠󠄟󠅧󠅙󠅣󠅠󠄟󠄒󠄜󠄒󠅧󠅣󠅣󠄪󠄟󠄟󠄥󠅧󠅧󠅧󠄞󠅧󠅧󠅧󠄞󠅥󠅠󠅔󠅑󠅤󠅕󠄞󠅡󠅔󠅠󠅪󠅕󠅧󠅧󠅧󠅧󠅧󠄞󠅖󠅙󠅢󠅣󠅤󠄞󠅜󠅙󠅞󠅛󠅣󠄞󠅗󠅟󠅙󠅞󠅤󠅟󠅣󠅠󠅑󠅓󠅕󠄞󠅑󠅠󠅠󠄟󠅧󠅙󠅣󠅠󠄟󠄒󠄜󠄒󠅧󠅣󠅣󠄪󠄟󠄟󠄦󠄧󠄞󠅜󠅙󠅞󠅛󠅣󠄞󠅗󠅟󠅙󠅞󠅤󠅟󠅣󠅠󠅑󠅓󠅕󠄞󠅑󠅠󠅠󠄟󠅧󠅙󠅣󠅠󠄟󠄒󠄜󠄒󠅧󠅣󠅣󠄪󠄟󠄟󠄩󠄣󠄞󠅜󠅙󠅞󠅛󠅣󠄞󠅗󠅟󠅙󠅞󠅤󠅟󠅣󠅠󠅑󠅓󠅕󠄞󠅑󠅠󠅠󠄟󠅧󠅙󠅣󠅠󠄟󠄒󠄜󠄒󠅧󠅣󠅣󠄪󠄟󠄟󠅥󠅠󠅔󠅑󠅤󠅕󠄞󠅜󠅙󠅞󠅛󠅣󠄞󠅗󠅟󠅙󠅞󠅤󠅟󠅣󠅠󠅑󠅓󠅕󠄞󠅑󠅠󠅠󠄟󠅧󠅙󠅣󠅠󠄟󠄒󠄜󠄒󠅧󠅣󠅣󠄪󠄟󠄟󠅧󠅧󠅧󠄞󠅜󠅙󠅞󠅛󠅣󠄞󠅗󠅟󠅙󠅞󠅤󠅟󠅣󠅠󠅑󠅓󠅕󠄞󠅑󠅠󠅠󠄟󠅧󠅙󠅣󠅠󠄟󠄒󠄜󠄒󠅧󠅣󠅣󠄪󠄟󠄟󠅑󠅓󠅕󠄞󠅜󠅢󠅗󠅑󠄞󠅣󠅠󠅑󠅓󠅕󠄟󠅑󠅠󠅙󠄟󠅧󠅙󠅣󠅠󠄟󠄒󠄜󠄒󠅧󠅣󠅣󠄪󠄟󠄟󠅑󠅓󠅕󠄞󠅜󠅢󠅗󠅑󠄞󠅣󠅠󠅑󠅓󠅕󠄟󠅧󠅙󠅣󠅠󠄟󠄒󠄜󠄒󠅧󠅣󠅣󠄪󠄟󠄟󠅑󠅔󠅝󠅙󠅞󠄞󠅠󠅢󠅟󠅨󠅩󠄞󠅘󠅩󠅔󠅢󠅟󠅦󠅟󠅜󠅤󠅕󠅢󠄞󠅓󠅟󠅝󠄟󠅑󠅠󠅙󠄟󠅧󠅙󠅣󠅠󠄟󠄒󠄜󠄒󠅧󠅣󠅣󠄪󠄟󠄟󠅑󠅔󠅝󠅙󠅞󠄞󠅠󠅢󠅟󠅨󠅩󠄞󠅘󠅩󠅔󠅢󠅟󠅦󠅟󠅜󠅤󠅕󠅢󠄞󠅓󠅟󠅝󠄟󠅣󠅓󠅢󠅑󠅝󠅚󠅕󠅤󠄟󠅧󠅙󠅣󠅠󠄟󠄒󠄜󠄒󠅧󠅣󠅣󠄪󠄟󠄟󠅑󠅔󠅝󠅙󠅞󠄞󠅠󠅢󠅟󠅨󠅩󠄞󠅘󠅩󠅔󠅢󠅟󠅦󠅟󠅜󠅤󠅕󠅢󠄞󠅓󠅟󠅝󠄟󠅧󠅙󠅣󠅠󠄟󠄒󠄜󠄒󠅧󠅣󠅣󠄪󠄟󠄟󠅑󠅞󠅥󠅢󠅑󠄞󠅠󠅢󠅟󠄟󠄒󠄜󠄒󠅧󠅣󠅣󠄪󠄟󠄟󠅑󠅞󠅥󠅢󠅑󠄞󠅠󠅢󠅟󠄟󠅑󠅠󠅙󠄟󠅧󠅙󠅣󠅠󠄟󠄒󠄜󠄒󠅧󠅣󠅣󠄪󠄟󠄟󠅑󠅞󠅥󠅢󠅑󠄞󠅠󠅢󠅟󠄟󠅒󠅑󠅢󠅕󠄟󠄒󠄜󠄒󠅧󠅣󠅣󠄪󠄟󠄟󠅑󠅞󠅥󠅢󠅑󠄞󠅠󠅢󠅟󠄟󠅕󠅠󠅟󠅨󠅩󠄟󠄒󠄜󠄒󠅧󠅣󠅣󠄪󠄟󠄟󠅑󠅞󠅥󠅢󠅑󠄞󠅠󠅢󠅟󠄟󠅧󠅙󠅣󠅠󠄟󠄒󠄜󠄒󠅧󠅣󠅣󠄪󠄟󠄟󠅒󠅑󠅢󠅕󠄝󠅣󠅕󠅢󠅦󠅕󠅢󠄞󠅖󠅜󠅩󠄞󠅔󠅕󠅦󠄟󠅑󠅠󠅙󠄟󠅧󠅙󠅣󠅠󠄟󠄒󠄜󠄒󠅧󠅣󠅣󠄪󠄟󠄟󠅒󠅑󠅢󠅕󠄝󠅣󠅕󠅢󠅦󠅕󠅢󠄞󠅖󠅜󠅩󠄞󠅔󠅕󠅦󠄟󠅧󠅙󠅣󠅠󠄟󠄒󠄜󠄒󠅧󠅣󠅣󠄪󠄟󠄟󠅒󠅕󠅤󠅑󠄞󠅤󠅕󠅢󠅒󠅙󠅥󠅝󠅟󠅞󠄞󠅤󠅟󠅠󠄟󠅑󠅠󠅙󠄟󠅧󠅙󠅣󠅠󠄟󠄒󠄜󠄒󠅧󠅣󠅣󠄪󠄟󠄟󠅒󠅕󠅤󠅑󠄞󠅤󠅕󠅢󠅒󠅙󠅥󠅝󠅟󠅞󠄞󠅤󠅟󠅠󠄟󠅧󠅙󠅣󠅠󠄟󠄒󠄜󠄒󠅧󠅣󠅣󠄪󠄟󠄟󠅓󠅑󠅣󠅑󠅔󠅙󠅠󠅙󠅪󠅪󠅑󠅗󠅑󠅜󠅜󠅟󠅧󠅑󠅩󠅟󠅘󠅙󠅟󠄞󠅓󠅟󠅝󠄟󠅑󠅠󠅙󠄟󠅧󠅙󠅣󠅠󠄟󠄒󠄜󠄒󠅧󠅣󠅣󠄪󠄟󠄟󠅓󠅑󠅣󠅑󠅔󠅙󠅠󠅙󠅪󠅪󠅑󠅗󠅑󠅜󠅜󠅟󠅧󠅑󠅩󠅟󠅘󠅙󠅟󠄞󠅓󠅟󠅝󠄟󠅧󠅙󠅣󠅠󠄟󠄒󠄜󠄒󠅧󠅣󠅣󠄪󠄟󠄟󠅘󠅟󠅜󠅩󠅧󠅙󠅣󠅠󠄞󠅖󠅢󠅑󠅓󠅙󠅤󠄞󠅑󠅜󠄟󠄒󠄜󠄒󠅧󠅣󠅣󠄪󠄟󠄟󠅟󠅠󠅑󠅜󠄞󠅓󠅢󠅜󠅜󠅕󠅓󠅤󠄞󠅔󠅕󠅦󠄟󠅑󠅠󠅙󠄟󠅧󠅙󠅣󠅠󠄟󠄒󠄜󠄒󠅧󠅣󠅣󠄪󠄟󠄟󠅟󠅠󠅑󠅜󠄞󠅓󠅢󠅜󠅜󠅕󠅓󠅤󠄞󠅔󠅕󠅦󠄟󠅧󠅙󠅣󠅠󠄟󠄒󠄜󠄒󠅧󠅣󠅣󠄪󠄟󠄟󠅤󠅕󠅢󠅒󠅙󠅥󠅝󠅟󠅞󠄞󠅤󠅟󠅠󠄟󠅑󠅠󠅙󠄟󠅧󠅙󠅣󠅠󠄟󠄒󠄜󠄒󠅧󠅣󠅣󠄪󠄟󠄟󠅤󠅕󠅢󠅒󠅙󠅥󠅝󠅟󠅞󠄞󠅤󠅟󠅠󠄟󠅧󠅙󠅣󠅠󠄟󠄒󠄜󠄒󠅧󠅣󠅣󠄪󠄟󠄟󠅦󠅠󠅣󠄝󠄠󠄤󠄨󠄤󠄤󠄩󠅕󠄥󠄞󠅦󠅠󠅣󠄞󠅟󠅦󠅘󠄞󠅥󠅣󠄟󠅑󠅠󠅙󠄟󠅧󠅙󠅣󠅠󠄟󠄒󠄜󠄒󠅧󠅣󠅣󠄪󠄟󠄟󠅦󠅠󠅣󠄝󠄠󠄤󠄨󠄤󠄤󠄩󠅕󠄥󠄞󠅦󠅠󠅣󠄞󠅟󠅦󠅘󠄞󠅥󠅣󠄟󠅧󠅙󠅣󠅠󠄟󠄒󠄜󠄒󠅧󠅣󠅣󠄪󠄟󠄟󠅧󠅙󠅣󠅠󠄞󠅖󠅢󠅕󠅕󠅧󠅙󠅣󠅠󠄞󠅟󠅢󠅗󠄟󠄒󠄜󠄒󠅧󠅣󠅣󠄪󠄟󠄟󠅧󠅙󠅣󠅠󠄞󠅖󠅢󠅕󠅕󠅧󠅙󠅣󠅠󠄞󠅟󠅢󠅗󠄟󠅑󠅠󠅙󠄟󠄒󠄜󠄒󠅧󠅣󠅣󠄪󠄟󠄟󠅧󠅙󠅣󠅠󠄞󠅖󠅢󠅕󠅕󠅧󠅙󠅣󠅠󠄞󠅟󠅢󠅗󠄟󠅑󠅠󠅙󠄟󠅧󠅙󠅣󠅠󠄟󠄒󠄜󠄒󠅧󠅣󠅣󠄪󠄟󠄟󠅧󠅙󠅣󠅠󠄞󠅖󠅢󠅕󠅕󠅧󠅙󠅣󠅠󠄞󠅟󠅢󠅗󠄟󠅒󠅑󠅢󠅕󠄟󠄒󠄜󠄒󠅧󠅣󠅣󠄪󠄟󠄟󠅧󠅙󠅣󠅠󠄞󠅖󠅢󠅕󠅕󠅧󠅙󠅣󠅠󠄞󠅟󠅢󠅗󠄟󠅕󠅠󠅟󠅨󠅩󠄟󠄒󠄜󠄒󠅧󠅣󠅣󠄪󠄟󠄟󠅧󠅙󠅣󠅠󠄞󠅖󠅢󠅕󠅕󠅧󠅙󠅣󠅠󠄞󠅟󠅢󠅗󠄟󠅧󠅙󠅣󠅠󠄟󠄒󠄜󠄒󠅧󠅣󠅣󠄪󠄟󠄟󠅧󠅙󠅣󠅠󠄞󠅝󠅕󠅢󠅓󠅥󠅢󠅩󠅧󠅟󠅢󠅛󠄞󠅣󠅘󠅟󠅠󠄟󠄒󠄜󠄒󠅧󠅣󠅣󠄪󠄟󠄟󠅧󠅙󠅣󠅠󠄞󠅝󠅕󠅢󠅓󠅥󠅢󠅩󠅧󠅟󠅢󠅛󠄞󠅣󠅘󠅟󠅠󠄟󠅑󠅠󠅙󠄟󠄒󠄜󠄒󠅧󠅣󠅣󠄪󠄟󠄟󠅧󠅙󠅣󠅠󠄞󠅝󠅕󠅢󠅓󠅥󠅢󠅩󠅧󠅟󠅢󠅛󠄞󠅣󠅘󠅟󠅠󠄟󠅑󠅠󠅙󠄟󠅧󠅙󠅣󠅠󠄟󠄒󠄜󠄒󠅧󠅣󠅣󠄪󠄟󠄟󠅧󠅙󠅣󠅠󠄞󠅝󠅕󠅢󠅓󠅥󠅢󠅩󠅧󠅟󠅢󠅛󠄞󠅣󠅘󠅟󠅠󠄟󠅒󠅑󠅢󠅕󠄟󠄒󠄜󠄒󠅧󠅣󠅣󠄪󠄟󠄟󠅧󠅙󠅣󠅠󠄞󠅝󠅕󠅢󠅓󠅥󠅢󠅩󠅧󠅟󠅢󠅛󠄞󠅣󠅘󠅟󠅠󠄟󠅕󠅠󠅟󠅨󠅩󠄟󠄒󠄜󠄒󠅧󠅣󠅣󠄪󠄟󠄟󠅧󠅙󠅣󠅠󠄞󠅝󠅕󠅢󠅓󠅥󠅢󠅩󠅧󠅟󠅢󠅛󠄞󠅣󠅘󠅟󠅠󠄟󠅧󠅙󠅣󠅠󠄟󠄒󠄜󠄒󠅧󠅣󠅣󠄪󠄟󠄟󠅧󠅙󠅣󠅠󠄞󠅧󠅕󠅒󠅝󠅓󠄞󠅖󠅥󠅞󠄟󠄒󠄜󠄒󠅧󠅣󠅣󠄪󠄟󠄟󠅧󠅙󠅣󠅠󠄞󠅧󠅕󠅒󠅝󠅓󠄞󠅖󠅥󠅞󠄟󠅑󠅠󠅙󠄟󠄒󠄜󠄒󠅧󠅣󠅣󠄪󠄟󠄟󠅧󠅙󠅣󠅠󠄞󠅧󠅕󠅒󠅝󠅓󠄞󠅖󠅥󠅞󠄟󠅑󠅠󠅙󠄟󠅧󠅙󠅣󠅠󠄟󠄒󠄜󠄒󠅧󠅣󠅣󠄪󠄟󠄟󠅧󠅙󠅣󠅠󠄞󠅧󠅕󠅒󠅝󠅓󠄞󠅖󠅥󠅞󠄟󠅒󠅑󠅢󠅕󠄟󠄒󠄜󠄒󠅧󠅣󠅣󠄪󠄟󠄟󠅧󠅙󠅣󠅠󠄞󠅧󠅕󠅒󠅝󠅓󠄞󠅖󠅥󠅞󠄟󠅕󠅠󠅟󠅨󠅩󠄟󠄒󠄜󠄒󠅧󠅣󠅣󠄪󠄟󠄟󠅧󠅙󠅣󠅠󠄞󠅧󠅕󠅒󠅝󠅓󠄞󠅖󠅥󠅞󠄟󠅧󠅙󠅣󠅠󠄟󠄒󠄜󠄒󠅧󠅣󠅣󠄪󠄟󠄟󠅧󠅙󠅣󠅠󠄞󠅧󠅕󠅒󠅝󠅓󠄞󠅨󠅩󠅪󠄟󠄒󠄜󠄒󠅧󠅣󠅣󠄪󠄟󠄟󠅧󠅙󠅣󠅠󠄞󠅧󠅕󠅒󠅝󠅓󠄞󠅨󠅩󠅪󠄟󠅑󠅠󠅙󠄟󠄒󠄜󠄒󠅧󠅣󠅣󠄪󠄟󠄟󠅧󠅙󠅣󠅠󠄞󠅧󠅕󠅒󠅝󠅓󠄞󠅨󠅩󠅪󠄟󠅑󠅠󠅙󠄟󠅧󠅙󠅣󠅠󠄟󠄒󠄜󠄒󠅧󠅣󠅣󠄪󠄟󠄟󠅧󠅙󠅣󠅠󠄞󠅧󠅕󠅒󠅝󠅓󠄞󠅨󠅩󠅪󠄟󠅒󠅑󠅢󠅕󠄟󠄒󠄜󠄒󠅧󠅣󠅣󠄪󠄟󠄟󠅧󠅙󠅣󠅠󠄞󠅧󠅕󠅒󠅝󠅓󠄞󠅨󠅩󠅪󠄟󠅕󠅠󠅟󠅨󠅩󠄟󠄒󠄜󠄒󠅧󠅣󠅣󠄪󠄟󠄟󠅧󠅙󠅣󠅠󠄞󠅧󠅕󠅒󠅝󠅓󠄞󠅨󠅩󠅪󠄟󠅧󠅙󠅣󠅠󠄟󠄒󠄜󠄒󠅧󠅣󠅣󠄪󠄟󠄟󠅣󠅕󠄝󠅑󠅣󠅙󠅑󠄞󠅧󠅙󠅣󠅠󠄞󠅡󠄡󠄣󠅨󠄞󠅓󠅟󠅝󠄟󠄒󠄜󠄒󠅧󠅣󠅣󠄪󠄟󠄟󠅣󠅕󠄝󠅑󠅣󠅙󠅑󠄞󠅧󠅙󠅣󠅠󠄞󠅡󠄡󠄣󠅨󠄞󠅓󠅟󠅝󠄟󠅑󠅠󠅙󠄟󠄒󠄜󠄒󠅧󠅣󠅣󠄪󠄟󠄟󠅣󠅕󠄝󠅑󠅣󠅙󠅑󠄞󠅧󠅙󠅣󠅠󠄞󠅡󠄡󠄣󠅨󠄞󠅓󠅟󠅝󠄟󠅒󠅑󠅢󠅕󠄟󠄒󠄜󠄒󠅧󠅣󠅣󠄪󠄟󠄟󠅣󠅕󠄝󠅑󠅣󠅙󠅑󠄞󠅧󠅙󠅣󠅠󠄞󠅡󠄡󠄣󠅨󠄞󠅓󠅟󠅝󠄟󠅕󠅠󠅟󠅨󠅩󠄟󠄒󠄜󠄒󠅧󠅣󠅣󠄪󠄟󠄟󠅣󠅕󠄝󠅑󠅣󠅙󠅑󠄞󠅧󠅙󠅣󠅠󠄞󠅡󠄡󠄣󠅨󠄞󠅓󠅟󠅝󠄟󠅧󠅙󠅣󠅠󠄟󠄒󠄜󠄒󠅧󠅣󠅣󠄪󠄟󠄟󠅞󠅟󠅓󠄞󠅪󠅑󠅛󠅑󠄡󠄣󠄞󠅓󠅟󠅝󠄟󠄒󠄜󠄒󠅧󠅣󠅣󠄪󠄟󠄟󠅞󠅟󠅓󠄞󠅪󠅑󠅛󠅑󠄡󠄣󠄞󠅓󠅟󠅝󠄟󠅑󠅠󠅙󠄟󠄒󠄜󠄒󠅧󠅣󠅣󠄪󠄟󠄟󠅞󠅟󠅓󠄞󠅪󠅑󠅛󠅑󠄡󠄣󠄞󠅓󠅟󠅝󠄟󠅑󠅠󠅙󠄟󠅧󠅙󠅣󠅠󠄟󠄒󠄜󠄒󠅧󠅣󠅣󠄪󠄟󠄟󠅞󠅟󠅓󠄞󠅪󠅑󠅛󠅑󠄡󠄣󠄞󠅓󠅟󠅝󠄟󠅒󠅑󠅢󠅕󠄟󠄒󠄜󠄒󠅧󠅣󠅣󠄪󠄟󠄟󠅞󠅟󠅓󠄞󠅪󠅑󠅛󠅑󠄡󠄣󠄞󠅓󠅟󠅝󠄟󠅕󠅠󠅟󠅨󠅩󠄟󠄒󠄜󠄒󠅧󠅣󠅣󠄪󠄟󠄟󠅞󠅟󠅓󠄞󠅪󠅑󠅛󠅑󠄡󠄣󠄞󠅓󠅟󠅝󠄟󠅧󠅙󠅣󠅠󠄟󠄒󠄜󠄒󠅧󠅣󠅣󠄪󠄟󠄟󠅧󠅙󠅣󠅠󠄞󠅤󠅕󠅢󠅒󠅙󠅥󠅝󠅟󠅞󠄞󠅤󠅟󠅠󠄟󠅧󠅙󠅣󠅠󠄟󠄒󠄜󠄒󠅧󠅣󠅣󠄪󠄟󠄟󠅑󠅓󠅓󠅟󠅥󠅞󠅤󠄞󠅙󠅤󠅓󠅟󠅔󠅕󠄞󠅖󠅩󠅙󠄟󠅑󠅠󠅙󠄟󠄒󠄜󠄒󠅧󠅣󠅣󠄪󠄟󠄟󠅑󠅓󠅓󠅟󠅥󠅞󠅤󠄞󠅙󠅤󠅓󠅟󠅔󠅕󠄞󠅖󠅩󠅙󠄟󠅑󠅠󠅙󠄟󠅧󠅙󠅣󠅠󠄟󠄒󠄜󠄒󠅧󠅣󠅣󠄪󠄟󠄟󠅑󠅓󠅓󠅟󠅥󠅞󠅤󠄞󠅙󠅤󠅓󠅟󠅔󠅕󠄞󠅖󠅩󠅙󠄟󠅧󠅙󠅣󠅠󠄟󠄒󠄜󠄒󠅧󠅣󠅣󠄪󠄟󠄟󠅑󠅠󠅙󠄞󠅪󠅑󠅛󠅑󠄡󠄣󠄞󠅓󠅟󠅝󠄟󠅑󠅠󠅙󠄟󠅧󠅙󠅣󠅠󠄟󠄒󠄜󠄒󠅧󠅣󠅣󠄪󠄟󠄟󠅑󠅠󠅙󠄞󠅪󠅑󠅛󠅑󠄡󠄣󠄞󠅓󠅟󠅝󠄟󠅧󠅙󠅣󠅠󠄟󠄒󠄜󠄒󠅧󠅣󠅣󠄪󠄟󠄟󠅑󠅠󠅠󠄞󠅙󠅤󠅓󠅟󠅔󠅕󠄞󠅖󠅩󠅙󠄟󠅑󠅠󠅙󠄟󠄒󠄜󠄒󠅧󠅣󠅣󠄪󠄟󠄟󠅑󠅠󠅠󠄞󠅙󠅤󠅓󠅟󠅔󠅕󠄞󠅖󠅩󠅙󠄟󠅑󠅠󠅙󠄟󠅧󠅙󠅣󠅠󠄟󠄒󠄜󠄒󠅧󠅣󠅣󠄪󠄟󠄟󠅑󠅠󠅠󠄞󠅙󠅤󠅓󠅟󠅔󠅕󠄞󠅖󠅩󠅙󠄟󠅧󠅙󠅣󠅠󠄟󠄒󠄜󠄒󠅧󠅣󠅣󠄪󠄟󠄟󠅓󠄞󠅪󠅑󠅛󠅑󠄡󠄣󠄞󠅓󠅟󠅝󠄟󠅑󠅠󠅙󠄟󠄒󠄜󠄒󠅧󠅣󠅣󠄪󠄟󠄟󠅓󠄞󠅪󠅑󠅛󠅑󠄡󠄣󠄞󠅓󠅟󠅝󠄟󠅑󠅠󠅙󠄟󠅧󠅙󠅣󠅠󠄟󠄒󠄜󠄒󠅧󠅣󠅣󠄪󠄟󠄟󠅕󠅜󠅛󠅑󠅝󠅙󠅣󠅔󠄞󠅟󠅞󠅜󠅙󠅞󠅕󠄟󠅑󠅠󠅙󠄟󠅧󠅙󠅣󠅠󠄟󠄒󠄜󠄒󠅧󠅣󠅣󠄪󠄟󠄟󠅕󠅜󠅛󠅑󠅝󠅙󠅣󠅔󠄞󠅟󠅞󠅜󠅙󠅞󠅕󠄟󠅧󠅙󠅣󠅠󠄟󠄒󠄜󠄒󠅧󠅣󠅣󠄪󠄟󠄟󠅙󠅤󠅓󠅟󠅔󠅕󠄞󠅖󠅩󠅙󠄟󠅑󠅠󠅙󠄟󠅧󠅙󠅣󠅠󠄟󠄒󠄜󠄒󠅧󠅣󠅣󠄪󠄟󠄟󠅙󠅤󠅓󠅟󠅔󠅕󠄞󠅖󠅩󠅙󠄟󠅧󠅙󠅣󠅠󠄟󠄒󠄜󠄒󠅧󠅣󠅣󠄪󠄟󠄟󠅤󠅕󠅣󠅤󠄞󠅪󠅑󠅛󠅑󠄞󠅡󠅪󠅪󠄞󠅙󠅟󠄟󠅑󠅠󠅙󠄟󠄒󠄜󠄒󠅧󠅣󠅣󠄪󠄟󠄟󠅤󠅕󠅣󠅤󠄞󠅪󠅑󠅛󠅑󠄞󠅡󠅪󠅪󠄞󠅙󠅟󠄟󠅑󠅠󠅙󠄟󠅧󠅙󠅣󠅠󠄟󠄒󠄜󠄒󠅧󠅣󠅣󠄪󠄟󠄟󠅤󠅕󠅣󠅤󠄞󠅪󠅑󠅛󠅑󠄞󠅡󠅪󠅪󠄞󠅙󠅟󠄟󠅧󠅙󠅣󠅠󠄟󠄒󠄜󠄒󠅧󠅣󠅣󠄪󠄟󠄟󠅦󠅠󠅣󠄞󠅪󠅑󠅛󠅑󠄞󠅡󠅪󠅪󠄞󠅙󠅟󠄟󠅑󠅠󠅙󠄟󠄒󠄜󠄒󠅧󠅣󠅣󠄪󠄟󠄟󠅦󠅠󠅣󠄞󠅪󠅑󠅛󠅑󠄞󠅡󠅪󠅪󠄞󠅙󠅟󠄟󠅑󠅠󠅙󠄟󠅧󠅙󠅣󠅠󠄟󠄒󠄜󠄒󠅧󠅣󠅣󠄪󠄟󠄟󠅦󠅠󠅣󠄞󠅪󠅑󠅛󠅑󠄞󠅡󠅪󠅪󠄞󠅙󠅟󠄟󠅧󠅙󠅣󠅠󠄟󠄒󠄜󠄒󠅧󠅣󠅣󠄪󠄟󠄟󠅧󠅙󠅣󠅠󠄞󠅪󠅑󠅛󠅑󠄞󠅡󠅪󠅪󠄞󠅙󠅟󠄟󠅑󠅠󠅙󠄟󠄒󠄜󠄒󠅧󠅣󠅣󠄪󠄟󠄟󠅧󠅙󠅣󠅠󠄞󠅪󠅑󠅛󠅑󠄞󠅡󠅪󠅪󠄞󠅙󠅟󠄟󠅑󠅠󠅙󠄟󠅧󠅙󠅣󠅠󠄟󠄒󠄜󠄒󠅧󠅣󠅣󠄪󠄟󠄟󠅧󠅙󠅣󠅠󠄞󠅪󠅑󠅛󠅑󠄞󠅡󠅪󠅪󠄞󠅙󠅟󠄟󠅧󠅙󠅣󠅠󠄟󠄒󠄜󠄒󠅧󠅣󠅣󠄪󠄟󠄟󠅪󠅑󠅛󠅑󠄞󠅙󠅞󠅔󠅕󠅦󠅣󠄞󠅙󠅞󠄟󠅑󠅠󠅙󠄟󠅧󠅙󠅣󠅠󠄟󠄒󠄜󠄒󠅧󠅣󠅣󠄪󠄟󠄟󠅪󠅑󠅛󠅑󠄞󠅙󠅞󠅔󠅕󠅦󠅣󠄞󠅙󠅞󠄟󠅧󠅙󠅣󠅠󠄟󠄒󠄜󠄒󠅧󠅣󠅣󠄪󠄟󠄟󠅪󠅑󠅛󠅑󠄞󠅡󠅪󠅪󠄞󠅙󠅟󠄟󠅑󠅠󠅙󠄟󠄒󠄜󠄒󠅧󠅣󠅣󠄪󠄟󠄟󠅪󠅑󠅛󠅑󠄞󠅡󠅪󠅪󠄞󠅙󠅟󠄟󠅑󠅠󠅙󠄟󠅧󠅙󠅣󠅠󠄟󠄒󠄜󠄒󠅧󠅣󠅣󠄪󠄟󠄟󠅪󠅑󠅛󠅑󠄞󠅡󠅪󠅪󠄞󠅙󠅟󠄟󠅧󠅙󠅣󠅠󠄟󠄒󠄜󠄒󠅧󠅣󠅣󠄪󠄟󠄟󠅒󠅢󠅙󠅗󠅘󠅤󠅝󠅑󠅤󠅘󠄞󠅑󠅔󠅙󠅚󠅑󠅩󠅑󠄞󠅙󠅔󠄟󠅑󠅠󠅙󠄟󠅧󠅙󠅣󠅠󠄟󠄒󠄜󠄒󠅧󠅣󠅣󠄪󠄟󠄟󠅒󠅢󠅙󠅗󠅘󠅤󠅝󠅑󠅤󠅘󠄞󠅑󠅔󠅙󠅚󠅑󠅩󠅑󠄞󠅙󠅔󠄟󠅧󠅙󠅣󠅠󠄟󠄒󠄜󠄒󠅧󠅣󠅣󠄪󠄟󠄟󠅓󠅑󠅞󠅓󠅕󠅜󠄞󠅑󠅔󠅙󠅚󠅑󠅩󠅑󠄞󠅙󠅔󠄟󠅑󠅠󠅙󠄟󠅧󠅙󠅣󠅠󠄟󠄒󠄜󠄒󠅧󠅣󠅣󠄪󠄟󠄟󠅓󠅑󠅞󠅓󠅕󠅜󠄞󠅑󠅔󠅙󠅚󠅑󠅩󠅑󠄞󠅙󠅔󠄟󠅧󠅙󠅣󠅠󠄟󠄒󠄜󠄒󠅧󠅣󠅣󠄪󠄟󠄟󠅓󠅜󠅕󠅦󠅕󠅢󠅝󠅑󠅤󠅘󠄞󠅑󠅔󠅙󠅚󠅑󠅩󠅑󠄞󠅙󠅔󠄟󠅑󠅠󠅙󠄟󠅧󠅙󠅣󠅠󠄟󠄒󠄜󠄒󠅧󠅣󠅣󠄪󠄟󠄟󠅓󠅜󠅕󠅦󠅕󠅢󠅝󠅑󠅤󠅘󠄞󠅑󠅔󠅙󠅚󠅑󠅩󠅑󠄞󠅙󠅔󠄟󠅧󠅙󠅣󠅠󠄟󠄒󠄜󠄒󠅧󠅣󠅣󠄪󠄟󠄟󠅓󠅢󠅕󠅑󠅤󠅙󠅦󠅕󠅢󠅕󠅑󠅔󠅙󠅞󠅗󠄞󠅑󠅔󠅙󠅚󠅑󠅩󠅑󠄞󠅙󠅔󠄟󠅑󠅠󠅙󠄟󠅧󠅙󠅣󠅠󠄟󠄒󠄜󠄒󠅧󠅣󠅣󠄪󠄟󠄟󠅓󠅢󠅕󠅑󠅤󠅙󠅦󠅕󠅢󠅕󠅑󠅔󠅙󠅞󠅗󠄞󠅑󠅔󠅙󠅚󠅑󠅩󠅑󠄞󠅙󠅔󠄟󠅧󠅙󠅣󠅠󠄟󠄒󠄜󠄒󠅧󠅣󠅣󠄪󠄟󠄟󠅔󠅕󠅕󠅠󠅧󠅢󠅙󠅤󠅙󠅞󠅗󠄞󠅑󠅔󠅙󠅚󠅑󠅩󠅑󠄞󠅙󠅔󠄟󠅑󠅠󠅙󠄟󠅧󠅙󠅣󠅠󠄟󠄒󠄜󠄒󠅧󠅣󠅣󠄪󠄟󠄟󠅔󠅕󠅕󠅠󠅧󠅢󠅙󠅤󠅙󠅞󠅗󠄞󠅑󠅔󠅙󠅚󠅑󠅩󠅑󠄞󠅙󠅔󠄟󠅧󠅙󠅣󠅠󠄟󠄒󠄜󠄒󠅧󠅣󠅣󠄪󠄟󠄟󠅕󠅨󠅠󠅜󠅟󠅢󠅕󠅠󠅘󠅩󠅣󠅙󠅓󠅣󠄞󠅑󠅔󠅙󠅚󠅑󠅩󠅑󠄞󠅙󠅔󠄟󠅑󠅠󠅙󠄟󠅧󠅙󠅣󠅠󠄟󠄒󠄜󠄒󠅧󠅣󠅣󠄪󠄟󠄟󠅕󠅨󠅠󠅜󠅟󠅢󠅕󠅠󠅘󠅩󠅣󠅙󠅓󠅣󠄞󠅑󠅔󠅙󠅚󠅑󠅩󠅑󠄞󠅙󠅔󠄟󠅧󠅙󠅣󠅠󠄟󠄒󠄜󠄒󠅧󠅣󠅣󠄪󠄟󠄟󠅜󠅙󠅞󠅛󠄢󠄡󠅓󠄨󠅒󠅔󠄠󠄣󠄞󠅑󠅔󠅙󠅚󠅑󠅩󠅑󠄞󠅙󠅔󠄟󠅑󠅠󠅙󠄟󠅧󠅙󠅣󠅠󠄟󠄒󠄜󠄒󠅧󠅣󠅣󠄪󠄟󠄟󠅜󠅙󠅞󠅛󠄢󠄡󠅓󠄨󠅒󠅔󠄠󠄣󠄞󠅑󠅔󠅙󠅚󠅑󠅩󠅑󠄞󠅙󠅔󠄟󠅧󠅙󠅣󠅠󠄟󠄒󠄜󠄒󠅧󠅣󠅣󠄪󠄟󠄟󠅝󠅑󠅤󠅘󠅗󠅟󠅟󠅔󠄞󠅑󠅔󠅙󠅚󠅑󠅩󠅑󠄞󠅙󠅔󠄟󠅑󠅠󠅙󠄟󠅧󠅙󠅣󠅠󠄟󠄒󠄜󠄒󠅧󠅣󠅣󠄪󠄟󠄟󠅝󠅑󠅤󠅘󠅗󠅟󠅟󠅔󠄞󠅑󠅔󠅙󠅚󠅑󠅩󠅑󠄞󠅙󠅔󠄟󠅧󠅙󠅣󠅠󠄟󠄒󠄜󠄒󠅧󠅣󠅣󠄪󠄟󠄟󠅟󠅠󠅕󠅞󠅖󠅑󠅓󠅤󠅣󠄞󠅑󠅔󠅙󠅚󠅑󠅩󠅑󠄞󠅙󠅔󠄟󠅑󠅠󠅙󠄟󠅧󠅙󠅣󠅠󠄟󠄒󠄜󠄒󠅧󠅣󠅣󠄪󠄟󠄟󠅟󠅠󠅕󠅞󠅖󠅑󠅓󠅤󠅣󠄞󠅑󠅔󠅙󠅚󠅑󠅩󠅑󠄞󠅙󠅔󠄟󠅧󠅙󠅣󠅠󠄟󠄒󠄜󠄒󠅧󠅣󠅣󠄪󠄟󠄟󠅢󠅕󠅗󠄞󠅑󠅔󠅙󠅚󠅑󠅩󠅑󠄞󠅙󠅔󠄟󠅑󠅠󠅙󠄟󠅧󠅙󠅣󠅠󠄟󠄒󠄜󠄒󠅧󠅣󠅣󠄪󠄟󠄟󠅢󠅕󠅗󠄞󠅑󠅔󠅙󠅚󠅑󠅩󠅑󠄞󠅙󠅔󠄟󠅧󠅙󠅣󠅠󠄟󠄒󠄜󠄒󠅧󠅣󠅣󠄪󠄟󠄟󠅣󠅟󠅜󠅙󠅔󠅜󠅕󠅣󠅣󠅟󠅞󠄞󠅑󠅔󠅙󠅚󠅑󠅩󠅑󠄞󠅙󠅔󠄟󠅑󠅠󠅙󠄟󠅧󠅙󠅣󠅠󠄟󠄒󠄜󠄒󠅧󠅣󠅣󠄪󠄟󠄟󠅣󠅟󠅜󠅙󠅔󠅜󠅕󠅣󠅣󠅟󠅞󠄞󠅑󠅔󠅙󠅚󠅑󠅩󠅑󠄞󠅙󠅔󠄟󠅧󠅙󠅣󠅠󠄟󠄒󠄜󠄒󠅧󠅣󠅣󠄪󠄟󠄟󠅣󠅤󠅢󠅟󠅒󠅕󠅢󠅢󠅙󠄝󠅣󠅓󠅘󠅟󠅟󠅜󠄞󠅑󠅔󠅙󠅚󠅑󠅩󠅑󠄞󠅙󠅔󠄟󠅑󠅠󠅙󠄟󠅧󠅙󠅣󠅠󠄟󠄒󠄜󠄒󠅧󠅣󠅣󠄪󠄟󠄟󠅣󠅤󠅢󠅟󠅒󠅕󠅢󠅢󠅙󠄝󠅣󠅓󠅘󠅟󠅟󠅜󠄞󠅑󠅔󠅙󠅚󠅑󠅩󠅑󠄞󠅙󠅔󠄟󠅧󠅙󠅣󠅠󠄟󠄒󠄜󠄒󠅧󠅣󠅣󠄪󠄟󠄟󠅤󠅥󠅞󠅗󠅓󠅥󠅤󠅕󠄞󠅑󠅔󠅙󠅚󠅑󠅩󠅑󠄞󠅙󠅔󠄟󠅑󠅠󠅙󠄟󠅧󠅙󠅣󠅠󠄟󠄒󠄜󠄒󠅧󠅣󠅣󠄪󠄟󠄟󠅤󠅥󠅞󠅗󠅓󠅥󠅤󠅕󠄞󠅑󠅔󠅙󠅚󠅑󠅩󠅑󠄞󠅙󠅔󠄟󠅧󠅙󠅣󠅠󠄟󠄒󠄜󠄒󠅧󠅣󠅣󠄪󠄟󠄟󠅦󠅓󠅣󠅑󠅩󠅤󠄞󠅑󠅔󠅙󠅚󠅑󠅩󠅑󠄞󠅙󠅔󠄟󠅑󠅠󠅙󠄟󠅧󠅙󠅣󠅠󠄟󠄒󠄜󠄒󠅧󠅣󠅣󠄪󠄟󠄟󠅦󠅓󠅣󠅑󠅩󠅤󠄞󠅑󠅔󠅙󠅚󠅑󠅩󠅑󠄞󠅙󠅔󠄟󠅧󠅙󠅣󠅠󠄟󠄒󠄜󠄒󠅧󠅣󠅣󠄪󠄟󠄟󠅧󠅕󠅗󠅕󠅤󠄞󠅑󠅔󠅙󠅚󠅑󠅩󠅑󠄞󠅙󠅔󠄟󠅑󠅠󠅙󠄟󠅧󠅙󠅣󠅠󠄟󠄒󠄜󠄒󠅧󠅣󠅣󠄪󠄟󠄟󠅧󠅕󠅗󠅕󠅤󠄞󠅑󠅔󠅙󠅚󠅑󠅩󠅑󠄞󠅙󠅔󠄟󠅧󠅙󠅣󠅠󠄟󠄒󠄜󠄒󠅧󠅣󠅣󠄪󠄟󠄟󠅙󠅞󠅛󠅝󠅑󠅤󠅘󠄞󠅑󠅔󠅙󠅚󠅑󠅩󠅑󠄞󠅙󠅔󠄟󠅧󠅙󠅣󠅠󠄟󠄒󠄜󠄒󠅧󠅣󠅣󠄪󠄟󠄟󠅣󠅠󠅑󠅢󠅛󠄞󠅪󠅑󠅛󠅑󠄡󠄣󠄞󠅓󠅟󠅝󠄟󠅑󠅠󠅙󠄟󠅧󠅙󠅣󠅠󠄟󠄒󠄜󠄒󠅧󠅣󠅣󠄪󠄟󠄟󠅣󠅠󠅑󠅢󠅛󠄞󠅪󠅑󠅛󠅑󠄡󠄣󠄞󠅓󠅟󠅝󠄟󠅧󠅙󠅣󠅠󠄟󠄒󠄜󠄒󠅧󠅣󠅣󠄪󠄟󠄟󠅣󠅠󠅢󠅛󠄞󠅪󠅑󠅛󠅑󠄞󠅡󠅪󠅪󠄞󠅙󠅟󠄟󠅑󠅠󠅙󠄟󠅧󠅙󠅣󠅠󠄟󠄒󠄜󠄒󠅧󠅣󠅣󠄪󠄟󠄟󠅣󠅠󠅢󠅛󠄞󠅪󠅑󠅛󠅑󠄞󠅡󠅪󠅪󠄞󠅙󠅟󠄟󠅧󠅙󠅣󠅠󠄟󠄒󠅍","update":{"id":126,"date":"2026-12-17","name":"uBlock Origin off by default"},"site":"https://proxyfox.codedbyzach.com/","buildId":"6a33fa404b36d992"}}</script>
+<script type="application/json" id="asset-manifest">{"format":1,"assets":{"gecko.js":{"encoding":"ascii7","encodedLength":128437,"compression":"zstd","stored":108753,"sha256":"42cd5800626ef7da2ed5c074fb69f2151fb8aaca685cb5ab2fec1bb180621248","size":637725,"sha256Raw":"7ff2403edfc2b31cdc594b886933d2fd9b629eca9281ecb3d6073cc487b41498"},"gecko.data":{"encoding":"ascii7","encodedLength":2907682,"compression":"zstd","stored":2464854,"sha256":"b593b8018051c7abbe8e5c9857d7be5962008f59d4add93dda7dc2b7669381c7","size":12973727,"sha256Raw":"bdcb96e3de4bc139da6754009a3b2058751726242aaa361a29b52452e6761dbb"},"chrome-assets.tar":{"encoding":"ascii7","encodedLength":18538626,"compression":"zstd","stored":15710172,"sha256":"165fed7e05a90246521d519fec5286b3fd07958f87ee4374343e02e78ea14e66","size":86932992,"sha256Raw":"8a61ab221e8b4e7c7c8bd568d59b35b48b90d1846e2e120dd32760fcc61b0ac8"},"gecko.wasm":{"encoding":"ascii7","encodedLength":39612231,"compression":"zstd","stored":33593686,"sha256":"62abdee1f17d8b7fe2ba9cca12b8382f5594c42c9df087243fd886866cd58e9d","size":173152650,"sha256Raw":"c337ab02f4bdd0f234b71b19882660743e32ab9000b92e246c8ab2e7debda9b9"},"emoji.ttf":{"encoding":"ascii7","encodedLength":2979670,"compression":"zstd","stored":2525955,"sha256":"542195f8b94f26fb53d27257c46dcdadc84a55224eab9ed1eac4aefebbaebef5","size":5058876,"sha256Raw":"3e51d279074e506afccf1b6fb4b576385b24bd20ebf94165308cd29825d46270"},"fonts.tar":{"encoding":"ascii7","encodedLength":6321046,"compression":"zstd","stored":5357646,"sha256":"d80c961e1e784a667c339bb89d4ddd9e8f515198b87cfdf83aed6910d88d3646","size":21709824,"sha256Raw":"7825bf433b358bfc5a0652d866941364fe3210599f1dd9cb09857f455344f745"},"branding.tar":{"encoding":"ascii7","encodedLength":414856,"compression":"zstd","stored":351257,"sha256":"ceca68b868fbb6d5e23b3bfa7990703e7c4a9c2e788629155d716152f99b51f4","size":623104,"sha256Raw":"3e2343e9f81fa7e634dafc1e120b99c0e0fe8fcdbdef9669cdb5b04d22461f24"},"mpl-source.zip":{"encoding":"ascii7","encodedLength":1227473,"compression":"none","stored":1040679,"sha256":"f4232e219a40be83ba24b992783cefbf6456d2cd1f2e73ea778e76aa5ce6c729"}},"build":{"firefoxWasmCommit":"bc69aaa5e2c5388bcf93a43b975b490bb940f4c0","geckoCommit":"ddb95fa1bb32e33d7ed8c6b615d83b0fb18eadd1","geckoVersion":"153.9.0","emscripten":"6.0.1","ublock":{"id":"uBlock0@raymondhill.net","version":"1.75.4","file":{"path":"ublock/1eb5f054aae2df7ac8cbc13076ecc2358aafccd4969224f2da41b61f137b4fff.tar.zst","stored":15464619,"sha256":"10c589bd334082810ab1ceb0d10f50c3a7512648a697df55bceff591841212a0","size":100191232,"sha256Raw":"1eb5f054aae2df7ac8cbc13076ecc2358aafccd4969224f2da41b61f137b4fff"}},"brandName":"Proxyfox","brandIcon":"2c126088a9210f3dceb643d75cf946b071e376f7d66c27baea86ee1bd40e1e64","date":"2026-12-19","defaultWisp":"","jitFunctions":[257166,257170,257183,257192,257206,257207,257216],"wispsHidden":"󠅋󠄒󠅧󠅣󠅣󠄪󠄟󠄟󠅣󠅩󠅞󠅓󠄞󠅓󠅟󠅔󠅕󠅔󠅒󠅩󠅪󠅑󠅓󠅘󠄞󠅓󠅟󠅝󠄟󠄒󠄜󠄒󠅧󠅣󠅣󠄪󠄟󠄟󠅖󠅧󠄞󠅓󠅟󠅔󠅕󠅔󠅒󠅩󠅪󠅑󠅓󠅘󠄞󠅓󠅟󠅝󠄟󠄒󠄜󠄒󠅧󠅣󠅣󠄪󠄟󠄟󠅑󠅠󠅙󠄞󠅪󠅑󠅛󠅑󠄡󠄣󠄞󠅓󠅟󠅝󠄟󠅑󠅠󠅙󠄟󠄒󠄜󠄒󠅧󠅣󠅣󠄪󠄟󠄟󠅙󠅤󠅓󠅟󠅔󠅕󠄞󠅖󠅩󠅙󠄟󠅑󠅠󠅙󠄟󠄒󠄜󠄒󠅧󠅣󠅣󠄪󠄟󠄟󠅕󠅜󠅛󠅑󠅝󠅙󠅣󠅔󠄞󠅟󠅞󠅜󠅙󠅞󠅕󠄟󠅑󠅠󠅙󠄟󠄒󠄜󠄒󠅧󠅣󠅣󠄪󠄟󠄟󠅪󠅑󠅛󠅑󠅟󠅞󠄞󠅤󠅟󠅠󠄟󠅑󠅠󠅙󠄟󠄒󠄜󠄒󠅧󠅣󠅣󠄪󠄟󠄟󠅪󠅑󠅛󠅑󠄞󠅙󠅞󠅔󠅕󠅦󠅣󠄞󠅙󠅞󠄟󠅑󠅠󠅙󠄟󠄒󠄜󠄒󠅧󠅣󠅣󠄪󠄟󠄟󠅓󠅑󠅣󠅑󠅔󠅙󠅠󠅙󠅪󠅪󠅑󠅗󠅑󠅜󠅜󠅟󠅧󠅑󠅩󠅟󠅘󠅙󠅟󠄞󠅓󠅟󠅝󠄟󠅑󠅠󠅙󠄟󠄒󠄜󠄒󠅧󠅣󠅣󠄪󠄟󠄟󠅣󠅕󠅓󠅥󠅢󠅜󠅩󠄞󠅓󠅜󠅟󠅥󠅔󠄟󠅑󠅠󠅙󠄟󠄒󠄜󠄒󠅧󠅣󠅣󠄪󠄟󠄟󠅪󠅑󠅛󠅑󠄞󠅜󠅟󠅜󠄟󠅑󠅠󠅙󠄟󠄒󠄜󠄒󠅧󠅣󠅣󠄪󠄟󠄟󠅙󠅤󠅓󠅟󠅔󠅕󠄞󠅜󠅑󠅤󠄟󠅑󠅠󠅙󠄟󠄒󠄜󠄒󠅧󠅣󠅣󠄪󠄟󠄟󠅦󠅠󠅣󠄝󠄠󠄤󠄨󠄤󠄤󠄩󠅕󠄥󠄞󠅦󠅠󠅣󠄞󠅟󠅦󠅘󠄞󠅥󠅣󠄟󠅑󠅠󠅙󠄟󠄒󠄜󠄒󠅧󠅣󠅣󠄪󠄟󠄟󠅘󠅧󠄞󠅙󠅤󠅓󠅟󠅔󠅕󠄞󠅦󠅙󠅠󠄟󠅑󠅠󠅙󠄟󠄒󠄜󠄒󠅧󠅣󠅣󠄪󠄟󠄟󠄠󠄞󠅜󠅙󠅞󠅛󠅣󠄞󠅗󠅟󠅙󠅞󠅤󠅟󠅣󠅠󠅑󠅓󠅕󠄞󠅑󠅠󠅠󠄟󠅧󠅙󠅣󠅠󠄟󠄒󠄜󠄒󠅧󠅣󠅣󠄪󠄟󠄟󠄠󠄠󠄞󠅜󠅙󠅞󠅛󠅣󠄞󠅗󠅟󠅙󠅞󠅤󠅟󠅣󠅠󠅑󠅓󠅕󠄞󠅑󠅠󠅠󠄟󠅧󠅙󠅣󠅠󠄟󠄒󠄜󠄒󠅧󠅣󠅣󠄪󠄟󠄟󠄠󠅑󠅠󠅙󠄞󠅘󠅖󠅘󠅔󠅗󠅣󠅦󠅔󠅘󠅣󠅒󠅣󠅖󠅚󠅒󠅖󠅒󠅖󠅘󠅔󠅦󠅔󠄞󠅜󠅙󠅞󠅛󠅣󠄞󠅗󠅟󠅙󠅞󠅤󠅟󠅣󠅠󠅑󠅓󠅕󠄞󠅑󠅠󠅠󠄟󠅧󠅙󠅣󠅠󠄟󠄒󠄜󠄒󠅧󠅣󠅣󠄪󠄟󠄟󠄠󠅔󠅕󠅦󠄞󠅘󠅖󠅘󠅔󠅗󠅣󠅦󠅔󠅘󠅣󠅒󠅣󠅖󠅚󠅒󠅖󠅒󠅖󠅘󠅔󠅦󠅔󠄞󠅜󠅙󠅞󠅛󠅣󠄞󠅗󠅟󠅙󠅞󠅤󠅟󠅣󠅠󠅑󠅓󠅕󠄞󠅑󠅠󠅠󠄟󠅧󠅙󠅣󠅠󠄟󠄒󠄜󠄒󠅧󠅣󠅣󠄪󠄟󠄟󠄠󠅕󠄩󠅔󠄦󠄨󠄧󠄤󠄝󠄩󠅑󠅕󠄨󠄝󠄤󠅓󠅔󠄨󠄝󠄨󠄩󠄢󠅖󠄝󠄠󠄨󠄡󠅕󠄦󠅕󠄩󠅒󠄣󠅔󠄥󠅔󠄞󠅔󠅕󠅦󠄞󠅔󠅕󠅦󠄞󠅗󠅘󠅖󠅓󠅘󠅥󠅚󠅕󠅔󠅥󠅚󠅘󠅒󠅘󠅢󠅕󠄞󠅜󠅙󠅞󠅛󠅣󠄞󠅗󠅟󠅙󠅞󠅤󠅟󠅣󠅠󠅑󠅓󠅕󠄞󠅑󠅠󠅠󠄟󠅧󠅙󠅣󠅠󠄟󠄒󠄜󠄒󠅧󠅣󠅣󠄪󠄟󠄟󠄠󠅣󠅤󠅑󠅤󠅥󠅣󠄞󠅧󠅧󠅧󠅗󠅘󠅖󠅓󠅘󠅥󠅚󠅕󠅔󠅥󠅚󠅘󠅒󠅘󠅢󠅕󠄞󠅜󠅙󠅞󠅛󠅣󠄞󠅗󠅟󠅙󠅞󠅤󠅟󠅣󠅠󠅑󠅓󠅕󠄞󠅑󠅠󠅠󠄟󠅧󠅙󠅣󠅠󠄟󠄒󠄜󠄒󠅧󠅣󠅣󠄪󠄟󠄟󠄠󠅧󠅧󠅗󠅘󠅖󠅓󠅘󠅥󠅚󠅕󠅔󠅥󠅚󠅘󠅒󠅘󠅢󠅕󠄞󠅜󠅙󠅞󠅛󠅣󠄞󠅗󠅟󠅙󠅞󠅤󠅟󠅣󠅠󠅑󠅓󠅕󠄞󠅑󠅠󠅠󠄟󠅧󠅙󠅣󠅠󠄟󠄒󠄜󠄒󠅧󠅣󠅣󠄪󠄟󠄟󠄠󠅧󠅧󠅧󠄞󠅥󠅠󠅔󠅑󠅤󠅕󠄞󠅑󠅣󠅣󠅕󠅤󠅣󠄞󠅑󠅞󠅩󠅤󠅘󠅙󠅞󠅗󠄞󠅜󠅙󠅞󠅛󠅣󠄞󠅗󠅟󠅙󠅞󠅤󠅟󠅣󠅠󠅑󠅓󠅕󠄞󠅑󠅠󠅠󠄟󠅧󠅙󠅣󠅠󠄟󠄒󠄜󠄒󠅧󠅣󠅣󠄪󠄟󠄟󠄠󠅧󠅧󠅧󠄞󠅧󠅧󠅧󠄞󠅧󠅧󠅗󠅘󠅖󠅓󠅘󠅥󠅚󠅕󠅔󠅥󠅚󠅘󠅒󠅘󠅢󠅕󠄞󠅜󠅙󠅞󠅛󠅣󠄞󠅗󠅟󠅙󠅞󠅤󠅟󠅣󠅠󠅑󠅓󠅕󠄞󠅑󠅠󠅠󠄟󠅧󠅙󠅣󠅠󠄟󠄒󠄜󠄒󠅧󠅣󠅣󠄪󠄟󠄟󠄡󠄞󠅜󠅙󠅞󠅛󠅣󠄞󠅗󠅟󠅙󠅞󠅤󠅟󠅣󠅠󠅑󠅓󠅕󠄞󠅑󠅠󠅠󠄟󠅧󠅙󠅣󠅠󠄟󠄒󠄜󠄒󠅧󠅣󠅣󠄪󠄟󠄟󠄡󠄠󠄠󠄞󠅜󠅙󠅞󠅛󠅣󠄞󠅗󠅟󠅙󠅞󠅤󠅟󠅣󠅠󠅑󠅓󠅕󠄞󠅑󠅠󠅠󠄟󠅧󠅙󠅣󠅠󠄟󠄒󠄜󠄒󠅧󠅣󠅣󠄪󠄟󠄟󠄡󠄠󠄠󠄠󠄞󠅜󠅙󠅞󠅛󠅣󠄞󠅗󠅟󠅙󠅞󠅤󠅟󠅣󠅠󠅑󠅓󠅕󠄞󠅑󠅠󠅠󠄟󠅧󠅙󠅣󠅠󠄟󠄒󠄜󠄒󠅧󠅣󠅣󠄪󠄟󠄟󠄡󠅣󠅤󠅑󠅗󠅙󠅞󠅗󠄞󠅧󠅧󠅧󠅗󠅘󠅖󠅓󠅘󠅥󠅚󠅕󠅔󠅥󠅚󠅘󠅒󠅘󠅢󠅕󠄞󠅜󠅙󠅞󠅛󠅣󠄞󠅗󠅟󠅙󠅞󠅤󠅟󠅣󠅠󠅑󠅓󠅕󠄞󠅑󠅠󠅠󠄟󠅧󠅙󠅣󠅠󠄟󠄒󠄜󠄒󠅧󠅣󠅣󠄪󠄟󠄟󠄡󠅥󠅠󠅔󠅑󠅤󠅕󠄞󠅑󠅔󠅝󠅙󠅞󠄞󠅧󠅧󠅧󠄞󠅘󠅣󠅔󠅜󠅛󠅣󠅜󠅔󠅛󠅖󠄞󠅜󠅙󠅞󠅛󠅣󠄞󠅗󠅟󠅙󠅞󠅤󠅟󠅣󠅠󠅑󠅓󠅕󠄞󠅑󠅠󠅠󠄟󠅧󠅙󠅣󠅠󠄟󠄒󠄜󠄒󠅧󠅣󠅣󠄪󠄟󠄟󠄡󠅥󠅠󠅔󠅑󠅤󠅕󠄞󠅑󠅠󠅙󠄞󠅗󠅘󠅖󠅓󠅘󠅥󠅚󠅕󠅔󠅥󠅚󠅘󠅒󠅘󠅢󠅕󠄞󠅜󠅙󠅞󠅛󠅣󠄞󠅗󠅟󠅙󠅞󠅤󠅟󠅣󠅠󠅑󠅓󠅕󠄞󠅑󠅠󠅠󠄟󠅧󠅙󠅣󠅠󠄟󠄒󠄜󠄒󠅧󠅣󠅣󠄪󠄟󠄟󠄡󠅧󠅧󠅧󠄞󠅥󠅠󠅔󠅑󠅤󠅕󠄞󠅣󠅤󠅑󠅗󠅙󠅞󠅗󠄞󠅧󠅧󠅧󠄞󠅘󠅖󠅘󠅚󠄞󠅜󠅙󠅞󠅛󠅣󠄞󠅗󠅟󠅙󠅞󠅤󠅟󠅣󠅠󠅑󠅓󠅕󠄞󠅑󠅠󠅠󠄟󠅧󠅙󠅣󠅠󠄟󠄒󠄜󠄒󠅧󠅣󠅣󠄪󠄟󠄟󠄢󠄡󠅥󠅠󠅔󠅑󠅤󠅕󠄞󠅑󠅠󠅙󠄞󠅗󠅘󠅖󠅓󠅘󠅥󠅚󠅕󠅔󠅥󠅚󠅘󠅒󠅘󠅢󠅕󠄞󠅜󠅙󠅞󠅛󠅣󠄞󠅗󠅟󠅙󠅞󠅤󠅟󠅣󠅠󠅑󠅓󠅕󠄞󠅑󠅠󠅠󠄟󠅧󠅙󠅣󠅠󠄟󠄒󠄜󠄒󠅧󠅣󠅣󠄪󠄟󠄟󠄢󠄢󠄞󠅜󠅙󠅞󠅛󠅣󠄞󠅗󠅟󠅙󠅞󠅤󠅟󠅣󠅠󠅑󠅓󠅕󠄞󠅑󠅠󠅠󠄟󠅧󠅙󠅣󠅠󠄟󠄒󠄜󠄒󠅧󠅣󠅣󠄪󠄟󠄟󠄢󠄤󠄞󠅜󠅙󠅞󠅛󠅣󠄞󠅗󠅟󠅙󠅞󠅤󠅟󠅣󠅠󠅑󠅓󠅕󠄞󠅑󠅠󠅠󠄟󠅧󠅙󠅣󠅠󠄟󠄒󠄜󠄒󠅧󠅣󠅣󠄪󠄟󠄟󠄢󠄩󠅧󠅧󠅧󠅔󠅟󠅕󠅣󠄝󠅞󠅟󠄝󠅕󠅨󠅙󠅣󠅤󠄣󠄣󠄞󠅑󠅞󠅩󠅤󠅘󠅙󠅞󠅗󠄞󠅜󠅙󠅞󠅛󠅣󠄞󠅗󠅟󠅙󠅞󠅤󠅟󠅣󠅠󠅑󠅓󠅕󠄞󠅑󠅠󠅠󠄟󠅧󠅙󠅣󠅠󠄟󠄒󠄜󠄒󠅧󠅣󠅣󠄪󠄟󠄟󠄢󠅥󠅠󠅔󠅑󠅤󠅕󠄞󠄣󠄣󠄞󠅧󠅧󠅗󠅘󠅖󠅓󠅘󠅥󠅚󠅕󠅔󠅥󠅚󠅘󠅒󠅘󠅢󠅕󠄞󠅜󠅙󠅞󠅛󠅣󠄞󠅗󠅟󠅙󠅞󠅤󠅟󠅣󠅠󠅑󠅓󠅕󠄞󠅑󠅠󠅠󠄟󠅧󠅙󠅣󠅠󠄟󠄒󠄜󠄒󠅧󠅣󠅣󠄪󠄟󠄟󠄢󠅥󠅠󠅔󠅑󠅤󠅕󠄞󠅑󠅔󠅝󠅙󠅞󠄞󠅕󠅞󠄞󠅑󠅞󠅩󠅤󠅘󠅙󠅞󠅗󠄞󠅜󠅙󠅞󠅛󠅣󠄞󠅗󠅟󠅙󠅞󠅤󠅟󠅣󠅠󠅑󠅓󠅕󠄞󠅑󠅠󠅠󠄟󠅧󠅙󠅣󠅠󠄟󠄒󠄜󠄒󠅧󠅣󠅣󠄪󠄟󠄟󠄢󠅥󠅠󠅔󠅑󠅤󠅕󠄞󠅧󠅧󠅧󠄞󠅑󠅔󠅝󠅙󠅞󠄞󠅕󠅞󠄞󠅑󠅞󠅩󠅤󠅘󠅙󠅞󠅗󠄞󠅜󠅙󠅞󠅛󠅣󠄞󠅗󠅟󠅙󠅞󠅤󠅟󠅣󠅠󠅑󠅓󠅕󠄞󠅑󠅠󠅠󠄟󠅧󠅙󠅣󠅠󠄟󠄒󠄜󠄒󠅧󠅣󠅣󠄪󠄟󠄟󠄢󠅥󠅠󠅔󠅑󠅤󠅕󠄞󠅧󠅧󠅧󠄞󠅧󠅧󠅧󠄞󠅔󠅕󠅦󠄞󠅔󠅕󠅦󠄞󠅖󠅙󠅢󠅣󠅤󠄞󠅜󠅙󠅞󠅛󠅣󠄞󠅗󠅟󠅙󠅞󠅤󠅟󠅣󠅠󠅑󠅓󠅕󠄞󠅑󠅠󠅠󠄟󠅧󠅙󠅣󠅠󠄟󠄒󠄜󠄒󠅧󠅣󠅣󠄪󠄟󠄟󠄢󠅥󠅠󠅔󠅑󠅤󠅕󠄞󠅨󠅗󠅙󠅙󠅞󠅗󠅘󠅖󠅓󠅘󠅥󠅚󠅕󠅔󠅥󠅚󠅘󠅒󠅘󠅢󠅕󠄞󠅜󠅙󠅞󠅛󠅣󠄞󠅗󠅟󠅙󠅞󠅤󠅟󠅣󠅠󠅑󠅓󠅕󠄞󠅑󠅠󠅠󠄟󠅧󠅙󠅣󠅠󠄟󠄒󠄜󠄒󠅧󠅣󠅣󠄪󠄟󠄟󠄢󠅧󠅧󠅧󠄞󠅔󠅟󠅕󠅣󠄝󠅞󠅟󠄝󠅕󠅨󠅙󠅣󠅤󠄣󠄣󠄞󠅧󠅧󠅧󠄞󠅘󠅖󠅘󠅚󠄞󠅜󠅙󠅞󠅛󠅣󠄞󠅗󠅟󠅙󠅞󠅤󠅟󠅣󠅠󠅑󠅓󠅕󠄞󠅑󠅠󠅠󠄟󠅧󠅙󠅣󠅠󠄟󠄒󠄜󠄒󠅧󠅣󠅣󠄪󠄟󠄟󠄢󠅧󠅧󠅧󠄞󠅧󠅧󠅧󠄞󠅧󠅧󠅧󠅧󠅧󠅧󠄞󠅧󠅧󠅧󠄞󠅧󠅧󠅧󠄞󠅖󠅙󠅢󠅣󠅤󠄞󠅜󠅙󠅞󠅛󠅣󠄞󠅗󠅟󠅙󠅞󠅤󠅟󠅣󠅠󠅑󠅓󠅕󠄞󠅑󠅠󠅠󠄟󠅧󠅙󠅣󠅠󠄟󠄒󠄜󠄒󠅧󠅣󠅣󠄪󠄟󠄟󠄣󠄢󠅥󠅠󠅔󠅑󠅤󠅕󠄞󠅧󠅧󠅧󠄞󠅑󠅔󠅝󠅙󠅞󠄞󠅕󠅞󠄞󠅑󠅞󠅩󠅤󠅘󠅙󠅞󠅗󠄞󠅜󠅙󠅞󠅛󠅣󠄞󠅗󠅟󠅙󠅞󠅤󠅟󠅣󠅠󠅑󠅓󠅕󠄞󠅑󠅠󠅠󠄟󠅧󠅙󠅣󠅠󠄟󠄒󠄜󠄒󠅧󠅣󠅣󠄪󠄟󠄟󠄣󠄢󠅥󠅠󠅔󠅑󠅤󠅕󠄞󠅨󠅗󠅙󠅙󠅞󠅗󠅘󠅖󠅓󠅘󠅥󠅚󠅕󠅔󠅥󠅚󠅘󠅒󠅘󠅢󠅕󠄞󠅜󠅙󠅞󠅛󠅣󠄞󠅗󠅟󠅙󠅞󠅤󠅟󠅣󠅠󠅑󠅓󠅕󠄞󠅑󠅠󠅠󠄟󠅧󠅙󠅣󠅠󠄟󠄒󠄜󠄒󠅧󠅣󠅣󠄪󠄟󠄟󠄣󠄣󠄞󠅧󠅧󠅗󠅘󠅖󠅓󠅘󠅥󠅚󠅕󠅔󠅥󠅚󠅘󠅒󠅘󠅢󠅕󠄞󠅜󠅙󠅞󠅛󠅣󠄞󠅗󠅟󠅙󠅞󠅤󠅟󠅣󠅠󠅑󠅓󠅕󠄞󠅑󠅠󠅠󠄟󠅧󠅙󠅣󠅠󠄟󠄒󠄜󠄒󠅧󠅣󠅣󠄪󠄟󠄟󠄣󠄦󠅥󠅠󠅔󠅑󠅤󠅕󠄞󠅙󠅛󠅗󠅡󠅓󠅗󠅨󠅠󠅙󠅠󠅕󠅞󠄞󠅑󠅞󠅩󠅤󠅘󠅙󠅞󠅗󠄞󠅜󠅙󠅞󠅛󠅣󠄞󠅗󠅟󠅙󠅞󠅤󠅟󠅣󠅠󠅑󠅓󠅕󠄞󠅑󠅠󠅠󠄟󠅧󠅙󠅣󠅠󠄟󠄒󠄜󠄒󠅧󠅣󠅣󠄪󠄟󠄟󠄣󠅥󠅠󠅔󠅑󠅤󠅕󠄞󠅑󠅔󠅝󠅙󠅞󠄞󠅗󠅘󠅖󠅓󠅘󠅥󠅚󠅕󠅔󠅥󠅚󠅘󠅒󠅘󠅢󠅕󠄞󠅜󠅙󠅞󠅛󠅣󠄞󠅗󠅟󠅙󠅞󠅤󠅟󠅣󠅠󠅑󠅓󠅕󠄞󠅑󠅠󠅠󠄟󠅧󠅙󠅣󠅠󠄟󠄒󠄜󠄒󠅧󠅣󠅣󠄪󠄟󠄟󠄣󠅥󠅠󠅔󠅑󠅤󠅕󠄞󠅥󠅠󠅔󠅑󠅤󠅕󠄞󠅑󠅔󠅝󠅙󠅞󠄞󠅕󠅕󠅕󠅕󠅘󠅗󠅦󠅚󠅖󠄞󠅜󠅙󠅞󠅛󠅣󠄞󠅗󠅟󠅙󠅞󠅤󠅟󠅣󠅠󠅑󠅓󠅕󠄞󠅑󠅠󠅠󠄟󠅧󠅙󠅣󠅠󠄟󠄒󠄜󠄒󠅧󠅣󠅣󠄪󠄟󠄟󠄣󠅥󠅠󠅔󠅑󠅤󠅕󠄞󠅥󠅠󠅔󠅑󠅤󠅕󠄞󠅕󠅞󠄞󠅘󠅖󠅘󠅚󠄞󠅜󠅙󠅞󠅛󠅣󠄞󠅗󠅟󠅙󠅞󠅤󠅟󠅣󠅠󠅑󠅓󠅕󠄞󠅑󠅠󠅠󠄟󠅧󠅙󠅣󠅠󠄟󠄒󠄜󠄒󠅧󠅣󠅣󠄪󠄟󠄟󠄣󠅥󠅠󠅔󠅑󠅤󠅕󠄞󠅥󠅠󠅔󠅑󠅤󠅕󠄞󠅣󠅤󠅑󠅤󠅥󠅣󠄞󠅑󠅞󠅩󠅤󠅘󠅙󠅞󠅗󠄞󠅜󠅙󠅞󠅛󠅣󠄞󠅗󠅟󠅙󠅞󠅤󠅟󠅣󠅠󠅑󠅓󠅕󠄞󠅑󠅠󠅠󠄟󠅧󠅙󠅣󠅠󠄟󠄒󠄜󠄒󠅧󠅣󠅣󠄪󠄟󠄟󠄣󠅥󠅠󠅔󠅑󠅤󠅕󠄞󠅥󠅠󠅔󠅑󠅤󠅕󠄞󠅧󠅧󠅧󠄞󠅧󠅧󠅧󠄞󠅕󠅞󠄞󠅘󠅖󠅘󠅚󠄞󠅜󠅙󠅞󠅛󠅣󠄞󠅗󠅟󠅙󠅞󠅤󠅟󠅣󠅠󠅑󠅓󠅕󠄞󠅑󠅠󠅠󠄟󠅧󠅙󠅣󠅠󠄟󠄒󠄜󠄒󠅧󠅣󠅣󠄪󠄟󠄟󠄣󠅥󠅠󠅔󠅑󠅤󠅕󠄞󠅥󠅠󠅔󠅑󠅤󠅕󠄞󠅧󠅧󠅧󠄞󠅧󠅧󠅧󠄞󠅧󠅕󠅒󠅝󠅑󠅙󠅜󠄞󠅜󠅙󠅞󠅛󠅣󠄞󠅗󠅟󠅙󠅞󠅤󠅟󠅣󠅠󠅑󠅓󠅕󠄞󠅑󠅠󠅠󠄟󠅧󠅙󠅣󠅠󠄟󠄒󠄜󠄒󠅧󠅣󠅣󠄪󠄟󠄟󠄣󠅥󠅠󠅔󠅑󠅤󠅕󠄞󠅧󠅧󠅧󠄞󠅑󠅔󠅝󠅙󠅞󠄞󠅕󠅞󠄞󠅕󠅕󠅕󠅕󠅘󠅗󠅦󠅚󠅖󠄞󠅜󠅙󠅞󠅛󠅣󠄞󠅗󠅟󠅙󠅞󠅤󠅟󠅣󠅠󠅑󠅓󠅕󠄞󠅑󠅠󠅠󠄟󠅧󠅙󠅣󠅠󠄟󠄒󠄜󠄒󠅧󠅣󠅣󠄪󠄟󠄟󠄤󠄣󠄢󠅥󠅠󠅔󠅑󠅤󠅕󠄞󠅧󠅧󠅧󠄞󠅑󠅔󠅝󠅙󠅞󠄞󠅕󠅞󠄞󠅑󠅞󠅩󠅤󠅘󠅙󠅞󠅗󠄞󠅜󠅙󠅞󠅛󠅣󠄞󠅗󠅟󠅙󠅞󠅤󠅟󠅣󠅠󠅑󠅓󠅕󠄞󠅑󠅠󠅠󠄟󠅧󠅙󠅣󠅠󠄟󠄒󠄜󠄒󠅧󠅣󠅣󠄪󠄟󠄟󠄤󠄣󠅥󠅠󠅔󠅑󠅤󠅕󠄞󠅑󠅔󠅝󠅙󠅞󠄞󠅗󠅘󠅖󠅓󠅘󠅥󠅚󠅕󠅔󠅥󠅚󠅘󠅒󠅘󠅢󠅕󠄞󠅜󠅙󠅞󠅛󠅣󠄞󠅗󠅟󠅙󠅞󠅤󠅟󠅣󠅠󠅑󠅓󠅕󠄞󠅑󠅠󠅠󠄟󠅧󠅙󠅣󠅠󠄟󠄒󠄜󠄒󠅧󠅣󠅣󠄪󠄟󠄟󠄤󠄣󠅥󠅠󠅔󠅑󠅤󠅕󠄞󠅥󠅠󠅔󠅑󠅤󠅕󠄞󠅑󠅔󠅝󠅙󠅞󠄞󠅕󠅕󠅕󠅕󠅘󠅗󠅦󠅚󠅖󠄞󠅜󠅙󠅞󠅛󠅣󠄞󠅗󠅟󠅙󠅞󠅤󠅟󠅣󠅠󠅑󠅓󠅕󠄞󠅑󠅠󠅠󠄟󠅧󠅙󠅣󠅠󠄟󠄒󠄜󠄒󠅧󠅣󠅣󠄪󠄟󠄟󠄤󠅑󠅔󠅝󠅙󠅞󠄞󠅧󠅧󠅧󠄞󠅔󠅟󠅕󠅣󠄝󠅞󠅟󠄝󠅕󠅨󠅙󠅣󠅤󠄣󠄣󠄞󠅘󠅖󠅘󠅚󠄞󠅜󠅙󠅞󠅛󠅣󠄞󠅗󠅟󠅙󠅞󠅤󠅟󠅣󠅠󠅑󠅓󠅕󠄞󠅑󠅠󠅠󠄟󠅧󠅙󠅣󠅠󠄟󠄒󠄜󠄒󠅧󠅣󠅣󠄪󠄟󠄟󠄤󠅥󠅠󠅔󠅑󠅤󠅕󠄞󠅑󠅠󠅙󠄞󠅧󠅧󠅧󠅗󠅘󠅖󠅓󠅘󠅥󠅚󠅕󠅔󠅥󠅚󠅘󠅒󠅘󠅢󠅕󠄞󠅜󠅙󠅞󠅛󠅣󠄞󠅗󠅟󠅙󠅞󠅤󠅟󠅣󠅠󠅑󠅓󠅕󠄞󠅑󠅠󠅠󠄟󠅧󠅙󠅣󠅠󠄟󠄒󠄜󠄒󠅧󠅣󠅣󠄪󠄟󠄟󠄤󠅥󠅠󠅔󠅑󠅤󠅕󠄞󠅥󠅠󠅔󠅑󠅤󠅕󠄞󠅑󠅠󠅙󠄞󠅑󠅞󠅩󠅤󠅘󠅙󠅞󠅗󠄞󠅜󠅙󠅞󠅛󠅣󠄞󠅗󠅟󠅙󠅞󠅤󠅟󠅣󠅠󠅑󠅓󠅕󠄞󠅑󠅠󠅠󠄟󠅧󠅙󠅣󠅠󠄟󠄒󠄜󠄒󠅧󠅣󠅣󠄪󠄟󠄟󠄤󠅥󠅠󠅔󠅑󠅤󠅕󠄞󠅥󠅠󠅔󠅑󠅤󠅕󠄞󠅡󠅔󠅠󠅪󠅕󠅧󠅧󠅖󠅙󠅢󠅣󠅤󠄞󠅜󠅙󠅞󠅛󠅣󠄞󠅗󠅟󠅙󠅞󠅤󠅟󠅣󠅠󠅑󠅓󠅕󠄞󠅑󠅠󠅠󠄟󠅧󠅙󠅣󠅠󠄟󠄒󠄜󠄒󠅧󠅣󠅣󠄪󠄟󠄟󠄤󠅥󠅠󠅔󠅑󠅤󠅕󠄞󠅥󠅠󠅔󠅑󠅤󠅕󠄞󠅡󠅔󠅠󠅪󠅕󠅧󠅧󠅧󠅧󠅧󠄞󠅖󠅙󠅢󠅣󠅤󠄞󠅜󠅙󠅞󠅛󠅣󠄞󠅗󠅟󠅙󠅞󠅤󠅟󠅣󠅠󠅑󠅓󠅕󠄞󠅑󠅠󠅠󠄟󠅧󠅙󠅣󠅠󠄟󠄒󠄜󠄒󠅧󠅣󠅣󠄪󠄟󠄟󠄤󠅥󠅠󠅔󠅑󠅤󠅕󠄞󠅥󠅠󠅔󠅑󠅤󠅕󠄞󠅧󠅧󠅧󠄞󠅑󠅠󠅙󠄞󠅑󠅞󠅩󠅤󠅘󠅙󠅞󠅗󠄞󠅜󠅙󠅞󠅛󠅣󠄞󠅗󠅟󠅙󠅞󠅤󠅟󠅣󠅠󠅑󠅓󠅕󠄞󠅑󠅠󠅠󠄟󠅧󠅙󠅣󠅠󠄟󠄒󠄜󠄒󠅧󠅣󠅣󠄪󠄟󠄟󠄤󠅥󠅠󠅔󠅑󠅤󠅕󠄞󠅥󠅠󠅔󠅑󠅤󠅕󠄞󠅧󠅧󠅧󠄞󠅧󠅧󠅧󠄞󠅧󠅧󠅧󠄞󠅘󠅖󠅘󠅚󠄞󠅜󠅙󠅞󠅛󠅣󠄞󠅗󠅟󠅙󠅞󠅤󠅟󠅣󠅠󠅑󠅓󠅕󠄞󠅑󠅠󠅠󠄟󠅧󠅙󠅣󠅠󠄟󠄒󠄜󠄒󠅧󠅣󠅣󠄪󠄟󠄟󠄤󠅥󠅠󠅔󠅑󠅤󠅕󠄞󠅧󠅧󠅧󠄞󠅧󠅧󠅧󠄞󠅑󠅔󠅝󠅙󠅞󠄞󠅧󠅧󠅧󠄞󠅖󠅙󠅢󠅣󠅤󠄞󠅜󠅙󠅞󠅛󠅣󠄞󠅗󠅟󠅙󠅞󠅤󠅟󠅣󠅠󠅑󠅓󠅕󠄞󠅑󠅠󠅠󠄟󠅧󠅙󠅣󠅠󠄟󠄒󠄜󠄒󠅧󠅣󠅣󠄪󠄟󠄟󠄥󠄞󠅜󠅙󠅞󠅛󠅣󠄞󠅗󠅟󠅙󠅞󠅤󠅟󠅣󠅠󠅑󠅓󠅕󠄞󠅑󠅠󠅠󠄟󠅧󠅙󠅣󠅠󠄟󠄒󠄜󠄒󠅧󠅣󠅣󠄪󠄟󠄟󠄥󠄤󠄣󠅥󠅠󠅔󠅑󠅤󠅕󠄞󠅥󠅠󠅔󠅑󠅤󠅕󠄞󠅑󠅔󠅝󠅙󠅞󠄞󠅕󠅕󠅕󠅕󠅘󠅗󠅦󠅚󠅖󠄞󠅜󠅙󠅞󠅛󠅣󠄞󠅗󠅟󠅙󠅞󠅤󠅟󠅣󠅠󠅑󠅓󠅕󠄞󠅑󠅠󠅠󠄟󠅧󠅙󠅣󠅠󠄟󠄒󠄜󠄒󠅧󠅣󠅣󠄪󠄟󠄟󠄥󠄤󠅥󠅠󠅔󠅑󠅤󠅕󠄞󠅧󠅧󠅧󠄞󠅧󠅧󠅧󠄞󠅑󠅔󠅝󠅙󠅞󠄞󠅧󠅧󠅧󠄞󠅖󠅙󠅢󠅣󠅤󠄞󠅜󠅙󠅞󠅛󠅣󠄞󠅗󠅟󠅙󠅞󠅤󠅟󠅣󠅠󠅑󠅓󠅕󠄞󠅑󠅠󠅠󠄟󠅧󠅙󠅣󠅠󠄟󠄒󠄜󠄒󠅧󠅣󠅣󠄪󠄟󠄟󠄥󠄨󠅥󠅠󠅔󠅑󠅤󠅕󠄞󠅥󠅠󠅔󠅑󠅤󠅕󠄞󠅑󠅔󠅝󠅙󠅞󠄞󠅘󠅣󠅔󠅜󠅛󠅣󠅜󠅔󠅛󠅖󠄞󠅜󠅙󠅞󠅛󠅣󠄞󠅗󠅟󠅙󠅞󠅤󠅟󠅣󠅠󠅑󠅓󠅕󠄞󠅑󠅠󠅠󠄟󠅧󠅙󠅣󠅠󠄟󠄒󠄜󠄒󠅧󠅣󠅣󠄪󠄟󠄟󠄥󠅑󠅔󠅝󠅙󠅞󠄞󠅔󠅟󠅕󠅣󠄝󠅞󠅟󠄝󠅕󠅨󠅙󠅣󠅤󠄣󠄣󠄞󠅕󠅕󠅕󠅕󠅘󠅗󠅦󠅚󠅖󠄞󠅜󠅙󠅞󠅛󠅣󠄞󠅗󠅟󠅙󠅞󠅤󠅟󠅣󠅠󠅑󠅓󠅕󠄞󠅑󠅠󠅠󠄟󠅧󠅙󠅣󠅠󠄟󠄒󠄜󠄒󠅧󠅣󠅣󠄪󠄟󠄟󠄥󠅑󠅠󠅙󠄞󠅧󠅧󠅧󠄞󠅕󠅞󠄞󠅧󠅧󠅧󠄞󠅗󠅘󠅖󠅓󠅘󠅥󠅚󠅕󠅔󠅥󠅚󠅘󠅒󠅘󠅢󠅕󠄞󠅜󠅙󠅞󠅛󠅣󠄞󠅗󠅟󠅙󠅞󠅤󠅟󠅣󠅠󠅑󠅓󠅕󠄞󠅑󠅠󠅠󠄟󠅧󠅙󠅣󠅠󠄟󠄒󠄜󠄒󠅧󠅣󠅣󠄪󠄟󠄟󠄥󠅤󠅨󠅤󠅕󠅟󠅔󠅕󠅦󠄞󠅘󠅖󠅘󠅔󠅗󠅣󠅦󠅔󠅘󠅣󠅒󠅣󠅖󠅚󠅒󠅖󠅒󠅖󠅘󠅔󠅦󠅔󠄞󠅜󠅙󠅞󠅛󠅣󠄞󠅗󠅟󠅙󠅞󠅤󠅟󠅣󠅠󠅑󠅓󠅕󠄞󠅑󠅠󠅠󠄟󠅧󠅙󠅣󠅠󠄟󠄒󠄜󠄒󠅧󠅣󠅣󠄪󠄟󠄟󠄥󠅥󠅠󠅔󠅑󠅤󠅕󠄞󠄩󠅥󠅠󠅔󠅑󠅤󠅕󠄞󠅥󠅠󠅔󠅑󠅤󠅕󠄞󠅕󠅕󠅕󠅕󠅘󠅗󠅦󠅚󠅖󠄞󠅜󠅙󠅞󠅛󠅣󠄞󠅗󠅟󠅙󠅞󠅤󠅟󠅣󠅠󠅑󠅓󠅕󠄞󠅑󠅠󠅠󠄟󠅧󠅙󠅣󠅠󠄟󠄒󠄜󠄒󠅧󠅣󠅣󠄪󠄟󠄟󠄥󠅧󠅧󠅧󠄞󠅧󠅧󠅧󠄞󠅥󠅠󠅔󠅑󠅤󠅕󠄞󠅡󠅔󠅠󠅪󠅕󠅧󠅧󠅧󠅧󠅧󠄞󠅖󠅙󠅢󠅣󠅤󠄞󠅜󠅙󠅞󠅛󠅣󠄞󠅗󠅟󠅙󠅞󠅤󠅟󠅣󠅠󠅑󠅓󠅕󠄞󠅑󠅠󠅠󠄟󠅧󠅙󠅣󠅠󠄟󠄒󠄜󠄒󠅧󠅣󠅣󠄪󠄟󠄟󠄦󠄧󠄞󠅜󠅙󠅞󠅛󠅣󠄞󠅗󠅟󠅙󠅞󠅤󠅟󠅣󠅠󠅑󠅓󠅕󠄞󠅑󠅠󠅠󠄟󠅧󠅙󠅣󠅠󠄟󠄒󠄜󠄒󠅧󠅣󠅣󠄪󠄟󠄟󠄩󠄣󠄞󠅜󠅙󠅞󠅛󠅣󠄞󠅗󠅟󠅙󠅞󠅤󠅟󠅣󠅠󠅑󠅓󠅕󠄞󠅑󠅠󠅠󠄟󠅧󠅙󠅣󠅠󠄟󠄒󠄜󠄒󠅧󠅣󠅣󠄪󠄟󠄟󠅥󠅠󠅔󠅑󠅤󠅕󠄞󠅜󠅙󠅞󠅛󠅣󠄞󠅗󠅟󠅙󠅞󠅤󠅟󠅣󠅠󠅑󠅓󠅕󠄞󠅑󠅠󠅠󠄟󠅧󠅙󠅣󠅠󠄟󠄒󠄜󠄒󠅧󠅣󠅣󠄪󠄟󠄟󠅧󠅧󠅧󠄞󠅜󠅙󠅞󠅛󠅣󠄞󠅗󠅟󠅙󠅞󠅤󠅟󠅣󠅠󠅑󠅓󠅕󠄞󠅑󠅠󠅠󠄟󠅧󠅙󠅣󠅠󠄟󠄒󠄜󠄒󠅧󠅣󠅣󠄪󠄟󠄟󠅑󠅓󠅕󠄞󠅜󠅢󠅗󠅑󠄞󠅣󠅠󠅑󠅓󠅕󠄟󠅑󠅠󠅙󠄟󠅧󠅙󠅣󠅠󠄟󠄒󠄜󠄒󠅧󠅣󠅣󠄪󠄟󠄟󠅑󠅓󠅕󠄞󠅜󠅢󠅗󠅑󠄞󠅣󠅠󠅑󠅓󠅕󠄟󠅧󠅙󠅣󠅠󠄟󠄒󠄜󠄒󠅧󠅣󠅣󠄪󠄟󠄟󠅑󠅔󠅝󠅙󠅞󠄞󠅠󠅢󠅟󠅨󠅩󠄞󠅘󠅩󠅔󠅢󠅟󠅦󠅟󠅜󠅤󠅕󠅢󠄞󠅓󠅟󠅝󠄟󠅑󠅠󠅙󠄟󠅧󠅙󠅣󠅠󠄟󠄒󠄜󠄒󠅧󠅣󠅣󠄪󠄟󠄟󠅑󠅔󠅝󠅙󠅞󠄞󠅠󠅢󠅟󠅨󠅩󠄞󠅘󠅩󠅔󠅢󠅟󠅦󠅟󠅜󠅤󠅕󠅢󠄞󠅓󠅟󠅝󠄟󠅣󠅓󠅢󠅑󠅝󠅚󠅕󠅤󠄟󠅧󠅙󠅣󠅠󠄟󠄒󠄜󠄒󠅧󠅣󠅣󠄪󠄟󠄟󠅑󠅔󠅝󠅙󠅞󠄞󠅠󠅢󠅟󠅨󠅩󠄞󠅘󠅩󠅔󠅢󠅟󠅦󠅟󠅜󠅤󠅕󠅢󠄞󠅓󠅟󠅝󠄟󠅧󠅙󠅣󠅠󠄟󠄒󠄜󠄒󠅧󠅣󠅣󠄪󠄟󠄟󠅑󠅞󠅥󠅢󠅑󠄞󠅠󠅢󠅟󠄟󠄒󠄜󠄒󠅧󠅣󠅣󠄪󠄟󠄟󠅑󠅞󠅥󠅢󠅑󠄞󠅠󠅢󠅟󠄟󠅑󠅠󠅙󠄟󠅧󠅙󠅣󠅠󠄟󠄒󠄜󠄒󠅧󠅣󠅣󠄪󠄟󠄟󠅑󠅞󠅥󠅢󠅑󠄞󠅠󠅢󠅟󠄟󠅒󠅑󠅢󠅕󠄟󠄒󠄜󠄒󠅧󠅣󠅣󠄪󠄟󠄟󠅑󠅞󠅥󠅢󠅑󠄞󠅠󠅢󠅟󠄟󠅕󠅠󠅟󠅨󠅩󠄟󠄒󠄜󠄒󠅧󠅣󠅣󠄪󠄟󠄟󠅑󠅞󠅥󠅢󠅑󠄞󠅠󠅢󠅟󠄟󠅧󠅙󠅣󠅠󠄟󠄒󠄜󠄒󠅧󠅣󠅣󠄪󠄟󠄟󠅒󠅑󠅢󠅕󠄝󠅣󠅕󠅢󠅦󠅕󠅢󠄞󠅖󠅜󠅩󠄞󠅔󠅕󠅦󠄟󠅑󠅠󠅙󠄟󠅧󠅙󠅣󠅠󠄟󠄒󠄜󠄒󠅧󠅣󠅣󠄪󠄟󠄟󠅒󠅑󠅢󠅕󠄝󠅣󠅕󠅢󠅦󠅕󠅢󠄞󠅖󠅜󠅩󠄞󠅔󠅕󠅦󠄟󠅧󠅙󠅣󠅠󠄟󠄒󠄜󠄒󠅧󠅣󠅣󠄪󠄟󠄟󠅒󠅕󠅤󠅑󠄞󠅤󠅕󠅢󠅒󠅙󠅥󠅝󠅟󠅞󠄞󠅤󠅟󠅠󠄟󠅑󠅠󠅙󠄟󠅧󠅙󠅣󠅠󠄟󠄒󠄜󠄒󠅧󠅣󠅣󠄪󠄟󠄟󠅒󠅕󠅤󠅑󠄞󠅤󠅕󠅢󠅒󠅙󠅥󠅝󠅟󠅞󠄞󠅤󠅟󠅠󠄟󠅧󠅙󠅣󠅠󠄟󠄒󠄜󠄒󠅧󠅣󠅣󠄪󠄟󠄟󠅓󠅑󠅣󠅑󠅔󠅙󠅠󠅙󠅪󠅪󠅑󠅗󠅑󠅜󠅜󠅟󠅧󠅑󠅩󠅟󠅘󠅙󠅟󠄞󠅓󠅟󠅝󠄟󠅑󠅠󠅙󠄟󠅧󠅙󠅣󠅠󠄟󠄒󠄜󠄒󠅧󠅣󠅣󠄪󠄟󠄟󠅓󠅑󠅣󠅑󠅔󠅙󠅠󠅙󠅪󠅪󠅑󠅗󠅑󠅜󠅜󠅟󠅧󠅑󠅩󠅟󠅘󠅙󠅟󠄞󠅓󠅟󠅝󠄟󠅧󠅙󠅣󠅠󠄟󠄒󠄜󠄒󠅧󠅣󠅣󠄪󠄟󠄟󠅘󠅟󠅜󠅩󠅧󠅙󠅣󠅠󠄞󠅖󠅢󠅑󠅓󠅙󠅤󠄞󠅑󠅜󠄟󠄒󠄜󠄒󠅧󠅣󠅣󠄪󠄟󠄟󠅟󠅠󠅑󠅜󠄞󠅓󠅢󠅜󠅜󠅕󠅓󠅤󠄞󠅔󠅕󠅦󠄟󠅑󠅠󠅙󠄟󠅧󠅙󠅣󠅠󠄟󠄒󠄜󠄒󠅧󠅣󠅣󠄪󠄟󠄟󠅟󠅠󠅑󠅜󠄞󠅓󠅢󠅜󠅜󠅕󠅓󠅤󠄞󠅔󠅕󠅦󠄟󠅧󠅙󠅣󠅠󠄟󠄒󠄜󠄒󠅧󠅣󠅣󠄪󠄟󠄟󠅤󠅕󠅢󠅒󠅙󠅥󠅝󠅟󠅞󠄞󠅤󠅟󠅠󠄟󠅑󠅠󠅙󠄟󠅧󠅙󠅣󠅠󠄟󠄒󠄜󠄒󠅧󠅣󠅣󠄪󠄟󠄟󠅤󠅕󠅢󠅒󠅙󠅥󠅝󠅟󠅞󠄞󠅤󠅟󠅠󠄟󠅧󠅙󠅣󠅠󠄟󠄒󠄜󠄒󠅧󠅣󠅣󠄪󠄟󠄟󠅦󠅠󠅣󠄝󠄠󠄤󠄨󠄤󠄤󠄩󠅕󠄥󠄞󠅦󠅠󠅣󠄞󠅟󠅦󠅘󠄞󠅥󠅣󠄟󠅑󠅠󠅙󠄟󠅧󠅙󠅣󠅠󠄟󠄒󠄜󠄒󠅧󠅣󠅣󠄪󠄟󠄟󠅦󠅠󠅣󠄝󠄠󠄤󠄨󠄤󠄤󠄩󠅕󠄥󠄞󠅦󠅠󠅣󠄞󠅟󠅦󠅘󠄞󠅥󠅣󠄟󠅧󠅙󠅣󠅠󠄟󠄒󠄜󠄒󠅧󠅣󠅣󠄪󠄟󠄟󠅧󠅙󠅣󠅠󠄞󠅖󠅢󠅕󠅕󠅧󠅙󠅣󠅠󠄞󠅟󠅢󠅗󠄟󠄒󠄜󠄒󠅧󠅣󠅣󠄪󠄟󠄟󠅧󠅙󠅣󠅠󠄞󠅖󠅢󠅕󠅕󠅧󠅙󠅣󠅠󠄞󠅟󠅢󠅗󠄟󠅑󠅠󠅙󠄟󠄒󠄜󠄒󠅧󠅣󠅣󠄪󠄟󠄟󠅧󠅙󠅣󠅠󠄞󠅖󠅢󠅕󠅕󠅧󠅙󠅣󠅠󠄞󠅟󠅢󠅗󠄟󠅑󠅠󠅙󠄟󠅧󠅙󠅣󠅠󠄟󠄒󠄜󠄒󠅧󠅣󠅣󠄪󠄟󠄟󠅧󠅙󠅣󠅠󠄞󠅖󠅢󠅕󠅕󠅧󠅙󠅣󠅠󠄞󠅟󠅢󠅗󠄟󠅒󠅑󠅢󠅕󠄟󠄒󠄜󠄒󠅧󠅣󠅣󠄪󠄟󠄟󠅧󠅙󠅣󠅠󠄞󠅖󠅢󠅕󠅕󠅧󠅙󠅣󠅠󠄞󠅟󠅢󠅗󠄟󠅕󠅠󠅟󠅨󠅩󠄟󠄒󠄜󠄒󠅧󠅣󠅣󠄪󠄟󠄟󠅧󠅙󠅣󠅠󠄞󠅖󠅢󠅕󠅕󠅧󠅙󠅣󠅠󠄞󠅟󠅢󠅗󠄟󠅧󠅙󠅣󠅠󠄟󠄒󠄜󠄒󠅧󠅣󠅣󠄪󠄟󠄟󠅧󠅙󠅣󠅠󠄞󠅝󠅕󠅢󠅓󠅥󠅢󠅩󠅧󠅟󠅢󠅛󠄞󠅣󠅘󠅟󠅠󠄟󠄒󠄜󠄒󠅧󠅣󠅣󠄪󠄟󠄟󠅧󠅙󠅣󠅠󠄞󠅝󠅕󠅢󠅓󠅥󠅢󠅩󠅧󠅟󠅢󠅛󠄞󠅣󠅘󠅟󠅠󠄟󠅑󠅠󠅙󠄟󠄒󠄜󠄒󠅧󠅣󠅣󠄪󠄟󠄟󠅧󠅙󠅣󠅠󠄞󠅝󠅕󠅢󠅓󠅥󠅢󠅩󠅧󠅟󠅢󠅛󠄞󠅣󠅘󠅟󠅠󠄟󠅑󠅠󠅙󠄟󠅧󠅙󠅣󠅠󠄟󠄒󠄜󠄒󠅧󠅣󠅣󠄪󠄟󠄟󠅧󠅙󠅣󠅠󠄞󠅝󠅕󠅢󠅓󠅥󠅢󠅩󠅧󠅟󠅢󠅛󠄞󠅣󠅘󠅟󠅠󠄟󠅒󠅑󠅢󠅕󠄟󠄒󠄜󠄒󠅧󠅣󠅣󠄪󠄟󠄟󠅧󠅙󠅣󠅠󠄞󠅝󠅕󠅢󠅓󠅥󠅢󠅩󠅧󠅟󠅢󠅛󠄞󠅣󠅘󠅟󠅠󠄟󠅕󠅠󠅟󠅨󠅩󠄟󠄒󠄜󠄒󠅧󠅣󠅣󠄪󠄟󠄟󠅧󠅙󠅣󠅠󠄞󠅝󠅕󠅢󠅓󠅥󠅢󠅩󠅧󠅟󠅢󠅛󠄞󠅣󠅘󠅟󠅠󠄟󠅧󠅙󠅣󠅠󠄟󠄒󠄜󠄒󠅧󠅣󠅣󠄪󠄟󠄟󠅧󠅙󠅣󠅠󠄞󠅧󠅕󠅒󠅝󠅓󠄞󠅖󠅥󠅞󠄟󠄒󠄜󠄒󠅧󠅣󠅣󠄪󠄟󠄟󠅧󠅙󠅣󠅠󠄞󠅧󠅕󠅒󠅝󠅓󠄞󠅖󠅥󠅞󠄟󠅑󠅠󠅙󠄟󠄒󠄜󠄒󠅧󠅣󠅣󠄪󠄟󠄟󠅧󠅙󠅣󠅠󠄞󠅧󠅕󠅒󠅝󠅓󠄞󠅖󠅥󠅞󠄟󠅑󠅠󠅙󠄟󠅧󠅙󠅣󠅠󠄟󠄒󠄜󠄒󠅧󠅣󠅣󠄪󠄟󠄟󠅧󠅙󠅣󠅠󠄞󠅧󠅕󠅒󠅝󠅓󠄞󠅖󠅥󠅞󠄟󠅒󠅑󠅢󠅕󠄟󠄒󠄜󠄒󠅧󠅣󠅣󠄪󠄟󠄟󠅧󠅙󠅣󠅠󠄞󠅧󠅕󠅒󠅝󠅓󠄞󠅖󠅥󠅞󠄟󠅕󠅠󠅟󠅨󠅩󠄟󠄒󠄜󠄒󠅧󠅣󠅣󠄪󠄟󠄟󠅧󠅙󠅣󠅠󠄞󠅧󠅕󠅒󠅝󠅓󠄞󠅖󠅥󠅞󠄟󠅧󠅙󠅣󠅠󠄟󠄒󠄜󠄒󠅧󠅣󠅣󠄪󠄟󠄟󠅧󠅙󠅣󠅠󠄞󠅧󠅕󠅒󠅝󠅓󠄞󠅨󠅩󠅪󠄟󠄒󠄜󠄒󠅧󠅣󠅣󠄪󠄟󠄟󠅧󠅙󠅣󠅠󠄞󠅧󠅕󠅒󠅝󠅓󠄞󠅨󠅩󠅪󠄟󠅑󠅠󠅙󠄟󠄒󠄜󠄒󠅧󠅣󠅣󠄪󠄟󠄟󠅧󠅙󠅣󠅠󠄞󠅧󠅕󠅒󠅝󠅓󠄞󠅨󠅩󠅪󠄟󠅑󠅠󠅙󠄟󠅧󠅙󠅣󠅠󠄟󠄒󠄜󠄒󠅧󠅣󠅣󠄪󠄟󠄟󠅧󠅙󠅣󠅠󠄞󠅧󠅕󠅒󠅝󠅓󠄞󠅨󠅩󠅪󠄟󠅒󠅑󠅢󠅕󠄟󠄒󠄜󠄒󠅧󠅣󠅣󠄪󠄟󠄟󠅧󠅙󠅣󠅠󠄞󠅧󠅕󠅒󠅝󠅓󠄞󠅨󠅩󠅪󠄟󠅕󠅠󠅟󠅨󠅩󠄟󠄒󠄜󠄒󠅧󠅣󠅣󠄪󠄟󠄟󠅧󠅙󠅣󠅠󠄞󠅧󠅕󠅒󠅝󠅓󠄞󠅨󠅩󠅪󠄟󠅧󠅙󠅣󠅠󠄟󠄒󠄜󠄒󠅧󠅣󠅣󠄪󠄟󠄟󠅣󠅕󠄝󠅑󠅣󠅙󠅑󠄞󠅧󠅙󠅣󠅠󠄞󠅡󠄡󠄣󠅨󠄞󠅓󠅟󠅝󠄟󠄒󠄜󠄒󠅧󠅣󠅣󠄪󠄟󠄟󠅣󠅕󠄝󠅑󠅣󠅙󠅑󠄞󠅧󠅙󠅣󠅠󠄞󠅡󠄡󠄣󠅨󠄞󠅓󠅟󠅝󠄟󠅑󠅠󠅙󠄟󠄒󠄜󠄒󠅧󠅣󠅣󠄪󠄟󠄟󠅣󠅕󠄝󠅑󠅣󠅙󠅑󠄞󠅧󠅙󠅣󠅠󠄞󠅡󠄡󠄣󠅨󠄞󠅓󠅟󠅝󠄟󠅒󠅑󠅢󠅕󠄟󠄒󠄜󠄒󠅧󠅣󠅣󠄪󠄟󠄟󠅣󠅕󠄝󠅑󠅣󠅙󠅑󠄞󠅧󠅙󠅣󠅠󠄞󠅡󠄡󠄣󠅨󠄞󠅓󠅟󠅝󠄟󠅕󠅠󠅟󠅨󠅩󠄟󠄒󠄜󠄒󠅧󠅣󠅣󠄪󠄟󠄟󠅣󠅕󠄝󠅑󠅣󠅙󠅑󠄞󠅧󠅙󠅣󠅠󠄞󠅡󠄡󠄣󠅨󠄞󠅓󠅟󠅝󠄟󠅧󠅙󠅣󠅠󠄟󠄒󠄜󠄒󠅧󠅣󠅣󠄪󠄟󠄟󠅞󠅟󠅓󠄞󠅪󠅑󠅛󠅑󠄡󠄣󠄞󠅓󠅟󠅝󠄟󠄒󠄜󠄒󠅧󠅣󠅣󠄪󠄟󠄟󠅞󠅟󠅓󠄞󠅪󠅑󠅛󠅑󠄡󠄣󠄞󠅓󠅟󠅝󠄟󠅑󠅠󠅙󠄟󠄒󠄜󠄒󠅧󠅣󠅣󠄪󠄟󠄟󠅞󠅟󠅓󠄞󠅪󠅑󠅛󠅑󠄡󠄣󠄞󠅓󠅟󠅝󠄟󠅑󠅠󠅙󠄟󠅧󠅙󠅣󠅠󠄟󠄒󠄜󠄒󠅧󠅣󠅣󠄪󠄟󠄟󠅞󠅟󠅓󠄞󠅪󠅑󠅛󠅑󠄡󠄣󠄞󠅓󠅟󠅝󠄟󠅒󠅑󠅢󠅕󠄟󠄒󠄜󠄒󠅧󠅣󠅣󠄪󠄟󠄟󠅞󠅟󠅓󠄞󠅪󠅑󠅛󠅑󠄡󠄣󠄞󠅓󠅟󠅝󠄟󠅕󠅠󠅟󠅨󠅩󠄟󠄒󠄜󠄒󠅧󠅣󠅣󠄪󠄟󠄟󠅞󠅟󠅓󠄞󠅪󠅑󠅛󠅑󠄡󠄣󠄞󠅓󠅟󠅝󠄟󠅧󠅙󠅣󠅠󠄟󠄒󠄜󠄒󠅧󠅣󠅣󠄪󠄟󠄟󠅧󠅙󠅣󠅠󠄞󠅤󠅕󠅢󠅒󠅙󠅥󠅝󠅟󠅞󠄞󠅤󠅟󠅠󠄟󠅧󠅙󠅣󠅠󠄟󠄒󠄜󠄒󠅧󠅣󠅣󠄪󠄟󠄟󠅑󠅓󠅓󠅟󠅥󠅞󠅤󠄞󠅙󠅤󠅓󠅟󠅔󠅕󠄞󠅖󠅩󠅙󠄟󠅑󠅠󠅙󠄟󠄒󠄜󠄒󠅧󠅣󠅣󠄪󠄟󠄟󠅑󠅓󠅓󠅟󠅥󠅞󠅤󠄞󠅙󠅤󠅓󠅟󠅔󠅕󠄞󠅖󠅩󠅙󠄟󠅑󠅠󠅙󠄟󠅧󠅙󠅣󠅠󠄟󠄒󠄜󠄒󠅧󠅣󠅣󠄪󠄟󠄟󠅑󠅓󠅓󠅟󠅥󠅞󠅤󠄞󠅙󠅤󠅓󠅟󠅔󠅕󠄞󠅖󠅩󠅙󠄟󠅧󠅙󠅣󠅠󠄟󠄒󠄜󠄒󠅧󠅣󠅣󠄪󠄟󠄟󠅑󠅠󠅙󠄞󠅪󠅑󠅛󠅑󠄡󠄣󠄞󠅓󠅟󠅝󠄟󠅑󠅠󠅙󠄟󠅧󠅙󠅣󠅠󠄟󠄒󠄜󠄒󠅧󠅣󠅣󠄪󠄟󠄟󠅑󠅠󠅙󠄞󠅪󠅑󠅛󠅑󠄡󠄣󠄞󠅓󠅟󠅝󠄟󠅧󠅙󠅣󠅠󠄟󠄒󠄜󠄒󠅧󠅣󠅣󠄪󠄟󠄟󠅑󠅠󠅠󠄞󠅙󠅤󠅓󠅟󠅔󠅕󠄞󠅖󠅩󠅙󠄟󠅑󠅠󠅙󠄟󠄒󠄜󠄒󠅧󠅣󠅣󠄪󠄟󠄟󠅑󠅠󠅠󠄞󠅙󠅤󠅓󠅟󠅔󠅕󠄞󠅖󠅩󠅙󠄟󠅑󠅠󠅙󠄟󠅧󠅙󠅣󠅠󠄟󠄒󠄜󠄒󠅧󠅣󠅣󠄪󠄟󠄟󠅑󠅠󠅠󠄞󠅙󠅤󠅓󠅟󠅔󠅕󠄞󠅖󠅩󠅙󠄟󠅧󠅙󠅣󠅠󠄟󠄒󠄜󠄒󠅧󠅣󠅣󠄪󠄟󠄟󠅓󠄞󠅪󠅑󠅛󠅑󠄡󠄣󠄞󠅓󠅟󠅝󠄟󠅑󠅠󠅙󠄟󠄒󠄜󠄒󠅧󠅣󠅣󠄪󠄟󠄟󠅓󠄞󠅪󠅑󠅛󠅑󠄡󠄣󠄞󠅓󠅟󠅝󠄟󠅑󠅠󠅙󠄟󠅧󠅙󠅣󠅠󠄟󠄒󠄜󠄒󠅧󠅣󠅣󠄪󠄟󠄟󠅕󠅜󠅛󠅑󠅝󠅙󠅣󠅔󠄞󠅟󠅞󠅜󠅙󠅞󠅕󠄟󠅑󠅠󠅙󠄟󠅧󠅙󠅣󠅠󠄟󠄒󠄜󠄒󠅧󠅣󠅣󠄪󠄟󠄟󠅕󠅜󠅛󠅑󠅝󠅙󠅣󠅔󠄞󠅟󠅞󠅜󠅙󠅞󠅕󠄟󠅧󠅙󠅣󠅠󠄟󠄒󠄜󠄒󠅧󠅣󠅣󠄪󠄟󠄟󠅙󠅤󠅓󠅟󠅔󠅕󠄞󠅖󠅩󠅙󠄟󠅑󠅠󠅙󠄟󠅧󠅙󠅣󠅠󠄟󠄒󠄜󠄒󠅧󠅣󠅣󠄪󠄟󠄟󠅙󠅤󠅓󠅟󠅔󠅕󠄞󠅖󠅩󠅙󠄟󠅧󠅙󠅣󠅠󠄟󠄒󠄜󠄒󠅧󠅣󠅣󠄪󠄟󠄟󠅤󠅕󠅣󠅤󠄞󠅪󠅑󠅛󠅑󠄞󠅡󠅪󠅪󠄞󠅙󠅟󠄟󠅑󠅠󠅙󠄟󠄒󠄜󠄒󠅧󠅣󠅣󠄪󠄟󠄟󠅤󠅕󠅣󠅤󠄞󠅪󠅑󠅛󠅑󠄞󠅡󠅪󠅪󠄞󠅙󠅟󠄟󠅑󠅠󠅙󠄟󠅧󠅙󠅣󠅠󠄟󠄒󠄜󠄒󠅧󠅣󠅣󠄪󠄟󠄟󠅤󠅕󠅣󠅤󠄞󠅪󠅑󠅛󠅑󠄞󠅡󠅪󠅪󠄞󠅙󠅟󠄟󠅧󠅙󠅣󠅠󠄟󠄒󠄜󠄒󠅧󠅣󠅣󠄪󠄟󠄟󠅦󠅠󠅣󠄞󠅪󠅑󠅛󠅑󠄞󠅡󠅪󠅪󠄞󠅙󠅟󠄟󠅑󠅠󠅙󠄟󠄒󠄜󠄒󠅧󠅣󠅣󠄪󠄟󠄟󠅦󠅠󠅣󠄞󠅪󠅑󠅛󠅑󠄞󠅡󠅪󠅪󠄞󠅙󠅟󠄟󠅑󠅠󠅙󠄟󠅧󠅙󠅣󠅠󠄟󠄒󠄜󠄒󠅧󠅣󠅣󠄪󠄟󠄟󠅦󠅠󠅣󠄞󠅪󠅑󠅛󠅑󠄞󠅡󠅪󠅪󠄞󠅙󠅟󠄟󠅧󠅙󠅣󠅠󠄟󠄒󠄜󠄒󠅧󠅣󠅣󠄪󠄟󠄟󠅧󠅙󠅣󠅠󠄞󠅪󠅑󠅛󠅑󠄞󠅡󠅪󠅪󠄞󠅙󠅟󠄟󠅑󠅠󠅙󠄟󠄒󠄜󠄒󠅧󠅣󠅣󠄪󠄟󠄟󠅧󠅙󠅣󠅠󠄞󠅪󠅑󠅛󠅑󠄞󠅡󠅪󠅪󠄞󠅙󠅟󠄟󠅑󠅠󠅙󠄟󠅧󠅙󠅣󠅠󠄟󠄒󠄜󠄒󠅧󠅣󠅣󠄪󠄟󠄟󠅧󠅙󠅣󠅠󠄞󠅪󠅑󠅛󠅑󠄞󠅡󠅪󠅪󠄞󠅙󠅟󠄟󠅧󠅙󠅣󠅠󠄟󠄒󠄜󠄒󠅧󠅣󠅣󠄪󠄟󠄟󠅪󠅑󠅛󠅑󠄞󠅙󠅞󠅔󠅕󠅦󠅣󠄞󠅙󠅞󠄟󠅑󠅠󠅙󠄟󠅧󠅙󠅣󠅠󠄟󠄒󠄜󠄒󠅧󠅣󠅣󠄪󠄟󠄟󠅪󠅑󠅛󠅑󠄞󠅙󠅞󠅔󠅕󠅦󠅣󠄞󠅙󠅞󠄟󠅧󠅙󠅣󠅠󠄟󠄒󠄜󠄒󠅧󠅣󠅣󠄪󠄟󠄟󠅪󠅑󠅛󠅑󠄞󠅡󠅪󠅪󠄞󠅙󠅟󠄟󠅑󠅠󠅙󠄟󠄒󠄜󠄒󠅧󠅣󠅣󠄪󠄟󠄟󠅪󠅑󠅛󠅑󠄞󠅡󠅪󠅪󠄞󠅙󠅟󠄟󠅑󠅠󠅙󠄟󠅧󠅙󠅣󠅠󠄟󠄒󠄜󠄒󠅧󠅣󠅣󠄪󠄟󠄟󠅪󠅑󠅛󠅑󠄞󠅡󠅪󠅪󠄞󠅙󠅟󠄟󠅧󠅙󠅣󠅠󠄟󠄒󠄜󠄒󠅧󠅣󠅣󠄪󠄟󠄟󠅒󠅢󠅙󠅗󠅘󠅤󠅝󠅑󠅤󠅘󠄞󠅑󠅔󠅙󠅚󠅑󠅩󠅑󠄞󠅙󠅔󠄟󠅑󠅠󠅙󠄟󠅧󠅙󠅣󠅠󠄟󠄒󠄜󠄒󠅧󠅣󠅣󠄪󠄟󠄟󠅒󠅢󠅙󠅗󠅘󠅤󠅝󠅑󠅤󠅘󠄞󠅑󠅔󠅙󠅚󠅑󠅩󠅑󠄞󠅙󠅔󠄟󠅧󠅙󠅣󠅠󠄟󠄒󠄜󠄒󠅧󠅣󠅣󠄪󠄟󠄟󠅓󠅑󠅞󠅓󠅕󠅜󠄞󠅑󠅔󠅙󠅚󠅑󠅩󠅑󠄞󠅙󠅔󠄟󠅑󠅠󠅙󠄟󠅧󠅙󠅣󠅠󠄟󠄒󠄜󠄒󠅧󠅣󠅣󠄪󠄟󠄟󠅓󠅑󠅞󠅓󠅕󠅜󠄞󠅑󠅔󠅙󠅚󠅑󠅩󠅑󠄞󠅙󠅔󠄟󠅧󠅙󠅣󠅠󠄟󠄒󠄜󠄒󠅧󠅣󠅣󠄪󠄟󠄟󠅓󠅜󠅕󠅦󠅕󠅢󠅝󠅑󠅤󠅘󠄞󠅑󠅔󠅙󠅚󠅑󠅩󠅑󠄞󠅙󠅔󠄟󠅑󠅠󠅙󠄟󠅧󠅙󠅣󠅠󠄟󠄒󠄜󠄒󠅧󠅣󠅣󠄪󠄟󠄟󠅓󠅜󠅕󠅦󠅕󠅢󠅝󠅑󠅤󠅘󠄞󠅑󠅔󠅙󠅚󠅑󠅩󠅑󠄞󠅙󠅔󠄟󠅧󠅙󠅣󠅠󠄟󠄒󠄜󠄒󠅧󠅣󠅣󠄪󠄟󠄟󠅓󠅢󠅕󠅑󠅤󠅙󠅦󠅕󠅢󠅕󠅑󠅔󠅙󠅞󠅗󠄞󠅑󠅔󠅙󠅚󠅑󠅩󠅑󠄞󠅙󠅔󠄟󠅑󠅠󠅙󠄟󠅧󠅙󠅣󠅠󠄟󠄒󠄜󠄒󠅧󠅣󠅣󠄪󠄟󠄟󠅓󠅢󠅕󠅑󠅤󠅙󠅦󠅕󠅢󠅕󠅑󠅔󠅙󠅞󠅗󠄞󠅑󠅔󠅙󠅚󠅑󠅩󠅑󠄞󠅙󠅔󠄟󠅧󠅙󠅣󠅠󠄟󠄒󠄜󠄒󠅧󠅣󠅣󠄪󠄟󠄟󠅔󠅕󠅕󠅠󠅧󠅢󠅙󠅤󠅙󠅞󠅗󠄞󠅑󠅔󠅙󠅚󠅑󠅩󠅑󠄞󠅙󠅔󠄟󠅑󠅠󠅙󠄟󠅧󠅙󠅣󠅠󠄟󠄒󠄜󠄒󠅧󠅣󠅣󠄪󠄟󠄟󠅔󠅕󠅕󠅠󠅧󠅢󠅙󠅤󠅙󠅞󠅗󠄞󠅑󠅔󠅙󠅚󠅑󠅩󠅑󠄞󠅙󠅔󠄟󠅧󠅙󠅣󠅠󠄟󠄒󠄜󠄒󠅧󠅣󠅣󠄪󠄟󠄟󠅕󠅨󠅠󠅜󠅟󠅢󠅕󠅠󠅘󠅩󠅣󠅙󠅓󠅣󠄞󠅑󠅔󠅙󠅚󠅑󠅩󠅑󠄞󠅙󠅔󠄟󠅑󠅠󠅙󠄟󠅧󠅙󠅣󠅠󠄟󠄒󠄜󠄒󠅧󠅣󠅣󠄪󠄟󠄟󠅕󠅨󠅠󠅜󠅟󠅢󠅕󠅠󠅘󠅩󠅣󠅙󠅓󠅣󠄞󠅑󠅔󠅙󠅚󠅑󠅩󠅑󠄞󠅙󠅔󠄟󠅧󠅙󠅣󠅠󠄟󠄒󠄜󠄒󠅧󠅣󠅣󠄪󠄟󠄟󠅜󠅙󠅞󠅛󠄢󠄡󠅓󠄨󠅒󠅔󠄠󠄣󠄞󠅑󠅔󠅙󠅚󠅑󠅩󠅑󠄞󠅙󠅔󠄟󠅑󠅠󠅙󠄟󠅧󠅙󠅣󠅠󠄟󠄒󠄜󠄒󠅧󠅣󠅣󠄪󠄟󠄟󠅜󠅙󠅞󠅛󠄢󠄡󠅓󠄨󠅒󠅔󠄠󠄣󠄞󠅑󠅔󠅙󠅚󠅑󠅩󠅑󠄞󠅙󠅔󠄟󠅧󠅙󠅣󠅠󠄟󠄒󠄜󠄒󠅧󠅣󠅣󠄪󠄟󠄟󠅝󠅑󠅤󠅘󠅗󠅟󠅟󠅔󠄞󠅑󠅔󠅙󠅚󠅑󠅩󠅑󠄞󠅙󠅔󠄟󠅑󠅠󠅙󠄟󠅧󠅙󠅣󠅠󠄟󠄒󠄜󠄒󠅧󠅣󠅣󠄪󠄟󠄟󠅝󠅑󠅤󠅘󠅗󠅟󠅟󠅔󠄞󠅑󠅔󠅙󠅚󠅑󠅩󠅑󠄞󠅙󠅔󠄟󠅧󠅙󠅣󠅠󠄟󠄒󠄜󠄒󠅧󠅣󠅣󠄪󠄟󠄟󠅟󠅠󠅕󠅞󠅖󠅑󠅓󠅤󠅣󠄞󠅑󠅔󠅙󠅚󠅑󠅩󠅑󠄞󠅙󠅔󠄟󠅑󠅠󠅙󠄟󠅧󠅙󠅣󠅠󠄟󠄒󠄜󠄒󠅧󠅣󠅣󠄪󠄟󠄟󠅟󠅠󠅕󠅞󠅖󠅑󠅓󠅤󠅣󠄞󠅑󠅔󠅙󠅚󠅑󠅩󠅑󠄞󠅙󠅔󠄟󠅧󠅙󠅣󠅠󠄟󠄒󠄜󠄒󠅧󠅣󠅣󠄪󠄟󠄟󠅢󠅕󠅗󠄞󠅑󠅔󠅙󠅚󠅑󠅩󠅑󠄞󠅙󠅔󠄟󠅑󠅠󠅙󠄟󠅧󠅙󠅣󠅠󠄟󠄒󠄜󠄒󠅧󠅣󠅣󠄪󠄟󠄟󠅢󠅕󠅗󠄞󠅑󠅔󠅙󠅚󠅑󠅩󠅑󠄞󠅙󠅔󠄟󠅧󠅙󠅣󠅠󠄟󠄒󠄜󠄒󠅧󠅣󠅣󠄪󠄟󠄟󠅣󠅟󠅜󠅙󠅔󠅜󠅕󠅣󠅣󠅟󠅞󠄞󠅑󠅔󠅙󠅚󠅑󠅩󠅑󠄞󠅙󠅔󠄟󠅑󠅠󠅙󠄟󠅧󠅙󠅣󠅠󠄟󠄒󠄜󠄒󠅧󠅣󠅣󠄪󠄟󠄟󠅣󠅟󠅜󠅙󠅔󠅜󠅕󠅣󠅣󠅟󠅞󠄞󠅑󠅔󠅙󠅚󠅑󠅩󠅑󠄞󠅙󠅔󠄟󠅧󠅙󠅣󠅠󠄟󠄒󠄜󠄒󠅧󠅣󠅣󠄪󠄟󠄟󠅣󠅤󠅢󠅟󠅒󠅕󠅢󠅢󠅙󠄝󠅣󠅓󠅘󠅟󠅟󠅜󠄞󠅑󠅔󠅙󠅚󠅑󠅩󠅑󠄞󠅙󠅔󠄟󠅑󠅠󠅙󠄟󠅧󠅙󠅣󠅠󠄟󠄒󠄜󠄒󠅧󠅣󠅣󠄪󠄟󠄟󠅣󠅤󠅢󠅟󠅒󠅕󠅢󠅢󠅙󠄝󠅣󠅓󠅘󠅟󠅟󠅜󠄞󠅑󠅔󠅙󠅚󠅑󠅩󠅑󠄞󠅙󠅔󠄟󠅧󠅙󠅣󠅠󠄟󠄒󠄜󠄒󠅧󠅣󠅣󠄪󠄟󠄟󠅤󠅥󠅞󠅗󠅓󠅥󠅤󠅕󠄞󠅑󠅔󠅙󠅚󠅑󠅩󠅑󠄞󠅙󠅔󠄟󠅑󠅠󠅙󠄟󠅧󠅙󠅣󠅠󠄟󠄒󠄜󠄒󠅧󠅣󠅣󠄪󠄟󠄟󠅤󠅥󠅞󠅗󠅓󠅥󠅤󠅕󠄞󠅑󠅔󠅙󠅚󠅑󠅩󠅑󠄞󠅙󠅔󠄟󠅧󠅙󠅣󠅠󠄟󠄒󠄜󠄒󠅧󠅣󠅣󠄪󠄟󠄟󠅦󠅓󠅣󠅑󠅩󠅤󠄞󠅑󠅔󠅙󠅚󠅑󠅩󠅑󠄞󠅙󠅔󠄟󠅑󠅠󠅙󠄟󠅧󠅙󠅣󠅠󠄟󠄒󠄜󠄒󠅧󠅣󠅣󠄪󠄟󠄟󠅦󠅓󠅣󠅑󠅩󠅤󠄞󠅑󠅔󠅙󠅚󠅑󠅩󠅑󠄞󠅙󠅔󠄟󠅧󠅙󠅣󠅠󠄟󠄒󠄜󠄒󠅧󠅣󠅣󠄪󠄟󠄟󠅧󠅕󠅗󠅕󠅤󠄞󠅑󠅔󠅙󠅚󠅑󠅩󠅑󠄞󠅙󠅔󠄟󠅑󠅠󠅙󠄟󠅧󠅙󠅣󠅠󠄟󠄒󠄜󠄒󠅧󠅣󠅣󠄪󠄟󠄟󠅧󠅕󠅗󠅕󠅤󠄞󠅑󠅔󠅙󠅚󠅑󠅩󠅑󠄞󠅙󠅔󠄟󠅧󠅙󠅣󠅠󠄟󠄒󠄜󠄒󠅧󠅣󠅣󠄪󠄟󠄟󠅙󠅞󠅛󠅝󠅑󠅤󠅘󠄞󠅑󠅔󠅙󠅚󠅑󠅩󠅑󠄞󠅙󠅔󠄟󠅧󠅙󠅣󠅠󠄟󠄒󠄜󠄒󠅧󠅣󠅣󠄪󠄟󠄟󠅣󠅠󠅑󠅢󠅛󠄞󠅪󠅑󠅛󠅑󠄡󠄣󠄞󠅓󠅟󠅝󠄟󠅑󠅠󠅙󠄟󠅧󠅙󠅣󠅠󠄟󠄒󠄜󠄒󠅧󠅣󠅣󠄪󠄟󠄟󠅣󠅠󠅑󠅢󠅛󠄞󠅪󠅑󠅛󠅑󠄡󠄣󠄞󠅓󠅟󠅝󠄟󠅧󠅙󠅣󠅠󠄟󠄒󠄜󠄒󠅧󠅣󠅣󠄪󠄟󠄟󠅣󠅠󠅢󠅛󠄞󠅪󠅑󠅛󠅑󠄞󠅡󠅪󠅪󠄞󠅙󠅟󠄟󠅑󠅠󠅙󠄟󠅧󠅙󠅣󠅠󠄟󠄒󠄜󠄒󠅧󠅣󠅣󠄪󠄟󠄟󠅣󠅠󠅢󠅛󠄞󠅪󠅑󠅛󠅑󠄞󠅡󠅪󠅪󠄞󠅙󠅟󠄟󠅧󠅙󠅣󠅠󠄟󠄒󠅍","update":{"id":131,"date":"2026-12-19","name":"Burn everything, and updates from the start page"},"site":"https://proxyfox.codedbyzach.com/","buildId":"feb8910505bd1048"}}</script>
 <script type="application/octet-stream" data-asset="gecko.wasm" data-encoding="ascii7">-%l
 TA*!p6H$(4t3#1AZ %9pVTLcZ ~a~a~aPd79	nTdp~a*~a!ReuW}s`^*_jjW~d~ai`A5Z"f,R2pM)RV{6xpjD]Z:}npT*f?=gV4(TX|w''7;k~b32n}Pk]1`Ad]	Ib`R2?zVJ:F^{3J-E(zS_j'U%,\;~d|}IgY6K+1S!vbe]9;-Z~awDn)jS?&s (	=VGxD(9&Lc1$L!D$QLD1RH BA"SV1kLDM 4i~b7 ;tIPw]:9apB6#&TAKx8u	3Gdk8|Q7f8CS)l|{Goj]*q~d:?qzr"~cAxXnR|N#pX_pLzpONW	ZYYUGE;vKJ.;3B-o&mZ_v(JOvH~czhQ~bwzoE|zS#f uGs*kcu?Mx$3m{dE2-[?5 V3.~b34smJli?ax;W4)|+'tvQCdv9V#CW2a$cg1Rb!H$\OIQD_w(HJB)~b8EWKw^';u]/}6oq{Z}Zx98+zfA#tCJeJeqekAu%:^u6S4>2I+W
 +6P1
@@ -551986,24 +551988,28 @@ S*qT{Nf!
 SQ0vST~a	8DGT.lh3~a3I[III9(2e=|fQ:$
 z	"UXP	|GN
 H+&P@</script>
-<script type="application/octet-stream" data-asset="mpl-source.zip" data-encoding="ascii7">(`0 P~a~a~a~a~a"]AdQD
+<script type="application/octet-stream" data-asset="mpl-source.zip" data-encoding="ascii7">(`0 P~a~a~a~a~a&]DW1_D
 ~a~a!p~a~a~c~a~a~a=py3ok5`l\mw+IFeTHT
-E%U.MIvg~auwvWpO~c\Ky'.W[*V6tf{YE$IbM=Jo:*#"d+(+7sumhmS9i~b9&+r`lp~c `oN/+SnXjOx[I>xdYn`Y|8_uB`YhY5B3K:
-L4f!;4|Q{gn~a~aE8nQO(fP0Q?Z0Ye`PER}AlLph?!(Br51i/Wfh#eMh
-xnU;mhIk&V:J}W	XBhA([T4(:hlqi~cN3ni}~bk~cF?8\{pOX43hAtm[/*383ESu}4~a/ZEmA2WAi8ogN^,yVp5ypEfA7)-=gseZ5P^VZUq ^pXA(>U[~cH4ZI@b1j_K>Yv^"0~bJgw~c\	%gOgJT c3!wR?~d]V
-Kr)~aSH*B~bFfogZNfF@EkW#w=T'TVde 9'#On6t]7f^YT-p~dY[i
-%7r"F^/'SJ0"VV8|LxygqL"~dQK[DHho`|R9*4C(K)
-~b`3X84BWxSb$NkGI~a_djuQ8f>> O4ey1	?'._{`(=Im~cNL&0H$qx*~b7*~bE*_	U%Bn22zzER7S[4-|	4Ya2e9B
-{YgQXt{!b7bxx\59~b~cgeY#~b"$TH	CuT|~bEve)Z*~a2ze4{o,.boiq})~db^@; y!}5XS*'"6+FuDWsX~aGh}xf@~a?`2pt:Zjm6q`|vpYR,W!eJ]af83Am"Ut
-&
-e3D,'Vjd^1/tJ%hxR9myWFyPut;H%}_q\GYQHmVHsg-9D7F=E`ra8\s"!Up(	EY`fFQDBMH]8rkO0w	 U*Z
-
-&w=@4b9B!%m
-B%{?:U:4W]AAa$rR7Mat.a!G1'DEkF355 sLvhvTH(4B"y!7&Hv70eQ8pzoz=:'=z-i2;jav)[N~b*]D$Y4~b`UiI]xs^?QZF}|ym~c6HD }~d@X0Us(5Vk$+w~dwlZ1S(F6G.2
-9aneB>I;|v~d4#}%O-ZCQx"">9'gIKaj\~aQVDO/]$9r4X}J@S\EH6(+)(F&7N,L@RmM!0usqtXAr[! w(/^!b9KsM91G%jBO'Z=QUfl1m6:OtQCv[j8gq q'-;Dv!zB`Qen{dnzz#oI35!	(:L$X:uO$SqQ~c.E{+b9nZ1aHWZ~dF?w}w*5VB\&'vmdq_~bx>)_YN
->,_)d$PW
-emhpTZ[HVU_Dhsu"e@lB5{U'?UUe8~a8'>).k?GKLQsV-3Tl.w~b^rY9~d\`gn6d|Ju='XySDjl];1)z8%a,i]V65}!]e}}^V;:oi2bw;#(F[JW0A^-`+qg&76)/l!b5~d&sMe;y[RCCn~dMneMWE[_dy.phW~apqZ+S%}>CRu[`i{{_/~aW~cwE4ptb[Dq1x)#Uki*JA{B~cfaQ&4V~c~bO[7 O7M3}mT,kFgRnusouBAPw[ex
-5^:Acn1u{V~dlVZP!Oj}--_~aw9,~bZdr*pAw/}Zc+':l@lB+h_{JRn+L/BSWBa^Wp~d[VhzH3gd~dP%@`A ~a~a~a~a~aE:AR(](xP~a~a+ ~a~a|~a~a~a&{arf7^VkAX-9[nW~bJ/&T	BiH\0&58mGwi{_ CF1#=Y]F&^{p3I`6k2 _\D[]&,)M]}zq}*$1ux[=;yaqSi+I1/'O*QS_]m&Sxym\I^t~bPc?bAJm}UF?~dxDi-~a Vc[-M\\
+E%U.MIxf`uwvWpO~c\Kx1z.fU-m&niSDJ=Zn**#"d+(+7yzVtrk]iE9B%y26x>~at~avguyEs-5'\=l[
+|OHr
+lu	0,~d]OzS!0dp,[aIeM~aA&	s_M~a>~c}F2L7~a*X7(']Bsh	Hm]mlr`("EC)~d@f&~c6PT)ZZt@wIksu2vKB	uO|7*Yvt$5s+~ae>KGDE, 4 t-EjZ]/d&8t^'Ysw4~dDt^c?\.9Gx7l	t"{6~b^QL9bi~dG>H
+A^~aJm"vD"X+ BX~c\5sH'~ci~a8Lzlx"s [TvoVWOIyrmh/+,*8pg8,!T*}V [-d`1q/Be?~c{~bDoMQe1{^	NZE3gse"~b0YCpkFLk~a_?.EFo$ybP!M$!C37Mrm'~as'"Gbf%cNJ]O5gue%Q!K)`How}W]wyIUT%4f~a}U%vDb&K,|C]7CKi4RD,VFuN8~csWX"0vbE!
+z.
+MjS'
+"S8tNM0U~ddxISJa~d$yAZ]0.XOOp+mY>8eOkk~de
+~b0;oCVW~a)LG%2"=~bJK=(Ucu	 US@.FLNI1'wMt f};~a'm6(~cQ(2Eb~dV9x%$f`4C,x^Jm,#oY$^*`(I8}6Gc%J[+6~a*pV[/;k+HS|=>*Q@[Pa(~d8?) 
+isKFkq]1~bpv~az@p/~cW@dfIY,\x=YP7Khy2Q&X92a,r9(P%@*G"a6A,w
+uYL(d} bY2O{^5qV4~cr? 7QV$23S9K>!~buL0x~cH>~aSiH5
+168YQT9e3S!FQ1"/Zwh`%U
+NF@KCp	O0!();"Eq	w?jT/MUG 4:*Tms(1	[)1#ciu1'ZT1DLl,eH~ck\T":pI_(-GqV~cMl94>XWU~c%Vw2Y$f[YiE#RHDFqIt^Y{1o1gPg~aiB/,^OZBj~a(d/ox	RE.M4bue>wnyI$H[ &iu&aG4ao[fAy;OjmfDoTMyY"8s.$gTlc-5m+h`kCIao\Av&k'I.
+8	U57	daaIN
+lQ~c
+PN>+:,(7T)~d@i$|G9#4xWVxDA'k)4{grXnE&)pKMri?TCNff%fxVel}"8|2So?=45){V_FT(+gIxI~cP
+'M|\-3e?4/k$R~ci:c/kf_m*Pf{+d4viXG[qOoD;3Ii"ASsWKuCrJ:q4[X*K#)kjx3}
+0R,8x&Yr1p_ZZ({zXwel7aHe7A{ZmB6BUnIOhD\`k'7cB^}"6dCK&?V4K	C*1	-#GY6S7VVM[FnP)wy?'sVOnz&$Z_n(JIVpUlwk0~d;h~b~bj/Oy	8am7M^s?'{C^7tpaw?&w2&G{bmMnr|S8
+4+F@88m~bBUiR^O!Jk:mp)t}}mV@kjN;bX8:1-b8Z|1^*qMuK0F9a3phS~b}FkgmI[PAg[A"Y~dI
+W~d^(	V
+5csiwzN)wza!h{mr|JM/ yEw	X:}{?6+-hIgt~a~dvFo@;Lm:=	8?g J;U~dmqN[Y4 6a5t'}g(~b7fe1ka0o+K|=-k4="xP%@`A ~a~a~a~a~aM:AR(](xP~a~a+ ~a~a|~a~a~a&{arf7^VkAX-9[nW~bJ/&T	BiH\0&58mGwi{_ CF1#=Y]F&^{p3I`6k2 _\D[]&,)M]}zq}*$1ux[=;yaqSi+I1/'O*QS_]m&Sxym\I^t~bPc?bAJm}UF?~dxDi-~a Vc[-M\\
 {=4yxo6=/Nob*r2``M/6I6^_Zmt/[QFcf.rR)E$%KB2B38GN~dd%\ a_on~a_p7c -	oJNy=1lE7oZ6.JJ-^oe;x+nRT{^$J8{lGYPEJ{1ufS:dJ+oz50S_;m/m8m8&~bd1tD/46
 ,/j@[{^%nxa\H~d;^e:~cV~bv'=u,g	;
 i%Vvt3U v|//_+L6rrpgwGT:jA\O	; aU^WW?Tiuk==pUK/OSyvV,~bTTp+'7T5nrZOx6/w	Sc~cJEuvom#E^n;|GG&;oKl@h*(u^U
@@ -552044,7 +552050,7 @@ bw
 Nq9*S-~ajH8VK9Fup&E ?(}G2K7tBW9v!T:$|cNH~c~d~cd3q	agp^rRiQ yI}vw:30L azg2_A"~d~dyEk]`(WB~d3v[yQfmE|hIU #AA;wBx*U.Dlh\j!$/4GMqReSr7EI2'a]G;=gKgv1Lusv#pVqULD"XmMS8Nd!~d&[4o:5|g"EhRPY`a5y~cV6dA.e^i~d>F@~cdAB;fM;mErHx3Yqn6a{y]	}s$)wv^M6z58x?d8gKRQ
 :5~b.3Lh_4oNZn'y0~a-j|zt gC4U_jx8	,X$eAUIco)@z_Za0R{l[8 >S~btc[JdaIkY)Ik9iVi"CIdxz]X^S}/:8%_eY~c:>+d6GDJ3K^(d?/mlplwUW(6Ns7ru}~a]?+u7;IdGV2)O~cy>NO_d{}!v)-SlNTAfQ[ p\y:|WU(Mp~c)"U=@_?otH,;t1}&ia4Opkfjmh2+e1FccddgRv|s>?~c~d~d9YomiImM(yR	)mSiN](%ss\Q+;~c?"o$a	;_VS_^?_m-oo/"?Ka	o.4;Ig~d~c%:	-+YeoT6}*g19	(\Cj
 13u>~cdL$qO-.PhS_U4o!]s}LWlx.~buY^gKoy ?~crP_O??|i!(?u,
-~a~a~a@ ~a~a~a$+Rqy,tI!0~bx,~a@~a~a`r7^3=p-6\~bBkM^u9lR{\g4[LR{!Jy8.F+HZp7\NBsABt1ZGkmwb#,^x(3$q~a*8;XD6~cJ:3GSD;*c,->.ds~d_5+SUB{&w?s-TU7V[:].]%>VeM)
+~a~a~a@ ~a~a~a$kRqy,tI!0~bx,~a@~a~a`r7^3=p-6\~bBkM^u9lR{\g4[LR{!Jy8.F+HZp7\NBsABt1ZGkmwb#,^x(3$q~a*8;XD6~cJ:3GSD;*c,->.ds~d_5+SUB{&w?s-TU7V[:].]%>VeM)
 %Jd}!*],_N[qQRk	~d,cXz&ulY);kMUJ]+4klM3~b~b*"zW5-k44U% 9),J(~d~d$*EWU]9$R^
 TL?~an{E(-+YnkUFU|B"hB~de78uku~b?\=6JRmdU^~cj-M~c$+~awG/~c+]1ew.{bqZ[Gb*X9vpmL[{2Y?.^bGR>G*q(:/$/~cQ_FB[7vg6y~b7WxL{7}a^T|Hb}-@Zs9]zo(gN;Bzf4; P-{EM]!a_7u]
 1.ckTr.\-F=l^9T~b~d*
@@ -558648,7 +558654,7 @@ Sign~a$zc T
 J@I	#fj;Kmfej)n&	'[PF8Wr4v1\
 o72dy~a "4~c:E	!i%b!~b[%qI^YMQZ@@gZbwoX|DDNE^8J4h$)~coVFP4;[o!70#x9"JZ*2u
 RfsziOnd~c|5oWir--AGHu`_C3~c+D$W#+Dwp:7HF'Nl4!V29K.~cBg?t_B^=G(,Kt F.x^dT{\V~aawM_aFry~cdv_%'w/l?pvC;x1c,W,h&Ct=_[;{u@ZguOq(cST,O%YrS?JfUa'1~cSH*V^sFF;LuVQoohJ0=-'
-z^5EYXd'm8;	]j,!qDWZtMhg|P%@`A ~a~a~a~a~aE:Gy)v;x~a~ag ~a~a~a&{arf7^VkAX-9[nW~bJ/2[LvK9J/3Y,6[~c\p0]6F{k;6g~b#u_'`:na(-d]xyn(Y8EnmN)v{EyD$IIhJG)g>;W{N	g:Y8~aA%,RYveww-vEKPTBP**t2~aUesm]yX&55$~boplMLAC9}fWn~cA:G{jNzTI6LXWzw,Bd%{t&{[~dm'~aTUZXZlu?6mVk0;mrjjZ~dJ|5No1X|l?Wo>E:^vw~am6;Jp~d=~d_	Z|&zh3oB"/ dMAsVjq45Fnenn28pd5\C@s_Ryb`0vB>{~btf5h DIETL6g3^P6;U6{P":t/=GF(VB:IZ%y)P@DQtK%@M'i|[BXLCOK#|_{=X#IDtJ3JCE[+:wlW V5lN>k~bNIV4~b(h;O6wSYH {Yu)?)t=AIRtV?T~c:r?:G3;G@o{iq G'Y4/k-Wa}5[(7j)*yV~dbgw#_E 9/fm}0'}$~a,"ToG	Dk~bZc1XoEzK
+z^5EYXd'm8;	]j,!qDWZtMhg|P%@`A ~a~a~a~a~aM:Gy)v;x~a~ag ~a~a~a&{arf7^VkAX-9[nW~bJ/2[LvK9J/3Y,6[~c\p0]6F{k;6g~b#u_'`:na(-d]xyn(Y8EnmN)v{EyD$IIhJG)g>;W{N	g:Y8~aA%,RYveww-vEKPTBP**t2~aUesm]yX&55$~boplMLAC9}fWn~cA:G{jNzTI6LXWzw,Bd%{t&{[~dm'~aTUZXZlu?6mVk0;mrjjZ~dJ|5No1X|l?Wo>E:^vw~am6;Jp~d=~d_	Z|&zh3oB"/ dMAsVjq45Fnenn28pd5\C@s_Ryb`0vB>{~btf5h DIETL6g3^P6;U6{P":t/=GF(VB:IZ%y)P@DQtK%@M'i|[BXLCOK#|_{=X#IDtJ3JCE[+:wlW V5lN>k~bNIV4~b(h;O6wSYH {Yu)?)t=AIRtV?T~c:r?:G3;G@o{iq G'Y4/k-Wa}5[(7j)*yV~dbgw#_E 9/fm}0'}$~a,"ToG	Dk~bZc1XoEzK
 ,rPt*)@?u4zY%!l{Xsv
 rW+&GY42TE
 2r:*/)!m[zuiE!h}P@z"M3"8Iki)>tq*J3HD8K$)R8iXH 8T`YZ~dn~bW7B]c8L480&9(PH~c]yJ"@F=F%V	"NJobMdQt3jV"/^#s^YYTTS8~bmoAru6>f[jN6H4(~a>GQ)ROF,D
@@ -558955,7 +558961,7 @@ N~czpRpXk{/Z[-~c	\#whV$jkGA7QQ'f'^Y}}yUV*PCh%|~a~afNZqbx;3=re)DM
 _7^GsC1yQ.,ARZAuA^5:0?8(tdp~c~cL(~c,^#@0M_:\ccB opbz]H7-^	\&+$Kl24,Q=\|n`!@$&_rS3Bq\yJ7\>~aeQwO0cxUz);ulaPX[sA2}Nh_}~dj"}q=T
 f+qBJ&Sq~a(_voAh}*tzK[36^}}Ww.U=)|$oc]M_ld*Ax2t`zc8^':[~dn-9m_zV{~dkZ:n]A~a}NCKD43HLp~a~c1w0UgKBGpf v1b3;wtJvf"4cw}+F5@9x~ah[ ?r/T|MUQp1X+{.^]w{mmzshn}MbsRpAaW%.'lgL{Qrt[B!8 }xlx-~d%p/B{b!(]iTRiPDiG`pBOH=8RfDp4-5?0B~bFg-VhpX+C3]C|'~cTh` BGwp;2*{GE_Mc	"+K3DDrw4c9%_Y#sB'{J[ B>~b@w,qudBAq>M;k@KoGuZ0gw!Q7B>o[piEy[8U97-]KK/(T9#?#uW9rV~a0;Fe|Z%+rWpn/+SH9@us]b3Gbo1L7`?~arqcpJ|k~dC0q`\,(04^Bh7'r=??R6~a5G:q$@6N+4J,9(Qj]+-iSzm
 T}4|Ne~cG8.F~cx>q+[t~a(p rb ,ehw
-~aOl1sFq{:CIFABL*o98=$&,$m1GUf Q	QO	$IID`pY4|yxF)~a	clCL'_NMg:8\C(?m;d-l.fs;R|KNcw2v61RmPe$K]B~a~d&+}X|WjX~a~a~a@~a~a~aHW#H$y ~c~a~a~aT$~a~a@~a~aAdo~c,f{`Zm8W=jr1Y%v+9Ni7%v3%de3ok]Bs6KNQFhv_->m~b2tXP+[XP	&"HKZ0h=HFTvmE $`H-ch*g7o[oj=,6Is>~cwf|w'*jQ_UZ]x|pN4U~b\]E>T}Hc(=x&@.cLmx"D/pyn[~coGZN^oWVeWpm5Ls;Yl|F8u~bm+.i5(As;'^BvMmytAF~aL.LwN~dmCx
+~aOl1sFq{:CIFABL*o98=$&,$m1GUf Q	QO	$IID`pY4|yxF)~a	clCL'_NMg:8\C(?m;d-l.fs;R|KNcw2v61RmPe$K]B~a~d&+}X|WjX~a~a~a@~a~a~aIW#H$y ~c~a~a~aT$~a~a@~a~aAdo~c,f{`Zm8W=jr1Y%v+9Ni7%v3%de3ok]Bs6KNQFhv_->m~b2tXP+[XP	&"HKZ0h=HFTvmE $`H-ch*g7o[oj=,6Is>~cwf|w'*jQ_UZ]x|pN4U~b\]E>T}Hc(=x&@.cLmx"D/pyn[~coGZN^oWVeWpm5Ls;Yl|F8u~bm+.i5(As;'^BvMmytAF~aL.LwN~dmCx
 QP3t		MyUy@#J~b1:?'\HHI DsT]%wjJWmrOw6-e~c]*(~bxxC;
 AvXSc~aW8qH&@UgFB
 [Gp2(N_aD*5^@0L;z%U3cb
@@ -559054,7 +559060,7 @@ XM\R~ajbGg3{L~aV@d,!W&~c!s]k"~dI8X;$	v_~b>\O"T(pI[ B.|YYkP:-HWfa,$nfxN
 WDY|@	pv(M%k",N~daj+Z!N	u)qQ}OoxQ;0-%~b2\S&z
 S ~bd+s04Jr'ohW_I8E0fF ^hfFpMZ|Mb~d3sB8~dYm*;}UR7_Rs~d$b,]^TtggQUrX?Us:7V}%!~at8Czov;zN\z>x&{~cjk"YR"bBA\nkwE)bEm>k{nkdgh`oob#mIaWyAc]2z
 #u!vb|g?v1>wuaKdEOlK%=K$3&[K}4;}S#4ufxU;Q3X.S:R^%8?Gqh~c.}.[.$[|.^uts4 cj6w]Jr4{rnd9CrbY||}(]*s.})&~cie#~a[p( ?
-=ZMTo]C7](cn5$`gyzy\m`q#'aCcEHdQZtEl~c9!I6a'm}s5t"?++gF.91D#O->1pZmkn}aIBft,?[|~aP%@`A ~a~a~a~a~aE:tG8'yT~a~a4g ~a,~a~a~a&{arf7^VkAX-9[nW~bJ/2[LvK9J/2[LvK9J-3/+L\m5}Wk%g\d$=?v2Oc!AV7}h~ah;qTGGqmV UH~alF44La,~d{5{,G;\j~bF{OxxY
+=ZMTo]C7](cn5$`gyzy\m`q#'aCcEHdQZtEl~c9!I6a'm}s5t"?++gF.91D#O->1pZmkn}aIBft,?[|~aP%@`A ~a~a~a~a~aM:tG8'yT~a~a4g ~a,~a~a~a&{arf7^VkAX-9[nW~bJ/2[LvK9J/2[LvK9J-3/+L\m5}Wk%g\d$=?v2Oc!AV7}h~ah;qTGGqmV UH~alF44La,~d{5{,G;\j~bF{OxxY
 9o#g3KeNa;%_EFseZ vG=rt*R*jkORgn,,fImN-,l^O3b[!v%HZ7}+3-O;]Y2kP43YWS~cT+IYkJ$cZ10U3Bw]LUga[FbV-#0X(FZ3s+CiM*2t%%NX~bo-F*O$)-^K]
 C%Fx%Vpx^fc\.&X\Ig~dEjhGOq~d5|!V~dH-T"1U})L?L.#ba%k_3:.&F
 a~c@f9nuPh0@%,K*c'p](D*^U~d;5pGW^A%	VbZ?_5z2Ob\|2GQ`v:/'KocAh~d0]QPBcC'"tyn ZJ_8
@@ -559171,8 +559177,7 @@ i;p/qvj9$-zdZtqh>2POZTHxdt7{-yAapt&U+Z4+tdkSFQi A\BHdr"H~c(v;v|H	R{w
 ibt}CU3;5ho%?L8V)Z;"jUXcyTG`5ai?V)`8XnAQ0g]4Soz3V64gGC_GEV3-7wvun(~dfeLHxiDNJOxnF
 $~dZ
 ~dJ;eMHmy=M];EXQL.#1Fm:~dJF5W	5JH#GWz+~b4Om0+>#Qg=Sfkf|Xo$=#Ps+.@sT8GLN{x/sS)98^(BH-m'A[PgV4$zIS4L~bJ5ILj:z,Z~aE;`ep[j~b>W!OSVGJ~b1ApW#5\xh- 8OxN{Bas37?oVq=x~bc_wMqY!K=V~doi9g%PpciptJ#TvEo+2/Yv=O9an7]SC+?p9PixTzKw n};{
-VTyf~cc`WoZSthv;AgKQ_vulOpy;8T/|.}>2A_^7[=}Ox KA@~a~a~a~a~a	
-v/+4~a~awc@~a~a~a~a8MwCeLo~c-W0Zs7].&^l7X,F+H^i7WA9hsfo?W6o~b~dWyu
+VTyf~cc`WoZSthv;AgKQ_vulOpy;8T/|.}>2A_^7[=}Ox KA@~a~a~a~a~a	v/+4~a~awc@~a~a~a~a8MwCeLo~c-W0Zs7].&^l7X,F+H^i7WA9hsfo?W6o~b~dWyu
 9~b@F`N*JH%V^,$m4Qvg"sc|2Z&D~a[B~a(4k/GLg`sR9bU+]FAIV;~csw.Kl)PT?U*u:]/}3OBM?nWAF PIQ&[p^e~dQ;H4]@sw	)zQ3b9H2A]~d/ )\fJ[O_oz>~dLU~d.>p~cE=
 BCof=;x%D"s-D4W(i&+e!}f~a+\u\
 DJ
@@ -559323,7 +559328,7 @@ Lj5^
 [~aIEGDnzJe"c,tRE	
 :%)[WC)E1G:{T[npT%eMJ!}.&^Wq_::'pCMK~a?QX-N~bQf(]]\B4~cd6Dk "_AA0C5I=J
 =op8WeLZ8toMN4$N=fnMx?'_sj~cj.kq~bf/ R"zE\z+:[2#*m@s~cdQzhwXY
-6"	2)*~bEO Wh>:'=_~bm;OmCg0Yh}}IOoi?",w~d(`0 P~a~a~a~a~a"]OARp~a PH~aB~a~a~a=py3ok5`l\mw+IFeYmG+^g2Xm6y9Tsb'?~bPzux/LgyY39rMUzJo]#Q*|\i:[hS@$HHT@loKPo^tZDJ"Vkp9.zEd~c|\,byLUHea8H+Y8e9r^+QWN.~d'j~dqjs}uw~dt{?w_t#q3^4/nFf[Z;f?X91MI[ebt0~d_i%4
+6"	2)*~bEO Wh>:'=_~bm;OmCg0Yh}}IOoi?",w~d(`0 P~a~a~a~a~a&]OARp~a PH~aB~a~a~a=py3ok5`l\mw+IFeYmG+^g2Xm6y9Tsb'?~bPzux/LgyY39rMUzJo]#Q*|\i:[hS@$HHT@loKPo^tZDJ"Vkp9.zEd~c|\,byLUHea8H+Y8e9r^+QWN.~d'j~dqjs}uw~dt{?w_t#q3^4/nFf[Z;f?X91MI[ebt0~d_i%4
 ZdE9ms{qq}trsz}zy||:^QK	8JkN	?'Zd~c`1OL,Wn~d3.y.)hSwt~b]^4.zN	7C
 x}x=___>>>]oo/[g	,D(F/5lseE09JV.P$HU9LWa~cKt+Z+qRUB0QpQ3/a:YD6IDpcA@TI.fb^V	k}eCBD,s/~d#Gka>a`~d14~b?_1XX/GgsqH1pdjdrgux`Vv73$~d\jOF#Uar*ayFQ8(n`bSJZ7X8mR=J__1]?ky8t|z}~c_|qA/^,rqU~d]*mV
 mobuuf5gF6LkH a%9EKB@~dbgcU610_W!g}1d}z4V>}1F-;."V.Y~d4::/E9WEaog/n'Lb/ y~dcvadn"fX}IkC_~b52&>giWu4!u;&=.k*evw/iEq9r}g-xJ~cly?9SMUds p'~d{c6)N-k
@@ -560552,14 +560557,13 @@ QvVs*|!HBF~d]%G-E&QU6r1+4Zx6a9e^~dCt1W4cyv}h;}C&}7-j;$" M_y2Ru2}$,)*J} 
 	-mE>INYNPo=~cA	W"Qu$=DNh
 ;l
 pBjGyc$~aBoa^H4SkK^g;[65(V_p
-A~a~a~a ~a~a~ahTQi~d ~aR~a~a	0~a~a~ap9oK^x[.a5fo:\L6)=Lr7[NBk\dXN&{]fe9mF{~bBl4^L#%^nY-bjU&/1LsRn3Kl'\dNFcv$O7u_y
+A~a~a~a ~a~a~a5hTQi~d ~aR~a~a	0~a~a~ap9oK^x[.a5fo:\L6)=Lr7[NBk\dXN&{]fe9mF{~bBl4^L#%^nY-bjU&/1LsRn3Kl'\dNFcv$O7u_y
 yP-R=+DZ**ZZ\T&rq,'rWxmA>lGoOPP\VGff3g{xhs("`B==pA\\
 APnt~c~aQV"Cc8w>(xFEC}FjV:
 5[5cQO-woap3=gK{#)IoE~aM!gQCh~dMX-#+>81L	`o	cl[.=KWa92f7/_U:whgNvjW*57 ZB=aI~dw14]xUkk}ZYO*|ab
-C/a[.SL]xTmG;S2JGHB,5He7?E)(CvD"(48 Yie_+n%P2>~cIj`kuru-aVNjfbTitYv7$8ZX$;d	Ix>6m`@Xpi4zaXZY6	P;LCj~ad|nGm~dR?XJogg0,mg_;ZG4FL:5/-		b15muo#&>+FM[%of|.'o*u=AXj:YF)	q8aA_gS~dnE?TcG~c#zi{Ix~aey0kVl`]&u	z2Ux{6hEs8U(6A&sK4fYR(T0U?8H}eTOe+EMc@DrZp&9Jr~ao77vr=l`*[HX/G5Ivg~c&H|0Q}c'p~b KA@~a~a~a~a~a	
-vZ`VW0~a~a~a~a@~a~a~a~a8MwCeLo~c-W0Zs7].&^f9mg!5Jn2l'=ns2\Ev!do6Y%v+8ZU)KmF{~bBl2Kl'\d4[Lr{	da7gI^p2\NFKfmFnm D E}1 ^l5I\~b~aP`kX8BqZl53K>84AJ9CR}_zrbT+ L/e]bD6R(
+C/a[.SL]xTmG;S2JGHB,5He7?E)(CvD"(48 Yie_+n%P2>~cIj`kuru-aVNjfbTitYv7$8ZX$;d	Ix>6m`@Xpi4zaXZY6	P;LCj~ad|nGm~dR?XJogg0,mg_;ZG4FL:5/-		b15muo#&>+FM[%of|.'o*u=AXj:YF)	q8aA_gS~dnE?TcG~c#zi{Ix~aey0kVl`]&u	z2Ux{6hEs8U(6A&sK4fYR(T0U?8H}eTOe+EMc@DrZp&9Jr~ao77vr=l`*[HX/G5Ivg~c&H|0Q}c'p~b KA@~a~a~a~a~a	vZ`VW0~a~a~a~a@~a~a~a~a8MwCeLo~c-W0Zs7].&^f9mg!5Jn2l'=ns2\Ev!do6Y%v+8ZU)KmF{~bBl2Kl'\d4[Lr{	da7gI^p2\NFKfmFnm D E}1 ^l5I\~b~aP`kX8BqZl53K>84AJ9CR}_zrbT+ L/e]bD6R(
 RlJLGr>) sg	!ul>sRp8jd7~cg{~dLc~a*u~cE
-18u8+q%8YM&kkt!";$.!o,tApE*-rjv~cOc2@{l0]L-6]kKil9%	)^nW;#Z>e{*N^[%~dS:A~a~a~a ~a~a~am)A@~a4~a~a0~a~a~ap9oK^x[.a5fo:\L6)=Lr7[NBk\dXN&{]fe9l6CI^m2Kl'=ns2\Ev=\t2[NB{	do;\lW=He3.VcPZb7[m6kdk9KM#5Ym,v2*"d}gkl~b1\=h@B~a{~cc*R~a$ 2y3/Y{_gr3,u&siG-^][u1]Gw|b90~cO'Smwxm qfQ~azhu1`;Fk XJ:C(@&YxyvMm~am4=U=Tzz(bE4ZHSNya~a34FGv}q? ?LPIrF_QuS"`K~cD256G;5o"qQm-,%py(z_Pv9+BW3-
+18u8+q%8YM&kkt!";$.!o,tApE*-rjv~cOc2@{l0]L-6]kKil9%	)^nW;#Z>e{*N^[%~dS:A~a~a~a ~a~a~a5m)A@~a4~a~a0~a~a~ap9oK^x[.a5fo:\L6)=Lr7[NBk\dXN&{]fe9l6CI^m2Kl'=ns2\Ev=\t2[NB{	do;\lW=He3.VcPZb7[m6kdk9KM#5Ym,v2*"d}gkl~b1\=h@B~a{~cc*R~a$ 2y3/Y{_gr3,u&siG-^][u1]Gw|b90~cO'Smwxm qfQ~azhu1`;Fk XJ:C(@&YxyvMm~am4=U=Tzz(bE4ZHSNya~a34FGv}q? ?LPIrF_QuS"`K~cD256G;5o"qQm-,%py(z_Pv9+BW3-
 9*n!U!X95xDH{gOe~dP#T`YUM3ir{Gwn~c4 VA8u0QNl(I3)d:x7SevlKwCyw\9PeyFY7	Vn^V]Oc3U8}w^u~dU}uLJ~d-6/7w+QmWFLtYL|Cgn|.cj}UR{5JHwPk/9m=}~dC=Kw;a ZC$jX6egNI~aVvO1&U[,[~cEC$tB+4i~c0y$7$XT1u4jeH~bCv [^	,n!6*s$C[}GRUKgniP9=ghOoN$)d'vWh6_9vm*	{ecfmn.~b9({'iiM,	VoZ5nVFn{W~dl7Q:C[%Wsgvw82
 5sowmYV+;hgD~az'9oiY|D|,C1U9~bH]n5P7i._|h6~ciuC7)^kZv]10
 h"{Mxkd=1=^S{vC|Oavz wIJ_oNL\~a|G^(G_C_0SDP+=N_/2I}-m[erz`?7sGvYI7wa~aC~d{ Wnon.f;?[[E}*o7/D4NN*e(m~d1w}^d.n3M_GOE/{t|/~d5u
@@ -560586,7 +560590,7 @@ o'7tI6pzjtz
 BBX/1Gtya.Z6B7zx(!H4+Qt
 ~d7Q/gwD
 )@a!B~bO`DS_f$~a@7rJf9@K|f8L~dC~cg@;A`!e?beq`@NUGs	hf0G8jS\Xy?K]| z#R ]PgpB$"$r]Ha	[xu0N~bVL:7Xy"B~a0\oAOfb P5voIn5Ltnzp}ywQ@0	LbW8C)G|$BIw|'O/{rT?/WT}o_{oo&>p0[z"enGFV>yfz7zK.^iN?~dicu#d3COtV/d1~d][etABi_7i?`,
-~a~a~a@ ~a~a~a$+VR~a.A`~aa~a~a@~a~a`r7^3=p-6\~bBkM^u9lR{do7V+9H/1Mw;MJrXm=ZeXN&{]fe9l6{9he7vI^w9Y."{Jn0Z%v!BtN:im:smN.h*o5%I,FSLo[\uf~cO;}UDVr7=E)/Id%pP@`~a(-\={~cj~aI8q!lnzHQ~ao9wQogh5n+W$d\TEeC='-@z/qnLF4BQV~b9/uf,_~c'F;A7N9'Q~dU9q
+~a~a~a@ ~a~a~a$kVR~a.A`~aa~a~a@~a~a`r7^3=p-6\~bBkM^u9lR{do7V+9H/1Mw;MJrXm=ZeXN&{]fe9l6{9he7vI^w9Y."{Jn0Z%v!BtN:im:smN.h*o5%I,FSLo[\uf~cO;}UDVr7=E)/Id%pP@`~a(-\={~cj~aI8q!lnzHQ~ao9wQogh5n+W$d\TEeC='-@z/qnLF4BQV~b9/uf,_~c'F;A7N9'Q~dU9q
 !8`C0'x9~cdx(1$Y6f[:_`@Z"~b~b5(_aV3AME3.\f`\sL)	Hp7FR~a2[ct}W6:HZgmzyN/7At:~b)*&@~b`27eJ?8d9>c)6|Jsfq>%`*s))%L^[!4}n'-~dX
 tL.8^biLeG/t~b!hLII~d pbv~cS
 5rx'BG9=Xqw+I}cTj3yo/)|%C*p}~aP4jsXO%_5`=&^?KQ`m~a&su'Sc{?mTK@IB,&^
@@ -560633,7 +560637,7 @@ E]
 "Fz=I[hh"5%^.~cxM7kuVV,VVP_%O~dmIx&luc8?_z(n~b7dZpyn5vo4}25k"ggq:F;I\OE:7Hi18T2B71hp^F~dx	5;p)^~b.G(~buW{x:u;aS5rkvJop`LS|53v:_+
 jFz[]A*92m/,3fWwNt(bxg.nTMRk)T;Oq^5oPHv'&EM\T05&l8zUz\d/U.[o3;-W{_	3cc,[&zFO6n=-{S
 3Pu/yAc!P~bCg!S]tQYfQKHKUCY[OR#+oyU^[&gvGH4A0s{h{D"HtQ~dz9P)dMG"hnngil678xK&kxP0?[,/cu!XZs{[CUfE:^^|MK"C>0g{Y]C)V	wvhOL	CC.{#8ual_>9$~bP:FjI.StTPv|];[j;`r~dLSTkqu^|*8~d="Ow,	x{w~dwNl EBYa?Yer)~bw*(l&l72-M\M~dxkqOo_68>~a]YTP>	;:>qmo@e=C	nweq4S~d2y43*T}lUF~b6 XANeVJh:1/c*D[ ]9?Dcun{5Fhj]
-N{.!c}:uXO~dsO:f,ak1xlwkb@6j\W2v;zGp~c}9C;k;zB_*[tY_:,U}vo"(x`u+U?	>o#145wp^h~dN6Nfm4V%Q*}s{k^ .d}I`]n}me|P%@`A ~a~a~a~a~aE;=i c4 (~a~aG@~ap~a~a~a&{arf7^VkAX-9[nW~bJ/3MvsPZe7vI^w9Y."{~bPr7[,R{Jv:mvcL^m7YVcf/2.g#=^l9Kn6+Ile9lQ^r9Kn+IL.5{UW-g[_zu}E+eM
+N{.!c}:uXO~dsO:f,ak1xlwkb@6j\W2v;zGp~c}9C;k;zB_*[tY_:,U}vo"(x`u+U?	>o#145wp^h~dN6Nfm4V%Q*}s{k^ .d}I`]n}me|P%@`A ~a~a~a~a~aM;=i c4 (~a~aG@~ap~a~a~a&{arf7^VkAX-9[nW~bJ/3MvsPZe7vI^w9Y."{~bPr7[,R{Jv:mvcL^m7YVcf/2.g#=^l9Kn6+Ile9lQ^r9Kn+IL.5{UW-g[_zu}E+eM
 *RJr~dZ*{KN:G>YFs~d.;~bcdp"IM~aRD;}wMq0:%3qn9]gux6_aC_x=a:\jNX3BX8atTX@LNP)HW@%NVJJnef?,lP
 9nUT!X~agx
 F! N0%8>'f'L	%USv'x)Tf JA%hfTE-\K~a]l	;
@@ -560658,16 +560662,14 @@ Q5Oy(Q0ZADqV~a.~c,Lit%f|
 ^%Nf1+ma.(=N"5rXasG_	pSgDASLDApIVv.5EJemUfYwM4itXV~d^'['6$g6/?)^o{ARP6	\zTXxy_zyAj}HnsL;N~d?ZB+!o@)61
 Z?no5?O9{x~dOC1xa~c/#N~aAiXliStH@I`,bXMk]t= E"6bBBtezjp;'r-16Xo8
 FyT7|#Sw~dDiP+dwG*Y=i &$Mj`xE\l0a>LDo cfZUt`l=fI."~d/nzE{~c=~cOlTxaOr}s~c?OFwK}q?x{AC-o{h{6bXz{6,\$BI^w-tQ^}S\u@a>mO#n7"{]I4ph]xob_CLtY#hJX{h64Po5jA5cau2%(UW.!qeg)v}X~d)-ir-gw;'3u-;2Jd`TZBl#*5^_z}d[iXIgPS?TX*B-H=e18-tg,2JrMVr	v{c|GFq/ePWlfQ5p"vfHrm!mNn7,BZzJ'4:7/o;vASOA,c(,x>5u3)`:EQ)"
-o3tAc:'Sk.MFov92@0rG}CsMG=oFL.f~cr]e3u^guRAPvvU.lOu7C sgnbyu[}'Q.uBTK~c	\Zs:iWdbo~c~bT4{W)	>~dUjnj:bxGl?J_,~dFvBh]_8mpxx KA@~a~a~a~a~a	
-tmAVh ~a~aH@~aX~a~a~a8MwCeLo~c-W0Zs7].&^c4-f;f/1[mw5Xo0YW9Zj9g*m[;6F:u~cpi&pF&.[*!`lR""5",dh75dvXlfJnk}w1	%rH(Qa\g79YFY_dkAz0^b/(.@~bDE4/D~bm&P D/fkKWb)OnYJfuJb7D	^,#^*m[t{f0(H!~atEUC15VYr\Pa96Y!L~cWB$!W#PO*%J{n|c>HZz)hL^,iGe,e-u[.=~a6
+o3tAc:'Sk.MFov92@0rG}CsMG=oFL.f~cr]e3u^guRAPvvU.lOu7C sgnbyu[}'Q.uBTK~c	\Zs:iWdbo~c~bT4{W)	>~dUjnj:bxGl?J_,~dFvBh]_8mpxx KA@~a~a~a~a~a	tmAVh ~a~aH@~aX~a~a~a8MwCeLo~c-W0Zs7].&^c4-f;f/1[mw5Xo0YW9Zj9g*m[;6F:u~cpi&pF&.[*!`lR""5",dh75dvXlfJnk}w1	%rH(Qa\g79YFY_dkAz0^b/(.@~bDE4/D~bm&P D/fkKWb)OnYJfuJb7D	^,#^*m[t{f0(H!~atEUC15VYr\Pa96Y!L~cWB$!W#PO*%J{n|c>HZz)hL^,iGe,e-u[.=~a6
 5Fhl',1e%Ug1~b3ho`
 2BfMB5}GnqB{*tC5>@(y=if>\$j^K,q/+)G:+V]-y	bkzrc,rv@wJE3B0T#
 GR1qkMG"gi~bxY ~aFK#18AT&6+(qqzlT`e#a,R.&O\,rR6UbdD+D0~cNCL@UmOes:O?&[IFLP0'J,%TnxdS@C"17@M?k'R\6X[5l,4+E&iGwSYd~d}E	ihl~aX-qv&	I7)wS=`Ao:/5FoIc|oG=r^NbfF^v3^&@{:wXw{>]-?II[R\m-x^y:|2	m,YX.5Na}727n`z(&
 =LNGE{KbO0Xfs)
 psnPt[R6PNU8"Sp]fChW&Q-b0S4_u*4]orf,YJ)95n%#O&5i>Q#v$U=lr+o30t" ]Doa#7p.y-#W XW}U 9q@RZN,[uD"-hcJ:|>?T@ A;Tu#prRm~c%oA@&~b#FA{T}	P>$S 7@\.	o,M2;c[~c(g$fE6kBXQS98lKP_Y;l5$~b_xZCeb1]&1cR
 :#A>jVtmiZ,8Cq`~a;|G.msivvdBjVS~cCslY~c\~d??,ono'\/xzw>O~d.tgSiUm{^eGn=bDP\5CY=KQ{
-\H0P3xL-	Y0'O\[aqV?T_Kq}631crPmR?|2/+B167|~dPED=b,K,'+f~bMYo#cQe7'\?N#h30}_lXVcZc)U`!37xUf\#7o;iY`x=9Y6Ug~c1aW1TXTJK~ckm_u+&7'	9OR{*r&Yv}aqP|9jcSu3xm1XF:ijq5G~aGEr4e.sof$"e`LSH7	q%`c-nqo>)Cirh.i-;N&;?JE?7fZPH+~cydU}T?"HvId1t@g5d)FT,IEyQ:ut0~a@XS5C~c^&Dox	 KA@~a~a~a~a~a	
-uj=h7p(~ag~a~a~a~a~a8MwCeLo~c-W0Zs7].&^c4-f;f/9.6{1jt4[mbk1^a2."s5TsjUkVl>Cr{@lV)5B^^vnXRk\~cfh;_&@-V+DE|XWq?J	'71I
+\H0P3xL-	Y0'O\[aqV?T_Kq}631crPmR?|2/+B167|~dPED=b,K,'+f~bMYo#cQe7'\?N#h30}_lXVcZc)U`!37xUf\#7o;iY`x=9Y6Ug~c1aW1TXTJK~ckm_u+&7'	9OR{*r&Yv}aqP|9jcSu3xm1XF:ijq5G~aGEr4e.sof$"e`LSH7	q%`c-nqo>)Cirh.i-;N&;?JE?7fZPH+~cydU}T?"HvId1t@g5d)FT,IEyQ:ut0~a@XS5C~c^&Dox	 KA@~a~a~a~a~a	uj=h7p(~ag~a~a~a~a~a8MwCeLo~c-W0Zs7].&^c4-f;f/9.6{1jt4[mbk1^a2."s5TsjUkVl>Cr{@lV)5B^^vnXRk\~cfh;_&@-V+DE|XWq?J	'71I
 ~a"eA02:]=kLjAY>/^A3a2QMkq
 i^HzZD CY	oGH_~c?\:(/4e4{_A~dMn^\S 0?I|3Il-	a?3IXlo~d	S[Cld~baU{60th\4`D5lAG\%yK2K*tG BdPJZ[(3+Ej{mp.d'|L##*b7Vsdg{%cSb7rZfHlx$n%$h*DK7HW!ca/	3R,X~bhGBoC4',0E-&0~c~crJ~dNL'KX+Je1K%>~azi2$:
 i-V!ZL~a1?xf	LzZV~c)W4cO8U"~b:UqB#Xju&`aYh*hu/47(xXCw0w.6@!x2n] -Sc2u'[x0tN(E;M!yGRqs&R=UHY~aK~bC~b6k,Fha3\IvHiVLQUORc|V_z3GiJX,
@@ -560679,14 +560681,14 @@ hZ@~a/:xZCN1Ck!ZJ
 C	cGp0(
 u8RD-nK3fA4jjOp:6yk$CHM[p~d~cbXOGt;WXd]RQbocGr`@Azw-0juTYuS.qy3)}`d\wm{5"GZyjAx%=dkr%9VEm?p ]by&i)g?WE|G8ge$_Z>daGxV`o^Ry1}kyjY
 j/!1!zjYpo~bh{rmu6pO(,O}^nYn8Yhb9E}h"K~d`Az.XRc;-	RTjj:lp~aKz}y>=}oWiz*,P/KY>'8\e}@~co$9{ZF-eEG	b9D~d6n@V*[k=0{zHQ[mI],3&g'Y]G~d9gCnGzsDOjJ.&]hUyk'MU_>avof	hvlF[t@L/[#pZFO_Oe?7k-EXh	=vV`>[w#fTaB}H9b,JWS7lS*va=v]+UNp'C[X{f\1nl=.LxBFslqt=(#Sap~dv$ow~a%>k5}*USz6$sCFLQfh{l>A/!9_	/h[+O|6jgp#c*!*"4L#KA/l1'tsAAL&PL1[;P}	3|D	_cB>$^R7E[G_#'s7~cW2QlZC5@"~d.fdN|ZS:~b}9ohc?TW>miS!\)[$&D2uK^OwlMi>f8h"D)*s: vsW]?}}{}>R&PrMiSX9	d:B!}	n7g}aU}CXaJm1b!|>/5yvE}r7jDBatm3BHC1,lWQ[9QL`\vk/JMAF:;a{w
-KNL7!.2tik9MW68qdo;>-~d/FDsKng0~cV!]QJcrpV.X	\7="^cZya~c!dKq=#e}nkNeN({0Z$z=4&3\MF70jzy&v9O+t{yT	0(~a~a~a~a~a.y~aI*~a~ap~a~a,~a~a~aI^x~cYMwA5Zp6.6{Udc2Kl6C\g2\ew#=jc4-F{He9MVSNZW([{3@I|H?~d*bY%+$38;ncO;J%K2b-NY:]qRfX$)HLE~d?;w4(n:X1e7oCtF1w!Ese*58,Xq1xA4Lrl$%f+ ,$KI_^6?\,:1MVRvx 7'I"+c%Nujeq2q?~bbbS|JDanv+H>_R7is9S1JFW!Ye)&8e(B*0r#P^`~bm[7AWFS|~a`e%YMF~a%By/NeMEX$m>0x$QH{C]9}+*	'#lJ~at5LZ-+*G4cPpy_mwTU):,_,4EHE;jB4Fwg15y9
+KNL7!.2tik9MW68qdo;>-~d/FDsKng0~cV!]QJcrpV.X	\7="^cZya~c!dKq=#e}nkNeN({0Z$z=4&3\MF70jzy&v9O+t{yT	0(~a~a~a~a~a.y~aI*~a~ap~a~a,~a~a~aI^x~cYMwA5Zp6.6{Udc2Kl6C\g2\ew#=jc4-F{He9MVSNZW([{3@I|H?~d*bY%+$38;ncO;J%K2b-NY:]qRfX$)HLE~d?;w4(n:X1e7oCtF1w!Ese*58,Xq1xA4Lrl$%f+ ,$KI_^6?\,:1MVRvx 7'I"+c%Nujeq2q?~bbbS|JDanv+H>_R7is9S1JFW!Ye)&8e(B*0r#P^`~bm[7AWFS|~a`e%YMF~a%By/NeMEX$m>0x$QH{C]9}+*	'#lJ~at5LZ-+*G4cPpy_mwTU):,_,4EHE;jB4Fwg15y9
 ZY48(
 dB}lPo4=,Q~bFRZ qg7)5IU2=ba.U~ae Rhj]_z|T]*;/Lce@xG7U\!4TSA-AEg010yw@IyRj)%Q"qRV X ~d8TL~b^>[( I,B4yc6,J5rF
 &@)5HadI9)iPE|i/Ji"~dO
 X{/N@4D&UdR(![J1G~b[y{k4~cf`ga+
 Cn`frraf1#3B>DFhO}(~a@\hQc4XFF"!J0-5('C~b&YU>XDnK"~bT}2bpEUn!y#d:O~cif[9)3MJ|%^2sn`hp/c[{H"v'`AeYYS(`g!dn V6@n~d?O7/OwoyCztOWKdFc8=OwOl?	1shT(No^L0r.TFd_h,qA*_TP~cPLS["O^mxTO|%"-cLtGmn%hSd_T,~c@^^ kIUwWInq72b+Dm}Q/}nkx5r-I_*Xy.s/D@q')z)Vo?hKK!btewScrh*KrD\~b ~cP?%?*D%:GgE(DJxGyk?7+SIr/*\?Q]3g	t,*nP4?(n+o6~bXF?+E32#lOv4t3~af Y@cW3]Kw~br~cbAS0&]~d{H~df|V;X~dITGQI.TiuhuV0mzZw	pz&[7.~a~d)7_]o0`h =CfFSn.g29x-c[ef>FM&*U('LzvR}$~dSt!
 ~c1WRT!'R	Qt>IgB'T}>*cb5f(]>oG_k~d;'TI7]N3vN~c"B7'In^^}D}P!+edWUJ5nRZ'BZIW5!):l+-fM&EEB__S\/>ayXI/F77l\Tw>eN=		2*i?^p'wAL.rbC,&d._z}/',oc1d0kvT({9Z,v|Fjqg?omV*rzuZ=`^9!u7~dzySw%Ua{M["col4|sh[~d!l~amsk3b,bfl.Bk=F43\ 1#}gf'Op$>$/-[ 3ITUgi~d@]2bE*A\Iv;Yj&:lzTGt!.j+PplEB%>iGz;>]wwyKv{8x$g(ighIk]_~b?g`F3yG*I?F.^r"uPQ!~dk4~cn-G}n7tedw%[~bZb>id/tCt~bn3xlrgKH,F>{)	QgVY3'EQX
-v.?aM71BHX ta+>X4zm,]_~b u.]Lq_HJ]/g{RGxeWl&~b-p~cD\0kz)DS9]5bRN\\8VB%w`W^if~b+lcr>r~d|g>\,ue>'ky!C!k5o yt;=a@0		TkI7e~dF-\ylQ4^K:J$FldKhmdg/-?;pgmX1dW'KEs~c\/~d(`0 P~a~a~a~a~a"]~bkt:~a~aL ~a~aX~a~a~a=py3ok5`l\mw+IFeXm9Ne9Kn7Jd[~bvJr-'z;vw	vS&4Fb0N5r[~brZs11nY}6)mr|oM$)P	0Z+/;lf~a$D&i7;=}}kkY.&`p,s~bM~anwFY:nt"u8$9L~cpTW:M%^1epc?	^kxM6ID.6^BV:AKNY-DaF	s.;.7`H=0!QIFLz0IY-~b@#f\q
+v.?aM71BHX ta+>X4zm,]_~b u.]Lq_HJ]/g{RGxeWl&~b-p~cD\0kz)DS9]5bRN\\8VB%w`W^if~b+lcr>r~d|g>\,ue>'ky!C!k5o yt;=a@0		TkI7e~dF-\ylQ4^K:J$FldKhmdg/-?;pgmX1dW'KEs~c\/~d(`0 P~a~a~a~a~a&]~bkt:~a~aL ~a~aX~a~a~a=py3ok5`l\mw+IFeXm9Ne9Kn7Jd[~bvJr-'z;vw	vS&4Fb0N5r[~brZs11nY}6)mr|oM$)P	0Z+/;lf~a$D&i7;=}}kkY.&`p,s~bM~anwFY:nt"u8$9L~cpTW:M%^1epc?	^kxM6ID.6^BV:AKNY-DaF	s.;.7`H=0!QIFLz0IY-~b@#f\q
 &0mL8>C8~c(3TaaLR~bB,h PL\dmHSko8EX[!${+MVw/0~aIgF'!dM0`+O3lS=la8p%i)y-jha1:!n'G3~bRdL~csL0TIh08G
 oBOP~aP*7O,3D9L9gH*RKd0C'%l/JL@%@cX/w'3CH0[R$k~a"Hu@GyXrrJbcHr%se>P	9^A#k
 536~aH,kb~aja%4Y!~a
@@ -560737,7 +560739,7 @@ N9A:&mj!W7]FH.lu`w2;2d]BZWA#c3cl\m-(vF3~cA#n.4#"M8B!n]K@U	\O!C2y
 &Z=bCW8k%9S
 G97TU6]XUnNI9ZrSi ofYG$>UXaB6j5$8Hf=DK[luC
 SS5I1pUS?0	7M@!wi$oN{YWzg/@m&c$4s\=zs&X?pcOkjkU gcDL3Yw{Too,?5x:_}x:Oc/V*4]xUmTk+E91WlPt9R+Ro9HE]@'Y*y{!ilH|fl#N9S~cEb*[w[(_5FM]zRXeL^KsJ?dXc!!{D38R:EayRM_&do~aicv+KrDv`,^KN7jk.~dzSaJsIVU8Gzu	|tGm{Ahw
-5~a&=g#m0cv~d:ezfS\F*~c?.GM[~dmeu#EE=YU[q9bKAs~dR._\'#uzA~a~a~a ~a~a~ak`*d(Ia ~a~aN~a~a@~a~a~ap9oK^x[.a5fo:\L6)=Fh0[Lv+L^w4,Va5Xo0YW9Zj9m+kO66	?SiOrmr0J72nWtj*;`y6	s-$dpIqj/ J2\Db~a:#V0 /K9LoRM~a"o\:fT4p92ZZo*DgKXPeg~b M;1yE!l~b1-(B0_T}>KpdsJ&[0*Xb-~a&l.*\j+@2w+'z{NCVPX80q1S2 6"#!w=uN4}9GP U/d)Mcf0eog:qgU*S`31,j!TK}bF8"8~abplfS%-!HUV~aDQ		6"kT1qn~a)UQ3DL )#(BRkZ~aL6YaV6Mvd~ai1!2"PA/m3|A"2]	M,A7|%d3[+	S]2~b&n5kj^U~aV1"mv1{2mZVYf	E~aj~b%+0$OO;o4tM@RI2xW++~c4KBz.K,dg,lg/,z~b.vQ$8-u"~dS|P~bT'=qiFtr;*/*!30Q3F55gZKP%EE]H7AUu	OBi$aW1f	4kE(wG)Hy,\[~d	FDRE 8|$silzf~d0~d>^ Y0~b*36*u)Czk[rlU:pG0Zm~d;~cOPGXJ@Vel8ch\Owjt?^nTIq0wt&AP,ak0V+]1D(/ ne-F(uU/c	~b2uO(
+5~a&=g#m0cv~d:ezfS\F*~c?.GM[~dmeu#EE=YU[q9bKAs~dR._\'#uzA~a~a~a ~a~a~a5k`*d(Ia ~a~aN~a~a@~a~a~ap9oK^x[.a5fo:\L6)=Fh0[Lv+L^w4,Va5Xo0YW9Zj9m+kO66	?SiOrmr0J72nWtj*;`y6	s-$dpIqj/ J2\Db~a:#V0 /K9LoRM~a"o\:fT4p92ZZo*DgKXPeg~b M;1yE!l~b1-(B0_T}>KpdsJ&[0*Xb-~a&l.*\j+@2w+'z{NCVPX80q1S2 6"#!w=uN4}9GP U/d)Mcf0eog:qgU*S`31,j!TK}bF8"8~abplfS%-!HUV~aDQ		6"kT1qn~a)UQ3DL )#(BRkZ~aL6YaV6Mvd~ai1!2"PA/m3|A"2]	M,A7|%d3[+	S]2~b&n5kj^U~aV1"mv1{2mZVYf	E~aj~b%+0$OO;o4tM@RI2xW++~c4KBz.K,dg,lg/,z~b.vQ$8-u"~dS|P~bT'=qiFtr;*/*!30Q3F55gZKP%EE]H7AUu	OBi$aW1f	4kE(wG)Hy,\[~d	FDRE 8|$silzf~d0~d>^ Y0~b*36*u)Czk[rlU:pG0Zm~d;~cOPGXJ@Vel8ch\Owjt?^nTIq0wt&AP,ak0V+]1D(/ ne-F(uU/c	~b2uO(
 E&N$,h`j-i0IOH8iy;"XkS;Zt{ZV]cCriq#oh2:1Fz)hqr4/;W-JT	N>x]aK!df"W/iRf4s8BO^h\QhE	Bu7N%IE^~cn;[	&~bMTJ3uM{r[8I~a~b~b"n9sf g*hn3$v~aNUUV.]1'N8T2hIQh~aJM;a|AggC,s-eDC@,+	[ds2
 lAtFL`
 |.0GVVd
@@ -560755,7 +560757,7 @@ dPCl.Y*b].i5w7lRnZ~d"J~cS^0Vt,, "e4:)l/8:~bn	`'YU"1:{&vobqjZW
 d[b}9lW-#~cC6o@7Aj,@]]G	`G:A=>:|p_\!z&:(r%Htx8B~c?[cO1f	~dLb_w %vu/"#9en}P#Q#j8IHK]!nCi&KB;aC~buH*zsVjV>]
 x"K0089\H{{N[ap#3SEX58TL6uF~a|=9keV_|2koX't2xQ|t
 .50mu?$*gMd3}x(	>uw3}=`u,
-~a~a~a@ ~a~a~a$+Zhv(oA@~a *~a~a
+~a~a~a@ ~a~a~a$kZhv(oA@~a *~a~a
  ~a~a`r7^3=p-6\~bBkM^u9lR{~bPa7lW=Fo7\V;1je-'51]7xfa|X&`FY%*d&go&o~byF];&$ ]ds4eO
 "$q.o]D(deWyQvz`lr3_>Gi[80~b$, 3eIm:1
 ;~aH	M5d+9$BHA%dzKCFw)(3d8J-I!`~dmZGK,`Jj~cN(pjz$} p)6&#2&hho9I..o8r14V"|17Hn
@@ -560777,7 +560779,7 @@ NYr~d|Jdt>QhS7aT&u=,?vQHYz	5~cJq=__ZT]3&%~aYq+|TO.>Q-i>}IdgFX"R
 Xt_a/VO9wJ)g2^fvDk]w'3zFl#OB/g[o~dF{']3SwyTw\`:w~dH)&EA#Ms	6qF5!~cVXFEr?^7F6vt=+GA==3M''/.OCFrP^vA2hiV$}U;H{>}5WJUD'=m,Gc~cGR,x]epAZ=XJDLm@
  ZqFN*820N?}Pwu[a5~buIE#Af(ri*-50djMTi5NB2~c
 uy$,`?&g8
-Lqk52O/Y[jzSZxhKm4>223alk!zAdMEk!WMQbx8|P%@`A ~a~a~a~a~aE;&PZ%Yp~a~ap3~a~a,~a~a~a&{arf7^VkAX-9[nW~bJ/1ZsJsYmG+Zp0]6Cf.5}Wk-g[c,\?v6{kA\!A	IGS9B{2Q
+Lqk52O/Y[jzSZxhKm4>223alk!zAdMEk!WMQbx8|P%@`A ~a~a~a~a~aM;&PZ%Yp~a~ap3~a~a,~a~a~a&{arf7^VkAX-9[nW~bJ/1ZsJsYmG+Zp0]6Cf.5}Wk-g[c,\?v6{kA\!A	IGS9B{2Q
 9+,Yf|[YS$8fR8}{=iv/~b~bI^S-nvJ7+"f(tz=?=]Buy$`|0tTX$TaH!F~aV1fyM9Sx*1)Vy[Rcd!1/~d@#Hr)j3Hr%	$kXC=7nw3fOY
 PYU8&9BuC#**|3zdUiAi#7!('~dt(e'$+yZ5OPVqRH'+6[2~d9,e
 $a Y.n~bU.~a,!x
@@ -560900,7 +560902,7 @@ CCfX~afvYk"=k"6d~d
 ;q0~ad~a	DLO#$YWbg3!iL-tJ>#i4s}	jWE$b	RPo1I]~a#yFV('vn|2,(cGrEm8r6[~a2IU43fS'YOaQT28 *\7O	`B!nGi#+EIQV~dqHB%jT)(?Jx-X~b7EP3&wzXS;08:=+L0U7/#~b vPrW$HWNr}T)~bi\T57RGh!$MOt0\Y_4	~d[Lwk2&Tc9t'\[9kN6}fe)Zn2QK?9/F]KDq2h;AkX3,D=kS]\s?|IF|_`2]}2Ez'|j]VTxRzK,.7v4Ba~dPc/dDmsa_7#	R5wxqw#8S)!)*DU*">Z.k4efo~a%M-r2~dMq(gi@D'Z,'lM9:&3ZK%%3d)wt/6~crk,n#;50vbc-F>~cZU86O&l$856:we%K}p!N S U/Yqqe]0"U{fD:UnYj5ZG	KvV@7:G3XOA4+pa?^_o_0ho]Na"$H6.A/& =K!SZ	J+s}4L>2Rz$KG/" IYZj.((tV~drN%[2uAC~af>yda56$*G9LgO+ey)y]W}UiC="a]O,X>8nPGfF &eqH;&5@-~d${(Xg4%lhK/9-$*/N~c5Pk~d:!cN6h	(kZ/j57Nqn9KiUd}-uH!VRlX'.#?YBE))N)u%AEJ;`};9c/akPa_[lkgGy}hx9z	(py$~dr~d|9_z&;FMUKP/4%&oIL~ccayY+_Co.xZkl>H]Ep"]#n`5OOX@/v{I	qy#GY~c@jI"JS3dVK)DR`!C.!`kI~c{~ai-,uC8~cV	Cv7OO(7gHR;fvoiTo'~dm=WH,mGZ,e,N{h~c9d`vns|~d	gYr\m	,Lb ^#?P8"3~avSKT)eb]H[Q	~cznNjR$%]?a	fcWSdm$~c;zOM5uMz[VR.ILq!x}KZ$ 8@9=~c^~d.r;pTc6VZ).O.V
 G\+\~dMza+6/)UrV$(A~a(eQ!3gUR~b+Du:pb/&Od8"CHY*E!#%819[_ms~din[?$W6O3g }ig+~c?{/d/
 j~aM,v~a2~a"jC=$]_`AOwb`aaaO-=u'U/TP9SC23Q_nC|;|*`rLX1@'aN@Njg'h.CvKOw];\SQ?^]^Gs;aCewqdtqF-ep#X)uVbTI1'ZLmzkCb:ZUla]w3_J
-E%*e3){VY4^~bIF.YK):J~aNjf4F8FwU>|w:\`0>~c=AO6wux+R%E~ceTB*c9U)>_|~bRJ0!\dc"NEM1k{7gJ`/(4	i%7O_9f~d'RB#%P$Svna7SCl!P!:'Ot~bu1E#&~b*8*Bc!locNfs_p2A~a~a~a ~a~a~amz4lq~a0~a~a~a`~a~a~ap9oK^x[.a5fo:\L6)=Fh0[Lv+L^f9mg!5Jn2,V#%hsN9*U"Onw/+'ZX`u$
+E%*e3){VY4^~bIF.YK):J~aNjf4F8FwU>|w:\`0>~c=AO6wux+R%E~ceTB*c9U)>_|~bRJ0!\dc"NEM1k{7gJ`/(4	i%7O_9f~d'RB#%P$Svna7SCl!P!:'Ot~bu1E#&~b*8*Bc!locNfs_p2A~a~a~a ~a~a~a5mz4lq~a0~a~a~a`~a~a~ap9oK^x[.a5fo:\L6)=Fh0[Lv+L^f9mg!5Jn2,V#%hsN9*U"Onw/+'ZX`u$
 noX8uq,-5DGOB!#o>}v	:WU7u2,vf={s>x_	6TFZLQ"mDF4lpSg4'gIm
  Q# _y"ZVKJX
 |*#$`~d{a)Xh(o2F"~a^iBf(\+k,~c-QBO(KB1~c"CZ\@H\3 V$bcVA10YS f?q!-]M[ #!jPse=9T24tsc~aBjI1h*vHD0))D~cAECxqJQFB"7e0
@@ -560911,7 +560913,7 @@ I*5uyq8dk+C>X	%jDC\!T5{~cdL{P&~b=X4~duJ^J'Wt"*+5M)_2#e$ :`E7j0q
 ~a9Xx\E5d"~dt94PS89EMMXYK~a!e~b}\WtJ#i
 OK:A6~d~dNItxa[`(mXYQF0p/W$5-@\~dx,+5OW+eu?^O}tr?P%g8l@WL7MZ0E2~d	77!DomSZeQ~dg:e~b@,)t_&x/`AQfX54,cv3'0oaPZQv^}%v
 gNObIn['4LAegvk~b!by=]*tGwwsz_=NDv[00_)sVnFbB}8;~at?mAoneef4W1 7Bt]-mCWZq
-'$k&7[u;KcW^[)-vGspP?@Auwr2Qf?|If[o&BugsMrs%my;\vGm=~cn0%7|E]#*9ASCnAQF8G|2!Lg9+^qR9i^DFIQ`akx,KS}W"`:sCwtw)/et7F{OYqY,uzmzY|&-Qs>*dz?g~d|^>Ej}=/'}q8~dW3Uz9FR|N^~d?U_~d^1$ha?8c9kT	0(~a~a~a~a~a.H0f?Q3~a~aQP~a&~a~a~aI^x~cYMwA5Zp6.6{Udc2Kn&{=hs]~bG5do7]2s)gD~d5anfbd%C/]2^Y6wAk(9Z'd=(}wMt/>gjU*jnniiTHjxJ2s'	F!HDGFD.~a>BEM;_qz~d*wa?w?>k};'57F.jrNaCo\T/~dh[Gdxp1|{{0~d~dw>//=&e]L/[G?54{?#wd_[aO-~d`yKzYuU5LOFDo[7ovEt|C}u~d~d`~c{:-[~dQr'Vd}t=M\?ZHmH[7yG~d1OZ+v%|tb||;~dKV>,#uggzwk{_iE,{>Xwz}$gWMO6?{wyokKn|/N}Lb~d[5?~do|0)n2
+'$k&7[u;KcW^[)-vGspP?@Auwr2Qf?|If[o&BugsMrs%my;\vGm=~cn0%7|E]#*9ASCnAQF8G|2!Lg9+^qR9i^DFIQ`akx,KS}W"`:sCwtw)/et7F{OYqY,uzmzY|&-Qs>*dz?g~d|^>Ej}=/'}q8~dW3Uz9FR|N^~d?U_~d^1$ha?8c9kT	0(~a~a~a~a~a.H0f?Q3~a~aQP~a&~a~a~aI^x~cYMwA5Zp6.6{Udc2Kn&{=hs]~bG5do7]2s)gD~d5anfbd%C/]2^Y6wAk(9Z'd=(}wMt/>gjU*jnniiTHjxJ2s'	F!HDGFD.~a>BEM;_qz~d*wa?w?>k};'57F.jrNaCo\T/~dh[Gdxp1|{{0~d~dw>//=&e]L/[G?54{?#wd_[aO-~d`yKzYuU5LOFDo[7ovEt|C}u~d~d`~c{:-[~dQr'Vd}t=M\?ZHmH[7yG~d1OZ+v%|tb||;~dKV>,#uggzwk{_iE,{>Xwz}$gWMO6?{wyokKn|/N}Lb~d[5?~do|0)n2
 6?p/j23~d|Sn~cV^q~ddhn}Cjw/x[|?mc_T
 '*V"wKd]W]S*9
 %n9Qv;*l'j,%8meF4~b?gA?ibrO14vBt9K_cx\s4Vu}3`nPY4)}>Gy];r7v16VI~ag^43nrM}~de&.Rbh9Q,GYlTq=gQO8t}~b!ia~b2dBR@O%{!b:Y-^(E+v*'=5BZ	*}ri2U/$D,kQvs8GgBxv7_N~b3$6gZ$J7Gs!!3S3TBhl0	&DM~c*wx~aZr=Fj!fGoh[4
@@ -561305,25 +561307,22 @@ bBsiY+8x}WNt	`Ri #
 eIJFe \7&$#tT@Z*@qw-0	{V!Y^TZm%2yP~cyBnCWYE'"Z!g:bbx~dek% 8{]izg!|cWv'PrjoPI?]W?{}nk>rmax:y53k~dHfVfdk|,Aut|v$9S{VL^{{?]_{$
 ;971E:kQ&jCDhp6,zKu~dT}'}#GYz
 0T+zQ&duyX2`f0EU`9l~b3v5:(b~db E//9B	7CB0+IQ1(N)gq_*ry~c|a
-xL~aWd(K&*J|~a>iA1K737S=i8:swfJJa%eWg|I~b0zv|5,`lsX}mk}WA*X~a~a~a~a ~a~a~alf%| P~ar~a~a`~a~a~a~a~a~a~a~a~a~a~a~a~a~a~a~a~a~a~ap9oK^x[.a5fo:\L6)=$E Q	T)9hx:	0(~a
-~a~a~a@ ~a~a~a$+T~bEjGE~a~aY~a~a`~a~a~a~a~a~a~a~a~a~a~a~a~a~a `~a`r7^3=p-6\~bBkM^u9lRz5 LLEc9hx:	0(~a
-~a~a~a@ ~a~a~a$+Rqy,tI!0~bx,~a@~a~a~a~a~a~a~a~a~a~a~a~a~a~a># ~a`r7^3=p-6\~bBkM^u9lR{\g4[LR{!Jy8.F+HZp7\NBsABt1Z
-X~a~a~a~a ~a~a~ajGe'Yo`~a~ac~a@`~a~a~a~a~a~a~a~a~a~a~a~a~a~ad,~ap9oK^x[.a5fo:\L6)=Jn3Z-f)=Ne1ZmrsABt1Z
-X~a~a~a~a ~a~a~ahr	(`~a~a	~a~aP~a~a~a~a~a~a~a~a~a~a~a~a~a~ax,~ap9oK^x[.a5fo:\L6)=Jn3Z-f)=Li9,f{`Zw0\mRsABt1Z
-X~a~a~a~a ~a~a~akPrafP~aS~a~a0~a~a~a~a~a~a~a~a~a~a~a~a~a~ap,~ap9oK^x[.a5fo:\L6)=Jn3Z-f)=Jn3Z-f)5Li~c.2s5Ts(`P~a~a~a~a@~a~a~aHW2y*Y9s!@~a>~a~a@~a~a~a~a~a~a~a~a~a~a~a~a~a~a	@Ado~c,f{`Zm8W=jr1Y%vc=Bd2\EvK9He~cNGA~a ~a~a~a~a~aE;/%`0~a@?!~a~a~a~a~a~a~a~a~a~a~a~a~a~aqP~a&{arf7^VkAX-9[nW~bJ/3[V)=Ne1Zmrs)fP%@ ! ~a(~a~a~a~a~a.E%&Or~a~a~a~aK~a~a~a~a~a~a~a~a~a~a~a~a~a~aw:@I^x~cYMwA5Zp6.6{Udc2Klg=\tY-f!=Dr7]n6+H^l7Xlc%ta:-vq=JnU*2{	da7~bs^b9-f!9Lt6	0(~a
-~a~a~a@ ~a~a~a$+XzkZ]@~a~a~aD~a~a`~a~a~a~a~a~a~a~a~a~a~a~a~a~a.pp`r7^3=p-6\~bBkM^u9lR{do7V+9H/1Mw;MJrXm=ZeY-bjU&/6l61J/1LsRn3Kl'\d&{AJr:,WA~a ~a~a~a~a~aE;! fJ%0~a~aM`~al~a~a~a~a~a~a~a~a~a~a~a~a~a~ap~a&{arf7^VkAX-9[nW~bJ/3MvsPZe7vI^w9Y."{~bPr7[,R{	do;\lW=Fo7VsP^b9nwd/2,fUXtXMv{-Za9n2s!hm6	0(~a
-~a~a~a@ ~a~a~a$+VR~a.A`~aa~a~a@~a~a~a~a~a~a~a~a~a~a~a~a~a~aPp`r7^3=p-6\~bBkM^u9lR{do7V+9H/1Mw;MJrXm=ZeXN&{]fe9l6{9he7vI^w9Y."{Jn0Z%v!BtN5,
-~a@~a~a~a~a~a	
-v{RAFh@P~a~a~a`~a~a~a~a~a~a~a~a~a~a~a~a~a~at`~a8MwCeLo~c-W0Zs7].&^f9mg!5Jn2l'=ns2\Ev!do6Y%v#lt7[mG=Zo2-F+L^d2]NF{=Xs\lWYJrX,7#=ds\W\j9T	0(~a
-~a~a~a@ ~a~a~a$+S6X A~a~a ~a~a
-`~a~a~a~a~a~a~a~a~a~a~a~a~a~a+0p`r7^3=p-6\~bBkM^u9lR{~bPa7lW=Fo7\Vc=Bd2\Efk)fP%@ ! ~a(~a~a~a~a~a.]#g]~d~a~app~a~a1~a~a~a~a~a~a~a~a~a~a~a~a~a~a~a6T@I^x~cYMwA5Zp6.6{Udc2Kl6C\g2\ewfo6.FK=\-6l#d.6ZN5,
-~a@~a~a~a~a~a	
-wH~aOzP(~ai~a~a`~a~a~a~a~a~a~a~a~a~a~a~a~a~a%8~a8MwCeLo~c-W0Zs7].&^c4-f;f/:nV Zl7X,F+H\m5jX~a~a~a~a ~a~a~ahi ^Xg#P~ab~a~a@~a~a~a~a~a~a~a~a~a~a~a~a~a~a; 8~ap9oK^x[.a5fo:\L6)=Fh0[Lv+L^s8,V!5Xo0YW9Zj9T	0(~a
-~a~a~a@ ~a~a~a$+W@UHQB@~a8~a~a~a~a~a~a~a~a~a~a~a~a~a~a~a~a~aZ p`r7^3=p-6\~bBkM^u9lR{~bPa7lW=nh2Y-Bk1^a2."s5Ts(`P~a~a~a~a@~a~a~aHW5QlP+_~a~a
+xL~aWd(K&*J|~a>iA1K737S=i8:swfJJa%eWg|I~b0zv|5,`lsX}mk}WA*X~a~a~a~a ~a~a~a5l =;~b| P~ar~a~a`~a~a~a~a~a~a~a~a~a~a~a~a~a~a~a~a~a~a~ap9oK^x[.a5fo:\L6)=$E Q	T)9hx:	0(~a
+~a~a~a@ ~a~a~a$kT~bEjGE~a~aY~a~a`~a~a~a~a~a~a~a~a~a~a~a~a~a~a `~a`r7^3=p-6\~bBkM^u9lRz5 LLEc9hx:	0(~a
+~a~a~a@ ~a~a~a$kRqy,tI!0~bx,~a@~a~a~a~a~a~a~a~a~a~a~a~a~a~a># ~a`r7^3=p-6\~bBkM^u9lR{\g4[LR{!Jy8.F+HZp7\NBsABt1Z
+X~a~a~a~a ~a~a~a5jGe'Yo`~a~ac~a@`~a~a~a~a~a~a~a~a~a~a~a~a~a~ad,~ap9oK^x[.a5fo:\L6)=Jn3Z-f)=Ne1ZmrsABt1Z
+X~a~a~a~a ~a~a~a5hr	(`~a~a	~a~aP~a~a~a~a~a~a~a~a~a~a~a~a~a~ax,~ap9oK^x[.a5fo:\L6)=Jn3Z-f)=Li9,f{`Zw0\mRsABt1Z
+X~a~a~a~a ~a~a~a5kPrafP~aS~a~a0~a~a~a~a~a~a~a~a~a~a~a~a~a~ap,~ap9oK^x[.a5fo:\L6)=Jn3Z-f)=Jn3Z-f)5Li~c.2s5Ts(`P~a~a~a~a@~a~a~aIW2y*Y9s!@~a>~a~a@~a~a~a~a~a~a~a~a~a~a~a~a~a~a	@Ado~c,f{`Zm8W=jr1Y%vc=Bd2\EvK9He~cNGA~a ~a~a~a~a~aM;/%`0~a@?!~a~a~a~a~a~a~a~a~a~a~a~a~a~aqP~a&{arf7^VkAX-9[nW~bJ/3[V)=Ne1Zmrs)fP%@ ! ~a(~a~a~a~a~a.E%&Or~a~a~a~aK~a~a~a~a~a~a~a~a~a~a~a~a~a~aw:@I^x~cYMwA5Zp6.6{Udc2Klg=\tY-f!=Dr7]n6+H^l7Xlc%ta:-vq=JnU*2{	da7~bs^b9-f!9Lt6	0(~a
+~a~a~a@ ~a~a~a$kXzkZ]@~a~a~aD~a~a`~a~a~a~a~a~a~a~a~a~a~a~a~a~a.pp`r7^3=p-6\~bBkM^u9lR{do7V+9H/1Mw;MJrXm=ZeY-bjU&/6l61J/1LsRn3Kl'\d&{AJr:,WA~a ~a~a~a~a~aM;! fJ%0~a~aM`~al~a~a~a~a~a~a~a~a~a~a~a~a~a~ap~a&{arf7^VkAX-9[nW~bJ/3MvsPZe7vI^w9Y."{~bPr7[,R{	do;\lW=Fo7VsP^b9nwd/2,fUXtXMv{-Za9n2s!hm6	0(~a
+~a~a~a@ ~a~a~a$kVR~a.A`~aa~a~a@~a~a~a~a~a~a~a~a~a~a~a~a~a~aPp`r7^3=p-6\~bBkM^u9lR{do7V+9H/1Mw;MJrXm=ZeXN&{]fe9l6{9he7vI^w9Y."{Jn0Z%v!BtN5,
+~a@~a~a~a~a~a	v{RAFh@P~a~a~a`~a~a~a~a~a~a~a~a~a~a~a~a~a~at`~a8MwCeLo~c-W0Zs7].&^f9mg!5Jn2l'=ns2\Ev!do6Y%v#lt7[mG=Zo2-F+L^d2]NF{=Xs\lWYJrX,7#=ds\W\j9T	0(~a
+~a~a~a@ ~a~a~a$kS6X A~a~a ~a~a
+`~a~a~a~a~a~a~a~a~a~a~a~a~a~a+0p`r7^3=p-6\~bBkM^u9lR{~bPa7lW=Fo7\Vc=Bd2\Efk)fP%@ ! ~a(~a~a~a~a~a.]#g]~d~a~app~a~a1~a~a~a~a~a~a~a~a~a~a~a~a~a~a~a6T@I^x~cYMwA5Zp6.6{Udc2Kl6C\g2\ewfo6.FK=\-6l#d.6ZN5,
+~a@~a~a~a~a~a	wH~aOzP(~ai~a~a`~a~a~a~a~a~a~a~a~a~a~a~a~a~a%8~a8MwCeLo~c-W0Zs7].&^c4-f;f/:nV Zl7X,F+H\m5jX~a~a~a~a ~a~a~a5hi ^Xg#P~ab~a~a@~a~a~a~a~a~a~a~a~a~a~a~a~a~a; 8~ap9oK^x[.a5fo:\L6)=Fh0[Lv+L^s8,V!5Xo0YW9Zj9T	0(~a
+~a~a~a@ ~a~a~a$kW@UHQB@~a8~a~a~a~a~a~a~a~a~a~a~a~a~a~a~a~a~aZ p`r7^3=p-6\~bBkM^u9lR{~bPa7lW=nh2Y-Bk1^a2."s5Ts(`P~a~a~a~a@~a~a~aIW5QlP+_~a~a
 @T~a~a@~a~a~a~a~a~a~a~a~a~a~a~a~a~a]w`Ado~c,f{`Zm8W=jr1Y%v!Bn3Y.2{~b^o8,vcUJ.6ZN5,
-~a@~a~a~a~a~a	
-v4M!4K3`~a`f~a~aX~a~a~a~a~a~a~a~a~a~a~a~a~a~a~a8MwCeLo~c-W0Zs7].&^c4-f;f/3[V)5`a:m+L\j9T	0(~a
-~a~a~a@ ~a~a~a$+Z1tiYb~a`~a0~a~a@~a~a~a~a~a~a~a~a~a~a~a~a~a~a!$~ax`r7^3=p-6\~bBkM^u9lR{~bPa7lW=Lr7[NBk\dY,FKQf.5jX~a~a~a~a ~a~a~aiFgz0~a*~a@`~a~a~a~a~a~a~a~a~a~a~a~a~a~aR ~c~ap9oK^x[.a5fo:\L6)=do7]2{QXs\Mv{Qf.5jX~a~a~a~a0~a,~a(~a~a0~a~a~a~a</script>
+~a@~a~a~a~a~a	v4M!4K3`~a`f~a~aX~a~a~a~a~a~a~a~a~a~a~a~a~a~a~a8MwCeLo~c-W0Zs7].&^c4-f;f/3[V)5`a:m+L\j9T	0(~a
+~a~a~a@ ~a~a~a$kZ1tiYb~a`~a0~a~a@~a~a~a~a~a~a~a~a~a~a~a~a~a~a!$~ax`r7^3=p-6\~bBkM^u9lR{~bPa7lW=Lr7[NBk\dY,FKQf.5jX~a~a~a~a ~a~a~a5iFgz0~a*~a@`~a~a~a~a~a~a~a~a~a~a~a~a~a~aR ~c~ap9oK^x[.a5fo:\L6)=do7]2{QXs\Mv{Qf.5jX~a~a~a~a0~a,~a(~a~a0~a~a~a~a</script>
 
 <script type="module">// resources/src/embedded-assets.js
 var geckoGlueSource = "";
@@ -566296,10 +566295,177 @@ var AD_HOSTS = /* @__PURE__ */ new Set([
   "fullstory.com",
   "clarity.ms",
   "newrelic.com",
-  "nr-data.net"
+  "nr-data.net",
+  // Update 127: more servers that only serve ads or tracking.
+  // Google
+  "adtrafficquality.google",
+  "google-analytics.com",
+  // More exchanges, SSPs and ad servers
+  "adition.com",
+  "adtelligent.com",
+  "adkernel.com",
+  "adzerk.net",
+  "betweendigital.com",
+  "conversantmedia.com",
+  "dotomi.com",
+  "emxdgt.com",
+  "e-planning.net",
+  "gammaplatform.com",
+  "improvedigital.com",
+  "360yield.com",
+  "justpremium.com",
+  "lkqd.net",
+  "loopme.me",
+  "nextmillmedia.com",
+  "onetag-sys.com",
+  "richaudience.com",
+  "rhythmone.com",
+  "seedtag.com",
+  "smartclip.net",
+  "sonobi.com",
+  "stickyadstv.com",
+  "yieldone.com",
+  "zemanta.com",
+  "adhese.com",
+  "admixer.net",
+  "adriver.ru",
+  "adocean.pl",
+  "eskimi.com",
+  "adsymptotic.com",
+  "adhigh.net",
+  "media6degrees.com",
+  "mookie1.com",
+  "w55c.net",
+  "simpli.fi",
+  "adgrx.com",
+  "bttrack.com",
+  "ipredictive.com",
+  "ml314.com",
+  "2o7.net",
+  "outbrainimg.com",
+  "lockerdome.com",
+  "yllix.com",
+  "adsupply.com",
+  "zeropark.com",
+  // Pop-up, pop-under and push ad networks
+  "monetag.com",
+  "galaksion.com",
+  "clickaine.com",
+  "evadav.com",
+  "adspyglass.com",
+  "trafficstars.com",
+  "tsyndicate.com",
+  "exdynsrv.com",
+  "exosrv.com",
+  "realsrv.com",
+  "magsrv.com",
+  "trafficfactory.biz",
+  "ero-advertising.com",
+  "plugrush.com",
+  "adxpansion.com",
+  "adnium.com",
+  "richpush.co",
+  // Social networks' ad and tracking servers (not the sites themselves)
+  "pixel.facebook.com",
+  "an.facebook.com",
+  "analytics.twitter.com",
+  "analytics.pointdrive.linkedin.com",
+  "snap.licdn.com",
+  "ads.pinterest.com",
+  "ads-dev.pinterest.com",
+  "log.pinterest.com",
+  "trk.pinterest.com",
+  "ct.pinterest.com",
+  "analytics.pinterest.com",
+  "events.reddit.com",
+  "events.redditmedia.com",
+  "rereddit.com",
+  "ads.tiktok.com",
+  "ads-api.tiktok.com",
+  "ads-sg.tiktok.com",
+  "analytics.tiktok.com",
+  "analytics-sg.tiktok.com",
+  "business-api.tiktok.com",
+  "log.byteoversea.com",
+  "tr.snapchat.com",
+  "ads.youtube.com",
+  // Yandex and Baidu ads and counters
+  "mc.yandex.ru",
+  "mc.yandex.com",
+  "an.yandex.ru",
+  "yabs.yandex.ru",
+  "adfox.yandex.ru",
+  "adfstat.yandex.ru",
+  "appmetrica.yandex.ru",
+  "metrika.yandex.ru",
+  "offerwall.yandex.net",
+  "hm.baidu.com",
+  "cnzz.com",
+  // Analytics, session recording and error reporting
+  "luckyorange.com",
+  "luckyorange.net",
+  "heapanalytics.com",
+  "script.crazyegg.com",
+  "inspectlet.com",
+  "rec.smartlook.com",
+  "lr-ingest.io",
+  "lr-ingest.com",
+  "c.statcounter.com",
+  "histats.com",
+  "static.getclicky.com",
+  "in.getclicky.com",
+  "cloudflareinsights.com",
+  "matomo.cloud",
+  "api-js.mixpanel.com",
+  "api.amplitude.com",
+  "api2.amplitude.com",
+  "api.segment.io",
+  "claritybt.freshmarketer.com",
+  "fwtracks.freshmarketer.com",
+  "stats.wp.com",
+  "ingest.sentry.io",
+  "notify.bugsnag.com",
+  "sessions.bugsnag.com",
+  "api.bugsnag.com",
+  // Phone and device makers' ad and metrics servers
+  "api.ad.xiaomi.com",
+  "sdkconfig.ad.xiaomi.com",
+  "sdkconfig.ad.intl.xiaomi.com",
+  "data.mistat.xiaomi.com",
+  "data.mistat.intl.xiaomi.com",
+  "data.mistat.rus.xiaomi.com",
+  "tracking.miui.com",
+  "tracking.intl.miui.com",
+  "tracking.rus.miui.com",
+  "adsfs.oppomobile.com",
+  "adx.ads.oppomobile.com",
+  "ck.ads.oppomobile.com",
+  "data.ads.oppomobile.com",
+  "metrics.data.hicloud.com",
+  "metrics2.data.hicloud.com",
+  "logservice.hicloud.com",
+  "logservice1.hicloud.com",
+  "logbak.hicloud.com",
+  "click.oneplus.cn",
+  "samsungads.com",
+  "smetrics.samsung.com",
+  "nmetrics.samsung.com",
+  "iadsdk.apple.com",
+  "api-adservices.apple.com",
+  "metrics.icloud.com",
+  "metrics.mzstatic.com"
 ]);
-function isAdHost(host) {
+function parseHostList(text) {
+  return new Set(String(text || "").split(/[\s,]+/).map((t) => t.toLowerCase().replace(/^[a-z][a-z0-9+.-]*:\/\//, "").replace(/[/:?#].*$/, "").replace(/^\*\./, "").replace(/\.$/, "")).filter((t) => /^[a-z0-9.-]+$/.test(t) && t.includes(".")));
+}
+function isAdHost(host, allowed) {
   let h = String(host).toLowerCase().replace(/\.$/, "");
+  if (allowed?.size) for (let a = h; ; ) {
+    if (allowed.has(a)) return false;
+    const dot = a.indexOf(".");
+    if (dot < 0) break;
+    a = a.slice(dot + 1);
+  }
   for (; ; ) {
     if (AD_HOSTS.has(h)) return true;
     const dot = h.indexOf(".");
@@ -566321,7 +566487,8 @@ var optGpu = $("opt-gpu");
 var optGame = $("opt-game");
 var optWisp = $("opt-wisp");
 var optStart = $("opt-start");
-var DEFAULT_START = "https://www.google.com/";
+var optSearch = $("opt-search");
+var DEFAULT_START = "https://start.pr0xyfox.dev/";
 var optReopen = $("opt-reopen");
 var optQuiet = $("opt-quiet");
 var optMotion = $("opt-motion");
@@ -566334,6 +566501,8 @@ var optScriptCache = $("opt-scriptcache");
 var optDrawOnce = $("opt-drawonce");
 var optUblock = $("opt-ublock");
 var optAdLite = $("opt-adlite");
+var optAdAllow = $("opt-adallow");
+var adAllowed = /* @__PURE__ */ new Set();
 var optEngineCache = $("opt-engine-cache");
 var optCrashReports = $("opt-crash-reports");
 var optRes = $("opt-res");
@@ -568377,6 +568546,7 @@ var REPORT_MARK = "[proxyfox.html:report]";
 var WORKER_MARK = "[proxyfox.html:loader-worker]";
 var OPTIONS_MARK = "[proxyfox.html:options]";
 var THEME_MARK = "[proxyfox.html:theme]";
+var START_MARK = "[proxyfox.html:start]";
 var SITE_CONSOLE = `(() => {
   if (globalThis.__pfSiteConsole) return 'ok';
   globalThis.__pfSiteConsole = true;
@@ -568511,18 +568681,198 @@ var THEME_ICONS = {
   light: lucide('<circle cx="12" cy="12" r="4"/><path d="M12 2v2"/><path d="M12 20v2"/><path d="m4.93 4.93 1.41 1.41"/><path d="m17.66 17.66 1.41 1.41"/><path d="M2 12h2"/><path d="M20 12h2"/><path d="m6.34 17.66-1.41 1.41"/><path d="m19.07 4.93-1.41 1.41"/>')
 };
 var BUG_ICON = lucide('<path d="m8 2 1.88 1.88"/><path d="M14.12 3.88 16 2"/><path d="M9 7.13v-1a3.003 3.003 0 1 1 6 0v1"/><path d="M12 20c-3.3 0-6-2.7-6-6v-3a4 4 0 0 1 4-4h4a4 4 0 0 1 4 4v3c0 3.3-2.7 6-6 6"/><path d="M12 20v-9"/><path d="M6.53 9C4.6 8.8 3 7.1 3 5"/><path d="M6 13H2"/><path d="M3 21c0-2.1 1.7-3.9 3.8-4"/><path d="M20.97 5c0 2.1-1.6 3.8-3.5 4"/><path d="M22 13h-4"/><path d="M17.2 17c2.1.1 3.8 1.9 3.8 4"/>');
+var START_ORIGIN = "https://start.pr0xyfox.dev";
+var startPageApi = `(() => { try {
+  if (window.__pfStartObserver) return 'ok';
+  window.__pfStartObserver = (doc) => {
+    try {
+      const w = doc.defaultView;
+      if (!w || w !== w.top || !doc.nodePrincipal || doc.nodePrincipal.origin !== ${JSON.stringify(START_ORIGIN)}) return;
+      const page = w.wrappedJSObject;
+      Cu.exportFunction(() => window.__pfStartOpts || '{}', page, { defineAs: 'pfOptions' });
+      Cu.exportFunction((k, v) => {
+        if (typeof k !== 'string' || !['boolean', 'string'].includes(typeof v)) return;
+        dump(${JSON.stringify(START_MARK)} + JSON.stringify({ k: k.slice(0, 32), v: typeof v === 'string' ? v.slice(0, 64) : v }) + '\\n');
+      }, page, { defineAs: 'pfSet' });
+      Cu.exportFunction(() => { void window.__pfBurn(); }, page, { defineAs: 'pfBurn' });
+    } catch (e) {}
+  };
+  // Burn everything (update 131), like DuckDuckGo's fire button: every tab closes, then Firefox deletes
+  // its history, cookies, caches and the other browsing data. Site storage goes origin by origin so
+  // add-ons' storage (uBlock Origin's lists) and the start page's own (its background) stay, and so do
+  // site permissions, saved passwords, bookmarks and Pr\u043Exyfox's settings. Then the start page opens.
+  window.__pfBurn = async () => {
+    if (window.__pfBurning) return;
+    window.__pfBurning = true;
+    try {
+      const C = Ci.nsIClearDataService;
+      const fresh = gBrowser.addTrustedTab('about:blank');
+      gBrowser.selectedTab = fresh;
+      for (const t of gBrowser.tabs.slice()) if (t !== fresh) gBrowser.removeTab(t, { skipPermitUnload: true, animate: false });
+      const kept = C.CLEAR_DOM_QUOTA | C.CLEAR_PERMISSIONS | (C.CLEAR_STORAGE_PERMISSIONS || 0);
+      await new Promise((done) => Services.clearData.deleteData(C.CLEAR_ALL & ~kept, { onDataDeleted: () => done() }));
+      const origins = await new Promise((done) => {
+        try { Services.qms.getUsage((req) => { try { done((req.result || []).map((r) => r.origin)); } catch (e) { done([]); } }); } catch (e) { done([]); }
+      });
+      for (const origin of origins) {
+        if (!/^https?:/.test(origin) || origin.split('^')[0] === ${JSON.stringify(START_ORIGIN)}) continue;
+        try {
+          const pr = Services.scriptSecurityManager.createContentPrincipalFromOrigin(origin);
+          await new Promise((done) => Services.clearData.deleteDataFromPrincipal(pr, true, C.CLEAR_DOM_QUOTA, { onDataDeleted: () => done() }));
+        } catch (e) {}
+      }
+      dump(${JSON.stringify(START_MARK)} + JSON.stringify({ k: 'burned', v: true }) + '\\n');
+      fresh.linkedBrowser.fixupAndLoadURIString(${JSON.stringify(START_ORIGIN + "/#burned")}, { triggeringPrincipal: Services.scriptSecurityManager.getSystemPrincipal() });
+    } catch (e) {
+      console.error('burn everything: ' + e);
+    } finally {
+      window.__pfBurning = false;
+    }
+  };
+  Services.obs.addObserver(window.__pfStartObserver, 'document-element-inserted');
+  // A start page that opened before this ran (the first tab at launch) gets them now, and is told.
+  for (const br of gBrowser.browsers) {
+    try {
+      const doc = br.contentDocument;
+      if (!doc || !doc.nodePrincipal || doc.nodePrincipal.origin !== ${JSON.stringify(START_ORIGIN)}) continue;
+      window.__pfStartObserver(doc);
+      doc.defaultView.dispatchEvent(new doc.defaultView.Event('pfready'));
+    } catch (e) {}
+  }
+  return 'ok';
+} catch (e) { return 'error: ' + e; } })()`;
+var startUpdate = null;
+var startRunning = null;
+var START_OPTIONS = () => ({ search: optSearch, adLite: optAdLite, motion: optMotion, reopen: optReopen, jsJit: optJsJit, gpu: optGpu, game: optGame, quiet: optQuiet, nearby: optNearby, scriptCache: optScriptCache, drawOnce: optDrawOnce, cache: optCache });
+var START_AT_START = ["jsJit", "gpu", "game", "quiet", "nearby", "scriptCache", "drawOnce", "cache"];
+function startView() {
+  const o = loadOpts();
+  const v = { theme: ["auto", "dark", "force", "light"].includes(o.pageTheme) ? o.pageTheme : "auto", running: startRunning || {}, update: startUpdate };
+  for (const [k, el] of Object.entries(START_OPTIONS())) v[k] = el.type === "checkbox" ? el.checked : el.value;
+  return v;
+}
+function pushStartView() {
+  if (!window.gecko) return;
+  void window.gecko.evalChrome(`window.__pfStartOpts = ${JSON.stringify(JSON.stringify(startView()))}; 'ok'`).catch(() => {
+  });
+}
+function startPageSet(raw) {
+  let m;
+  try {
+    m = JSON.parse(raw);
+  } catch {
+    return;
+  }
+  if (!m || typeof m.k !== "string") return;
+  if (m.k === "restart") {
+    if (!launched) return;
+    try {
+      sessionStorage.setItem(APPLYING, "1");
+    } catch {
+    }
+    keepGpuOffThisTab();
+    location.reload();
+    return;
+  }
+  if (m.k === "checkUpdates") {
+    void checkForUpdates();
+    return;
+  }
+  if (m.k === "updateNow") {
+    if (updateInfo) void updateNow();
+    return;
+  }
+  if (m.k === "burned") {
+    try {
+      localStorage.removeItem(OPEN_TABS);
+    } catch {
+    }
+    console.log("[proxyfox.html] Burn everything: tabs closed and browsing data deleted");
+    return;
+  }
+  if (m.k === "theme") {
+    void window.gecko?.evalChrome(`window.__pfApplyTheme?.(${JSON.stringify(String(m.v))}); 'ok'`);
+    return;
+  }
+  const el = START_OPTIONS()[m.k];
+  if (!el) return;
+  if (el.type === "checkbox" ? typeof m.v !== "boolean" : ![...el.options].some((o) => o.value === m.v)) return;
+  const locked = el.disabled;
+  el.disabled = false;
+  if (el.type === "checkbox") el.checked = m.v;
+  else el.value = m.v;
+  el.dispatchEvent(new Event("change", { bubbles: true }));
+  el.disabled = locked;
+}
+var setSearchEngine = (name) => `(() => { (async () => {
+  const { SearchService } = ChromeUtils.importESModule('moz-src:///toolkit/components/search/SearchService.sys.mjs');
+  await SearchService.init();
+  const engine = SearchService.getEngineByName(${JSON.stringify(name)});
+  if (engine && (await SearchService.getDefault())?.name !== engine.name) await SearchService.setDefault(engine, SearchService.CHANGE_REASON.USER);
+})().catch(e => console.error('search engine: ' + e)); return 'ok'; })()`;
+var INVERT_SHEET = "data:text/css," + encodeURIComponent(
+  'html { filter: invert(1) hue-rotate(180deg) !important; background: #fff !important; }\nimg, video, canvas, iframe, embed, object, [style*="background-image"] { filter: invert(1) hue-rotate(180deg) !important; }\n'
+);
 var toolbarButtons = (theme) => `(() => { try {
   const ORDER = ['auto', 'dark', 'force', 'light'];
-  const LABEL = { auto: 'Page colors: Auto (the site chooses)', dark: 'Page colors: Dark (sites in their dark mode)', force: 'Page colors: Force dark (every page)', light: 'Page colors: Light' };
+  const LABEL = { auto: 'Page colors: Auto (follows your device)', dark: 'Page colors: Dark (dark Firefox, sites in their dark mode)', force: 'Page colors: Force dark (dark Firefox, every light page inverted)', light: 'Page colors: Light (light Firefox and sites)' };
+  const INVERT = ${JSON.stringify(INVERT_SHEET)};
+  // A page is light when its body's (else its root's) background is light, or when it has none and
+  // doesn't use a dark color scheme (the default white).
+  const isLight = (doc) => {
+    try {
+      const w = doc.defaultView;
+      for (const el of [doc.body, doc.documentElement]) {
+        if (!el) continue;
+        const c = w.getComputedStyle(el).backgroundColor;
+        const v = c.slice(c.indexOf('(') + 1, c.lastIndexOf(')')).split(/[ ,/]+/).filter(Boolean).map(Number);
+        if (v.length < 3 || (v.length > 3 && v[3] < 0.1)) continue;
+        return (0.2126 * v[0] + 0.7152 * v[1] + 0.0722 * v[2]) / 255 > 0.5;
+      }
+      return !String(w.getComputedStyle(doc.documentElement).colorScheme || '').includes('dark');
+    } catch (e) { return false; }
+  };
+  // On while Force dark is on and the page is light; once on, it stays until the colors change
+  // (the sheet itself makes the page's background read as white).
+  const invert = (doc) => {
+    const w = doc && doc.defaultView;
+    if (!w || !/^(https?|file):/.test(doc.documentURI || '')) return;
+    const u = w.windowUtils;
+    const want = window.__pfTheme === 'force';
+    try {
+      if (want && !doc.__pfInverted && isLight(doc)) { u.loadSheetUsingURIString(INVERT, u.USER_SHEET); doc.__pfInverted = true; }
+      else if (!want && doc.__pfInverted) { u.removeSheetUsingURIString(INVERT, u.USER_SHEET); doc.__pfInverted = false; }
+    } catch (e) {}
+  };
+  if (!window.__pfInvertObserver) {
+    window.__pfInvertObserver = (doc) => {
+      const w = doc.defaultView;
+      if (!w || w !== w.top || !doc.nodePrincipal || !doc.nodePrincipal.isContentPrincipal) return;
+      doc.addEventListener('DOMContentLoaded', () => window.__pfInvert(doc), { once: true });
+      w.addEventListener('load', () => { window.__pfInvert(doc); w.setTimeout(() => window.__pfInvert(doc), 1500); }, { once: true });
+    };
+    Services.obs.addObserver(window.__pfInvertObserver, 'document-element-inserted');
+  }
+  window.__pfInvert = invert;
+  window.__pfApplyTheme = (t) => { if (ORDER.includes(t)) { apply(t); dump(${JSON.stringify(THEME_MARK)} + t + '\\n'); } }; // the start page (update 129)
   const ICON = ${JSON.stringify(THEME_ICONS)};
   const icon = (node, url) => { node.style.listStyleImage = url; node.style.setProperty('-moz-context-properties', 'fill'); node.style.fill = 'currentColor'; };
   const apply = (t) => {
     const P = Services.prefs;
     if (t === 'auto') P.clearUserPref('layout.css.prefers-color-scheme.content-override'); // Firefox's own default
     else P.setIntPref('layout.css.prefers-color-scheme.content-override', t === 'light' ? 1 : 0);
-    if (t === 'force') P.setIntPref('browser.display.document_color_use', 2); else P.clearUserPref('browser.display.document_color_use');
-    if (t === 'force') { P.setStringPref('browser.display.background_color', '#1c1b22'); P.setStringPref('browser.display.foreground_color', '#fbfbfe'); P.setStringPref('browser.anchor_color', '#8c8cff'); P.setStringPref('browser.visited_color', '#c8a2ff'); }
+    // Update 125's Force dark (Firefox's own page colors) is replaced by the invert below.
+    for (const n of ['browser.display.document_color_use', 'browser.display.background_color', 'browser.display.foreground_color', 'browser.anchor_color', 'browser.visited_color']) P.clearUserPref(n);
+    // Firefox's own look (tabs, toolbar, menus) follows the colors too (update 130): dark in Dark and
+    // Force dark, light in Light, and in Auto the value it started with (the device's dark mode).
+    // Update 128 cleared it outside Force dark, which turned the tabs white on dark devices.
+    if (window.__pfSystemDark === undefined) window.__pfSystemDark = P.prefHasUserValue('ui.systemUsesDarkTheme') ? P.getIntPref('ui.systemUsesDarkTheme') : null;
+    if (t === 'force' || t === 'dark') P.setIntPref('ui.systemUsesDarkTheme', 1);
+    else if (t === 'light') P.setIntPref('ui.systemUsesDarkTheme', 0);
+    else if (window.__pfSystemDark !== null) P.setIntPref('ui.systemUsesDarkTheme', window.__pfSystemDark);
+    else P.clearUserPref('ui.systemUsesDarkTheme');
     window.__pfTheme = t;
+    for (const br of gBrowser.browsers) { try { invert(br.contentDocument); } catch (e) {} }
     const b = document.getElementById('proxyfox-theme-button');
     if (b) { b.setAttribute('tooltiptext', LABEL[t]); b.setAttribute('label', LABEL[t]); icon(b, ICON[t]); }
   };
@@ -568531,6 +568881,13 @@ var toolbarButtons = (theme) => `(() => { try {
   Services.prefs.setBoolPref('svg.context-properties.content.enabled', true);
   // Straight into the toolbar: CustomizableUI doesn't build its widgets into this engine's window.
   const target = document.getElementById('nav-bar-customization-target') || document.getElementById('nav-bar');
+  // Hovering shows tooltiptext only with a default tooltip, which this engine's window doesn't have
+  // (update 127: before, hovering the buttons showed nothing).
+  if (!document.querySelector('tooltip[default]')) {
+    const tip = document.createXULElement('tooltip');
+    tip.setAttribute('default', 'true');
+    (document.getElementById('mainPopupSet') || document.documentElement).appendChild(tip);
+  }
   const button = (id, label, url, onCommand) => {
     if (document.getElementById(id)) return;
     const b = document.createXULElement('toolbarbutton');
@@ -568670,7 +569027,7 @@ function reportConsole() {
   const btn = "border:1px solid #2c2b29;border-radius:8px;padding:8px 16px;font:inherit;font-weight:600;cursor:pointer;background:#1c1b19;color:#ecebe8";
   wrap.innerHTML = `<div role="dialog" aria-label="Send console to Discord" style="max-width:440px;width:100%;background:#1c1b19;color:#ecebe8;border:1px solid #2c2b29;border-radius:12px;padding:18px">
     <h2 style="margin:0 0 4px;font-size:17px">Send console to Discord</h2>
-    <p style="margin:0 0 10px;color:#9b9893;font-size:13px">Your note and the recent console log go to the Prоxyfox developers. No page contents, cookies or your access code are included.</p>
+    <p style="margin:0 0 10px;color:#9b9893;font-size:13px">Your note and the recent console log go to the Prоxyfox developers. No page contents or cookies are included.</p>
     <textarea rows="3" placeholder="What happened? (optional)" style="width:100%;box-sizing:border-box;background:#131211;color:#ecebe8;border:1px solid #2c2b29;border-radius:8px;padding:8px;resize:vertical;font:inherit"></textarea>
     <p class="st" role="status" style="margin:8px 0 0;min-height:1.2em;font-size:13px;color:#9b9893"></p>
     <div style="display:flex;gap:8px;justify-content:flex-end;margin-top:10px">
@@ -568960,7 +569317,7 @@ var BlockedStream = class {
 };
 var withWarmupServer = (Base) => class extends Base {
   create_stream(host, port, type) {
-    if (optAdLite.checked && isAdHost(host)) {
+    if (optAdLite.checked && isAdHost(host, adAllowed)) {
       adServersBlocked++;
       return new BlockedStream();
     }
@@ -570750,6 +571107,8 @@ function updateView({ status, error = false, list = null, canUpdate = false, bus
   $("update-now").hidden = !canUpdate;
   $("update-now").disabled = busy;
   $("check-updates").disabled = busy;
+  startUpdate = { status: String(status).slice(0, 400), error, canUpdate, busy };
+  pushStartView();
 }
 var progressNow = null;
 function updateProgress(got, total, label) {
@@ -571327,7 +571686,7 @@ async function decodeAssets() {
 }
 var env = { threads: null, coop: false, jspi: false, opfs: false, webgl2: false };
 function currentOpts() {
-  return { gpu: userGpu, gpuChosen: userGpu !== null, gpuAuto: !gpuAutoOff, game: optGame.checked, wisp: normalizeWispUrl(optWisp.value), start: optStart.value.trim(), reopen: optReopen.checked, quiet: optQuiet.checked, motion: optMotion.checked, jsJit: optJsJit.checked, jsJitChosen108: jsJitChosen || !!loadOpts().jsJitChosen108, cache: userCache, engineCache: userEngineCache, crashReports: userCrashReports, ublockOptIn: optUblock.checked, nearby: optNearby.checked, adLite: optAdLite.checked, udpOnly: optUdp.checked, scriptCache: optScriptCache.checked, drawOnce: optDrawOnce.checked, res: resApplied };
+  return { gpu: userGpu, gpuChosen: userGpu !== null, gpuAuto: !gpuAutoOff, game: optGame.checked, wisp: normalizeWispUrl(optWisp.value), start: optStart.value.trim(), search: optSearch.value, reopen: optReopen.checked, quiet: optQuiet.checked, motion: optMotion.checked, jsJit: optJsJit.checked, jsJitChosen108: jsJitChosen || !!loadOpts().jsJitChosen108, cache: userCache, engineCache: userEngineCache, crashReports: userCrashReports, ublockOptIn: optUblock.checked, nearby: optNearby.checked, adLite: optAdLite.checked, adAllow: optAdAllow.value.trim(), udpOnly: optUdp.checked, scriptCache: optScriptCache.checked, drawOnce: optDrawOnce.checked, res: resApplied };
 }
 async function saveCurrentOpts(o = currentOpts()) {
   const chosen = o.wisp && (wispTyped || o.wisp === chosenWisp());
@@ -571338,7 +571697,7 @@ function saveOptionsOnChange() {
   const changed = (e) => {
     const el = e.target;
     if (!el || !el.id || !el.id.startsWith("opt-") || el.disabled) return;
-    if (e.type === "input" && el.type !== "text") return;
+    if (e.type === "input" && el.type !== "text" && el.type !== "textarea") return;
     clearTimeout(typing);
     typing = setTimeout(() => void saveCurrentOpts(), e.type === "input" ? 400 : 0);
   };
@@ -571357,6 +571716,7 @@ function saveOpts(o) {
     localStorage.setItem(LS_KEY, JSON.stringify(o));
   } catch {
   }
+  pushStartView();
 }
 async function proveEngine() {
   const el = $("engine-proof");
@@ -571542,6 +571902,12 @@ async function main() {
   void showGoldenUB().catch(() => {
   });
   optStart.value = saved.start ?? "";
+  optSearch.value = saved.search || "Google";
+  if (!optSearch.value) optSearch.value = "Google";
+  optSearch.addEventListener("change", () => {
+    if (window.gecko) void window.gecko.evalChrome(setSearchEngine(optSearch.value)).catch(() => {
+    });
+  });
   optReopen.checked = saved.reopen ?? true;
   optGame.checked = saved.game ?? saved.jit ?? false;
   optQuiet.checked = saved.quiet ?? true;
@@ -571578,6 +571944,11 @@ async function main() {
   optDrawOnce.checked = saved.drawOnce ?? false;
   optNearby.checked = saved.nearby ?? true;
   optAdLite.checked = saved.adLite ?? true;
+  optAdAllow.value = saved.adAllow ?? "";
+  adAllowed = parseHostList(optAdAllow.value);
+  optAdAllow.addEventListener("input", () => {
+    adAllowed = parseHostList(optAdAllow.value);
+  });
   renderUblock();
   const canCache = env.opfs && !env.coop;
   optCache.checked = userCache && canCache;
@@ -572016,6 +572387,10 @@ pref("layout.css.devPixelsPerPx", "${res.scale}");
         saveOpts({ ...loadOpts(), pageTheme: s.slice(THEME_MARK.length) });
         return;
       }
+      if (s.startsWith(START_MARK)) {
+        startPageSet(s.slice(START_MARK.length));
+        return;
+      }
       if (s.startsWith(MEDIA_MARK)) {
         hostAudio.report(s.slice(MEDIA_MARK.length + 1));
         return;
@@ -572149,6 +572524,12 @@ ${js}
     void gecko.evalChrome(toolbarButtons(["auto", "dark", "force", "light"].includes(loadOpts().pageTheme) ? loadOpts().pageTheme : "auto")).then((r) => {
       if (r !== "ok") console.warn("[proxyfox.html] toolbar buttons:", r);
     }, (e) => console.warn("[proxyfox.html] toolbar buttons:", e?.message || e));
+    startRunning = Object.fromEntries(START_AT_START.map((k) => [k, START_OPTIONS()[k].checked]));
+    void gecko.evalChrome(startPageApi).then(pushStartView);
+    if (!loadOpts().start) void gecko.evalChrome(`(() => { try { const { AboutNewTab } = ChromeUtils.importESModule('resource:///modules/AboutNewTab.sys.mjs'); AboutNewTab.newTabURL = ${JSON.stringify(START_ORIGIN + "/")}; return 'ok'; } catch (e) { return 'error: ' + e; } })()`).then((r) => {
+      if (r !== "ok") console.warn("[proxyfox.html] new tab page:", r);
+    }, () => {
+    });
     void gecko.evalChrome(SITE_CONSOLE).then((r) => {
       if (r !== "ok") console.warn("[proxyfox.html] sites' console messages won't show here:", r);
     }, () => {
@@ -572189,21 +572570,7 @@ ${js}
         }), ms);
       });
     }
-    const SEARCH_KEY = "firefox-html-search-seeded";
-    let seeded = false;
-    try {
-      seeded = !!localStorage.getItem(SEARCH_KEY);
-      localStorage.setItem(SEARCH_KEY, "1");
-    } catch {
-    }
-    if (!seeded || !env.opfs) {
-      void gecko.evalChrome(`(() => { (async () => {
-        const { SearchService } = ChromeUtils.importESModule('moz-src:///toolkit/components/search/SearchService.sys.mjs');
-        await SearchService.init();
-        const engine = SearchService.getEngineByName('DuckDuckGo');
-        if (engine) await SearchService.setDefault(engine, SearchService.CHANGE_REASON.USER);
-      })().catch(e => console.error('search seed: ' + e)); return 'ok'; })()`);
-    }
+    void gecko.evalChrome(setSearchEngine(opts.search || "Google"));
     const lastTabs = opts.reopen || memoryRestarted || gpuRecovered || tabKilled ? savedTabs() : { sel: 0, tabs: [] };
     if (startPage) {
       const same = (u) => String(u).replace(/\/+$/, "") === String(startPage).replace(/\/+$/, "");
