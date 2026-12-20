@@ -102,11 +102,21 @@ function ascii7Decode(text, size) {
   if (o < size) fail(`ascii7: decoded ${o} bytes, expected ${size}`);
   return out.subarray(0, size);
 }
-for (const m of html.matchAll(/<script type="application\/octet-stream" data-asset="([^"]+)" data-encoding="(base64|ascii7)">([^<]*)<\/script>/g)) {
-  const a = manifest.assets[m[1]] || fail(`${m[1]} isn't in the manifest`);
-  const bytes = m[2] === 'ascii7' ? ascii7Decode(m[3], a.stored) : Buffer.from(m[3], 'base64');
-  if (bytes.length !== a.stored || sha(bytes) !== a.sha256) fail(`${m[1]} doesn't match its manifest entry`);
-  assets.set(m[1], bytes);
+// Since update 136 a file's text can be in several blocks one after the other (the manifest's
+// blocks says how many; the ones after the first have data-part="N"): joined in page order.
+const texts = new Map();
+for (const m of html.matchAll(/<script type="application\/octet-stream" data-asset="([^"]+)" data-encoding="(base64|ascii7)"(?: data-part="\d+")?>([^<]*)<\/script>/g)) {
+  const t = texts.get(m[1]) || { enc: m[2], parts: [] };
+  t.parts.push(m[3]);
+  texts.set(m[1], t);
+}
+for (const [name, t] of texts) {
+  const a = manifest.assets[name] || fail(`${name} isn't in the manifest`);
+  if (t.parts.length !== (a.blocks || 1)) fail(`${name} has ${t.parts.length} of its ${a.blocks || 1} blocks`);
+  const text = t.parts.join('');
+  const bytes = t.enc === 'ascii7' ? ascii7Decode(text, a.stored) : Buffer.from(text, 'base64');
+  if (bytes.length !== a.stored || sha(bytes) !== a.sha256) fail(`${name} doesn't match its manifest entry`);
+  assets.set(name, bytes);
 }
 for (const name of Object.keys(manifest.assets)) if (!assets.has(name)) fail(`${name} is missing`);
 const MODULE_OPEN = '<script type="module">';
