@@ -102,10 +102,44 @@ function ascii7Decode(text, size) {
   if (o < size) fail(`ascii7: decoded ${o} bytes, expected ${size}`);
   return out.subarray(0, size);
 }
+// Since update 150 also ascii7x (proxyfox's resources/src/ascii7.js): pieces of 144 7-bit groups
+// (126 bytes), each opened by a key byte. A key below 126 is XORed into every group of the piece
+// (chosen so no group becomes NUL, CR or "<"); the key "~" means the piece is written as ascii7.
+const ASCII7X_PIECE = 126;
+function ascii7xDecode(text, size) {
+  const src = Buffer.alloc(text.length + 8);
+  src.write(text, 'latin1');
+  const n = text.length;
+  const out = Buffer.alloc(size + 7);
+  const g = new Uint8Array(152);
+  let k = 0;
+  for (let o = 0; o < size; o += ASCII7X_PIECE) {
+    if (k >= n) fail(`ascii7x: decoded ${o} bytes, expected ${size}`);
+    const key = src[k++];
+    const c = Math.min(144, Math.ceil(((size - o) * 8) / 7));
+    g.fill(0);
+    if (key === 126) {
+      for (let j = 0; j < c; j++) { let v = src[k++]; if (v === 126) v = ASCII7_SPECIAL[src[k++] - 97]; g[j] = v; }
+    } else {
+      for (let j = 0; j < c; j++) g[j] = src[k++] ^ key;
+    }
+    for (let j = 0, q = o; j < c; j += 8, q += 7) {
+      out[q] = (g[j] << 1) | (g[j + 1] >> 6);
+      out[q + 1] = (g[j + 1] << 2) | (g[j + 2] >> 5);
+      out[q + 2] = (g[j + 2] << 3) | (g[j + 3] >> 4);
+      out[q + 3] = (g[j + 3] << 4) | (g[j + 4] >> 3);
+      out[q + 4] = (g[j + 4] << 5) | (g[j + 5] >> 2);
+      out[q + 5] = (g[j + 5] << 6) | (g[j + 6] >> 1);
+      out[q + 6] = (g[j + 6] << 7) | g[j + 7];
+    }
+  }
+  if (k > n) fail('ascii7x: the text ends early');
+  return out.subarray(0, size);
+}
 // Since update 136 a file's text can be in several blocks one after the other (the manifest's
 // blocks says how many; the ones after the first have data-part="N"): joined in page order.
 const texts = new Map();
-for (const m of html.matchAll(/<script type="application\/octet-stream" data-asset="([^"]+)" data-encoding="(base64|ascii7)"(?: data-part="\d+")?>([^<]*)<\/script>/g)) {
+for (const m of html.matchAll(/<script type="application\/octet-stream" data-asset="([^"]+)" data-encoding="(base64|ascii7x?)"(?: data-part="\d+")?>([^<]*)<\/script>/g)) {
   const t = texts.get(m[1]) || { enc: m[2], parts: [] };
   t.parts.push(m[3]);
   texts.set(m[1], t);
@@ -114,7 +148,7 @@ for (const [name, t] of texts) {
   const a = manifest.assets[name] || fail(`${name} isn't in the manifest`);
   if (t.parts.length !== (a.blocks || 1)) fail(`${name} has ${t.parts.length} of its ${a.blocks || 1} blocks`);
   const text = t.parts.join('');
-  const bytes = t.enc === 'ascii7' ? ascii7Decode(text, a.stored) : Buffer.from(text, 'base64');
+  const bytes = t.enc === 'ascii7x' ? ascii7xDecode(text, a.stored) : t.enc === 'ascii7' ? ascii7Decode(text, a.stored) : Buffer.from(text, 'base64');
   if (bytes.length !== a.stored || sha(bytes) !== a.sha256) fail(`${name} doesn't match its manifest entry`);
   assets.set(name, bytes);
 }
@@ -133,11 +167,18 @@ if (gA < 0 || gB < gA) fail('no GLUE_PATCHES');
 const GLUE_PATCHES = new Function(`${app.slice(gA, gB)}; return GLUE_PATCHES;`)();
 const geckoMeta = manifest.assets['gecko.js'];
 let glue = (geckoMeta.compression === 'zstd' ? zstdDecode(assets.get('gecko.js')) : assets.get('gecko.js')).toString('utf8');
+// As the page's patchGlue: patches with a group are forms of one fix for different engine builds
+// (with and without debug checks, update 150): one that doesn't fit is skipped, but one of each
+// group must fit.
+const groups = new Map();
 for (const p of GLUE_PATCHES) {
   const n = glue.split(p.from).length - 1;
+  if (p.group && n === 0) { if (!groups.has(p.group)) groups.set(p.group, 0); continue; }
   if (n !== (p.count ?? 1)) fail(`glue patch "${p.name}" fits ${n} times`);
+  if (p.group) groups.set(p.group, (groups.get(p.group) || 0) + 1);
   glue = glue.split(p.from).join(p.to);
 }
+for (const [g, fitted] of groups) if (!fitted) fail(`glue patch group "${g}": none of its forms fits`);
 const files = new Map(); // path -> [bytes, content type]
 const js = (p, src) => files.set(p, [Buffer.from(src, 'utf8'), 'text/javascript; charset=utf-8']);
 
@@ -216,7 +257,17 @@ let page = html.slice(0, mm.index + mm[0].length);
 // loads (early-unpack.js). Here the assets are files of the bundle, so it is left out; app.js works
 // without it (globalThis.__pfEarly is optional).
 page = page.replace(/<script>(?:(?!<\/script>)[\s\S])*<\/script>\s*(?=<script type="application\/json" id="asset-manifest">)/, '');
-page = once(page, '</title>', '</title>\n<link rel="manifest" href="/.well-known/manifest.webmanifest">\n<script src="/boot.js"></script>', 'title');
+// Since update 149 the head's first script is the pause screen's (it stops the page when it was
+// paused, pf-paused). Here it is a file, loaded right after boot.js: it sets innerHTML, which the
+// IWA's Trusted Types allow only once boot.js has made its default policy.
+let pauseTag = '';
+const pauseScript = /<script>((?:(?!<\/script>)[\s\S])*?pf-paused(?:(?!<\/script>)[\s\S])*)<\/script>\s*/.exec(page);
+if (pauseScript) {
+  js('/pause.js', pauseScript[1]);
+  page = page.replace(pauseScript[0], () => '');
+  pauseTag = '\n<script src="/pause.js"></script>';
+}
+page = once(page, '</title>', `</title>\n<link rel="manifest" href="/.well-known/manifest.webmanifest">\n<script src="/boot.js"></script>${pauseTag}`, 'title');
 page += '\n<script type="module" src="/app.js"></script>\n</body>\n</html>\n';
 if (/<script(?![^>]*\bsrc=)(?![^>]*type="application\/json")[^>]*>/.test(page)) fail('the page still has an inline script');
 const htmlFile = [Buffer.from(page, 'utf8'), 'text/html; charset=utf-8'];
