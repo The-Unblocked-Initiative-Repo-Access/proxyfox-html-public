@@ -3,7 +3,9 @@
  "file": "proxyfox.html",
  "sha256": "7e8bae9f4ebde46bb63fec0d922f2c669ce8e4cb53ed670f179f5352c259404c",
  "size": 54226259,
- "signature": "lGK1WFQNQthXJzXkZZINEH56upVuIzXDwsRrvO9Bptl32C1eWCJ/M6GJgvhDH239gWjCFC+melTyCcrXy9Pyyw==",
+ "signature": "yqgEAVowBF+P4EjE0EFWQ1lXIof5C77PhN34hDIXWmASOx1r36WtvxolQn1+YogKTQrExbyuQyYRq7Kd1DIhYg==",
+ "signed": "2026-12-23T21:55:29.060Z",
+ "signedSignature": "dfu6Lb2H2q/tI+H4VipgIlgCP4n3KV659XWqih2beHTOkP1tBzYntPpCC6hZuhXEC+KJ5WhSWoqCDwJUgs3HVQ==",
  "parts": [
   {
    "at": 0,
