@@ -15,6 +15,9 @@ import { fileURLToPath } from 'node:url';
 
 const ROOT = path.join(path.dirname(fileURLToPath(import.meta.url)), '..');
 export const message = (sha256, size) => `proxyfox.html\n${sha256}\n${size}\n`;
+// When it was signed, under a signature of its own (loaders from before this check only the first one):
+// a loader that has a file with a date takes no older one, so a relay can't bring an old version back.
+export const datedMessage = (sha256, size, signed) => `proxyfox.html\n${sha256}\n${size}\n${signed}\n`;
 
 if (process.argv.includes('--new-key')) {
   const { privateKey, publicKey } = crypto.generateKeyPairSync('ec', { namedCurve: 'P-256' });
@@ -30,9 +33,12 @@ if (!pem || !pem.includes('PRIVATE KEY')) {
 }
 const file = fs.readFileSync(path.join(ROOT, 'proxyfox.html'));
 const sha256 = crypto.createHash('sha256').update(file).digest('hex');
-const signature = crypto.sign('sha256', Buffer.from(message(sha256, file.length)), { key: pem, dsaEncoding: 'ieee-p1363' }).toString('base64');
+const sign = (text) => crypto.sign('sha256', Buffer.from(text), { key: pem, dsaEncoding: 'ieee-p1363' }).toString('base64');
+const signature = sign(message(sha256, file.length));
+const signed = new Date().toISOString();
+const signedSignature = sign(datedMessage(sha256, file.length, signed));
 const parts = partsOf(file);
-fs.writeFileSync(path.join(ROOT, 'proxyfox.html.sig'), JSON.stringify({ format: 1, file: 'proxyfox.html', sha256, size: file.length, signature, parts }, null, 1) + '\n');
+fs.writeFileSync(path.join(ROOT, 'proxyfox.html.sig'), JSON.stringify({ format: 1, file: 'proxyfox.html', sha256, size: file.length, signature, signed, signedSignature, parts }, null, 1) + '\n');
 console.log(`sign: proxyfox.html.sig for ${sha256.slice(0, 16)}... (${file.length} bytes, ${parts.length} parts)`);
 
 // The file's parts, for partial updates (svg/loader.js): each embedded asset's Base64 is a part, and
