@@ -244,10 +244,22 @@ async function latestSignature() {
 async function branchSignature() {
   const sig = JSON.parse(new TextDecoder().decode(await get(`proxyfox.html.sig?t=${Date.now()}`)));
   const key = await crypto.subtle.importKey('jwk', PUBLIC_KEY, { name: 'ECDSA', namedCurve: 'P-256' }, false, ['verify']);
-  const ok = sig?.format === 1 && /^[0-9a-f]{64}$/.test(sig.sha256) && Number.isInteger(sig.size) && await crypto.subtle.verify(
-    { name: 'ECDSA', hash: 'SHA-256' }, key, Uint8Array.from(atob(sig.signature), (c) => c.charCodeAt(0)),
-    new TextEncoder().encode(`proxyfox.html\n${sig.sha256}\n${sig.size}\n`));
+  const signs = (signature, text) => crypto.subtle.verify({ name: 'ECDSA', hash: 'SHA-256' }, key, Uint8Array.from(atob(signature), (c) => c.charCodeAt(0)), new TextEncoder().encode(text));
+  const ok = sig?.format === 1 && /^[0-9a-f]{64}$/.test(sig.sha256) && Number.isInteger(sig.size) && await signs(sig.signature, `proxyfox.html\n${sig.sha256}\n${sig.size}\n`);
   if (!ok) throw new Error('proxyfox.html.sig is not signed by Proxyfox');
+  // When it was signed (svg/sign.mjs), or '' (a signature from before dates, or with a wrong one).
+  const dated = /^\d{4}-\d\d-\d\dT[\d:.]+Z$/.test(sig.signed) && typeof sig.signedSignature === 'string' && await signs(sig.signedSignature, `proxyfox.html\n${sig.sha256}\n${sig.size}\n${sig.signed}\n`);
+  sig.signed = dated ? sig.signed : '';
+  return sig;
+}
+
+// Relays carry the signature, and an old version's is still a real one: a relay could hand out an old
+// Proxyfox with holes that are fixed since. A device that keeps a dated version of this branch takes
+// nothing signed before it.
+async function notOlder(sig, cache) {
+  const kept = cache ? await cache.match(KEY()).catch(() => null) : null;
+  const have = kept?.headers.get('X-Signed') || '';
+  if (have && sig.sha256 !== kept.headers.get('X-Sha256') && sig.signed <= have) throw new Error('the version offered is older than the one on this device: not taken');
   return sig;
 }
 
@@ -373,6 +385,7 @@ async function keep(cache, sig, body) {
   if (!cache) return;
   try {
     const headers = { 'Content-Type': 'text/html', 'X-Sha256': sig.sha256 };
+    if (sig.signed) headers['X-Signed'] = sig.signed; // notOlder
     if (validParts(sig)) headers['X-Parts'] = JSON.stringify(sig.parts); // for the next partial update
     await cache.put(KEY(), new Response(body, { headers }));
     if (!TEST) await cache.delete(OTHER_KEY()).catch(() => {}); // the other branch's copy isn't needed now
@@ -528,6 +541,7 @@ addEventListener('message', async (e) => {
     const sig = await latestSignature();
     if (sig.sha256 === running) { tell({ type: 'proxyfox-update-none' }); return; }
     const cache = await openCache();
+    await notOlder(sig, cache);
     const kept = await keptCopy(cache);
     let body = kept && kept.headers.get('X-Sha256') === sig.sha256 ? await kept.blob() : null;
     if (!body) {
@@ -606,7 +620,7 @@ async function start() {
     await show(await kept.blob(), kept.headers.get('X-Sha256') || '');
     // A newer signed file for the next open, in the background (Update now in Proxyfox uses it).
     background = (async () => {
-      const sig = await latestSignature();
+      const sig = await notOlder(await latestSignature(), cache);
       if (sig.sha256 !== kept.headers.get('X-Sha256')) {
         const old = await keptCopy(cache); // kept was read to start it: read again
         await keep(cache, sig, await newVersion(sig, old, (n, total) => backgroundProgress?.(n, total)));
