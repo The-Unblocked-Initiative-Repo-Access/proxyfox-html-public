@@ -59,10 +59,56 @@
 
   const NativeWebSocket = self.WebSocket;
   const T = { CONNECT: 1, DATA: 2, CONTINUE: 3, CLOSE: 4, INFO: 5 };
-  const R = { VOLUNTARY: 0x02, NETWORK: 0x03, UNREACHABLE: 0x42, REFUSED: 0x44 };
+  const R = { VOLUNTARY: 0x02, NETWORK: 0x03, UNREACHABLE: 0x42, REFUSED: 0x44, BLOCKED: 0x48 };
   const BUFFER = 256; // packets a stream may send before it hears CONTINUE
   const MAX_DATA = 1 << 16; // bytes per DATA packet from a socket
   const dec = new TextDecoder();
+
+  // This device and the network it's on (localhost, the router, 192.168.x.x): closed to websites, as on
+  // Proxyfox's relays. A socket opened here comes from inside that network, so any site could otherwise
+  // reach the router, printers and programs that listen on this device. The checks are the relay's
+  // (worker/wisp-relay.js). To open them for yourself: __proxyfoxDirect.lan() in the console.
+  const LAN = 'proxyfox-iwa-lan';
+  let lan = false;
+  try { lan = localStorage.getItem(LAN) === '1'; } catch {}
+  const V4_BLOCKED = [ // [first address, prefix length]
+    ['0.0.0.0', 8], ['10.0.0.0', 8], ['100.64.0.0', 10], ['127.0.0.0', 8], ['169.254.0.0', 16], ['172.16.0.0', 12],
+    ['192.0.0.0', 24], ['192.0.2.0', 24], ['192.168.0.0', 16], ['198.18.0.0', 15], ['198.51.100.0', 24],
+    ['203.0.113.0', 24], ['224.0.0.0', 3], // 224/4 multicast and 240/4 reserved (with 255.255.255.255)
+  ].map(([ip, len]) => [v4Number(ip), len]);
+  function v4Number(dotted) {
+    return dotted.split('.').reduce((n, part) => n * 256 + Number(part), 0);
+  }
+  function v4Blocked(n) {
+    return V4_BLOCKED.some(([base, len]) => Math.floor(n / 2 ** (32 - len)) === Math.floor(base / 2 ** (32 - len)));
+  }
+  // The eight 16-bit groups of an IPv6 address in the URL parser's form (lowercase, :: for zeros).
+  function v6Groups(canonical) {
+    const [head, tail] = canonical.split('::');
+    const part = (s) => (s ? s.split(':').map((g) => parseInt(g, 16)) : []);
+    const front = part(head), back = tail === undefined ? [] : part(tail);
+    return [...front, ...new Array(8 - front.length - back.length).fill(0), ...back];
+  }
+  function v6Blocked(g) {
+    const embeddedV4 = (hi, lo) => v4Blocked(hi * 65536 + lo);
+    const zero = (from, to) => g.slice(from, to).every((x) => x === 0);
+    if (zero(0, 5) && g[5] === 0xffff) return embeddedV4(g[6], g[7]); // IPv4-mapped
+    if (zero(0, 6)) return true; // ::, ::1 and the old IPv4-compatible form
+    if (g[0] === 0x64 && g[1] === 0xff9b) return g[2] !== 0 || !zero(3, 6) || embeddedV4(g[6], g[7]); // NAT64
+    if (g[0] === 0x2002) return embeddedV4(g[1], g[2]); // 6to4
+    if (g[0] === 0x2001 && (g[1] === 0 || g[1] === 0xdb8)) return true; // Teredo, documentation
+    if (g[0] === 0x100 && zero(1, 4)) return true; // discard
+    return (g[0] & 0xfe00) === 0xfc00 || (g[0] & 0xffc0) === 0xfe80 || (g[0] & 0xffc0) === 0xfec0 || (g[0] & 0xff00) === 0xff00;
+  }
+  function blockedHost(host) {
+    const h = String(host).toLowerCase().replace(/^\[|\]$/g, '').replace(/\.$/, '');
+    if (!h || h === 'localhost' || h.endsWith('.localhost') || h.endsWith('.local') || h.endsWith('.internal')) return true;
+    let canonical;
+    try { canonical = new URL(h.includes(':') ? `http://[${h}]/` : `http://${h}/`).hostname; } catch { return true; } // not a host a browser would open
+    if (canonical.startsWith('[')) return v6Blocked(v6Groups(canonical.slice(1, -1)));
+    if (/^\d+\.\d+\.\d+\.\d+$/.test(canonical)) return v4Blocked(v4Number(canonical));
+    return false;
+  }
 
   const packet = (type, id, payload) => {
     const p = new Uint8Array(5 + payload.length);
@@ -158,11 +204,19 @@
       const s = { kind, socket: null, reader: null, writer: null, queue: [], sent: 0, done: false };
       this.streams.set(id, s);
       streamsOpened++;
+      if (!lan && blockedHost(host)) return void this.end(id, R.BLOCKED);
       try {
         s.socket = kind === 2
           ? new UDPSocket({ remoteAddress: host, remotePort: port })
           : new TCPSocket(host, port, { noDelay: true, keepAliveDelay: 60000 });
-        const { readable, writable } = await s.socket.opened;
+        const { readable, writable, remoteAddress } = await s.socket.opened;
+        // A public name that leads to a private address (a site can point its own there).
+        if (!lan && remoteAddress && blockedHost(remoteAddress) && !s.done) {
+          console.warn(`[proxyfox iwa] ${host} leads into this device's own network: closed`);
+          this.end(id, R.BLOCKED);
+          try { s.socket.close(); } catch {}
+          return;
+        }
         if (s.done) { try { s.socket.close(); } catch {} return; }
         s.writer = writable.getWriter();
         const queued = s.queue;
@@ -222,6 +276,6 @@
 
   self.WebSocket = DirectWisp;
   self.__proxyfoxNativeWebSocket = NativeWebSocket;
-  self.__proxyfoxDirect = { stats: () => ({ connections, streamsOpened }), relays: () => { try { localStorage.setItem(KEY, 'relays'); } catch {} location.reload(); }, direct: () => { try { localStorage.removeItem(KEY); } catch {} location.reload(); } };
+  self.__proxyfoxDirect = { stats: () => ({ connections, streamsOpened }), lan: (on = true) => { try { if (on) localStorage.setItem(LAN, '1'); else localStorage.removeItem(LAN); } catch {} location.reload(); }, relays: () => { try { localStorage.setItem(KEY, 'relays'); } catch {} location.reload(); }, direct: () => { try { localStorage.removeItem(KEY); } catch {} location.reload(); } };
   console.log('[proxyfox iwa] network: Direct Sockets, straight from this device (no WISP relay). __proxyfoxDirect.relays() goes back to the relays');
 })();
