@@ -47,7 +47,9 @@ self.addEventListener('fetch', (event) => {
   event.respondWith((async () => {
     const cache = await caches.open(CACHE);
     const fromNetwork = fetch(req).then(async (res) => {
-      if (res.ok && res.type === 'basic') await cache.put(key, res.clone()).catch(() => {});
+      // Patch 30: not a filter's block page or a Wi-Fi sign-in page, which answer 200 too: the kept loader
+      // was replaced by it, so without a network that page opened instead of the loader.
+      if (res.ok && res.type === 'basic' && (key !== url('loader.html') || (await res.clone().text()).includes('proxyfox.html.sig'))) await cache.put(key, res.clone()).catch(() => {});
       return res;
     });
     const timer = new Promise((resolve) => setTimeout(resolve, NETWORK_WAIT, null));
