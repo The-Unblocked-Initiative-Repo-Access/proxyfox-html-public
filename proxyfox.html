@@ -2728,7 +2728,7 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
           <label class="toggle"><input type="checkbox" id="opt-ublock"><span><b>Block ads with uBlock Origin</b><small>Stronger than Block ad servers, but slower to start. Press Install to download it (15 MB, through the relay); it stays on this device, and this switch then turns it on and off. Uninstall deletes it. It comes with its filter lists ready to use, so when Firefox starts with it on it blocks ads within seconds (about 7 seconds the first time, 3 at later launches, in testing), and it uses about 0.2 to 0.6 GB more memory. Its filter lists come with Prоxyfox's updates instead of updating by themselves. A downloaded file or single-thread mode doesn't save the profile, so there it downloads again at each launch. Once it's on, you can also change its settings in Firefox's Add-ons.</small></span></label>
           <div class="ublock-row" id="ublock-row"><button type="button" id="ublock-install">Install</button><small id="ublock-status" aria-live="polite"></small></div>
           <label class="field"><span>WISP server</span><small>WebSocket relay that Gecko's network stack (Necko) tunnels TCP through. Browsers cannot open raw sockets, so websites load through this relay. HTTPS stays encrypted end to end (Gecko does the encryption); plain HTTP pages are visible to the relay. Change it to use another relay, or clear it to load only local pages.</small><input type="text" id="opt-wisp" spellcheck="false" autocomplete="off"></label>
-          <label class="toggle"><input type="checkbox" id="opt-reopen"><span><b>Reopen your tabs</b><small>The tabs you had open come back when Firefox starts: the one you were on loads, the others load when you click them. Their Back and Forward history isn't kept. After Firefox stopped with an error, they wait for you to click Reopen tabs instead. On by default.</small></span></label>
+          <label class="toggle"><input type="checkbox" id="opt-reopen"><span><b>Reopen your tabs</b><small>The tabs you had open come back when Firefox starts, and each loads when you click it. Their Back and Forward history isn't kept. After Firefox stopped with an error, they wait for you to click Reopen tabs instead. On by default.</small></span></label>
           <label class="field"><span>Open after launch</span><small>The page the first tab opens, and the Home button. Empty: the Prоxyfox start page (search and common options). For example <code>https://example.com/</code>, or <code>about:home</code> for Firefox's own page.</small><input type="text" id="opt-start" spellcheck="false" autocomplete="off" placeholder="https://start.pr0xyfox.dev/"></label>
           <label class="field"><span>Search engine</span><small>What Firefox searches with when you type in the address bar. Google by default.</small><select id="opt-search"><option>Google</option><option>Bing</option><option>DuckDuckGo</option><option>Perplexity</option><option>Wikipedia (en)</option></select></label>
         </div>
@@ -3106,7 +3106,7 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
   }
 })();
 </script>
-<script type="application/json" id="asset-manifest">{"format":1,"assets":{"gecko.js":{"encoding":"ascii7x","encodedLength":92503,"compression":"zstd","stored":80360,"sha256":"8d77d18352a028b327f237d8f4f9919c95b25d1f9de10878e7327addba931a14","size":399519,"sha256Raw":"26c99f6a3fc9c3092a7fb5105997a9e26552eccee1b8a450d3d5e4cf6b61ee5a"},"chrome-assets.tar":{"encoding":"ascii7x","encodedLength":11953021,"blocks":23,"compression":"zstd","stored":10377533,"sha256":"3b815f8c6b61ffb9033f7916da9fc22b1d8341bd4117767a2fd4b61ed7d2a9a6","size":55581696,"sha256Raw":"b48167f521bbbc76932816e715feab76775bea5bd54fc69da3d96c4561e9ee64"},"gecko.wasm":{"encoding":"ascii7x","encodedLength":30934993,"blocks":59,"compression":"lzma","stored":26856950,"sha256":"f20a3faf3a8957555d71f4e87c8b45c3081d78ced4c2118c585e7f0f37c2a6ea","size":130131689,"sha256Raw":"be200d0d8496463e9084457c1a27313f0735c316b3a6dab073b5deb2451d766c"},"emoji.ttf":{"encoding":"ascii7x","encodedLength":2406145,"blocks":5,"compression":"lzma","stored":2089062,"sha256":"81a975e21aff02d9e0d39698345c5d3065164d453998176292bcf31318c4092f","size":5058876,"split":4931880,"sha256Raw":"3e51d279074e506afccf1b6fb4b576385b24bd20ebf94165308cd29825d46270"},"fonts.tar":{"encoding":"ascii7x","encodedLength":5184378,"blocks":10,"compression":"lzma","stored":4500987,"sha256":"e90ae68822a4136763ff8f012db4c714e2ffd16153bc040a200bdb396bdc304c","size":21709824,"split":21491006,"sha256Raw":"7825bf433b358bfc5a0652d866941364fe3210599f1dd9cb09857f455344f745"},"branding.tar":{"encoding":"ascii7x","encodedLength":404482,"compression":"zstd","stored":351257,"sha256":"ceca68b868fbb6d5e23b3bfa7990703e7c4a9c2e788629155d716152f99b51f4","size":623104,"sha256Raw":"3e2343e9f81fa7e634dafc1e120b99c0e0fe8fcdbdef9669cdb5b04d22461f24"},"mpl-source.zip":{"encoding":"ascii7x","encodedLength":1018456,"compression":"zstd","stored":884372,"sha256":"cbb6ef069fac7deacb05c4fe0c4810b00fbab36886aadebbeb143adb2689de2e","size":4614223,"sha256Raw":"850e0a5cfe8732c18fc4ec312b928090d1273eb918ede0e3ea8cbdb080e023a0"}},"build":{"firefoxWasmCommit":"bc69aaa5e2c5388bcf93a43b975b490bb940f4c0","geckoCommit":"ddb95fa1bb32e33d7ed8c6b615d83b0fb18eadd1","geckoVersion":"153.9.0","emscripten":"6.0.1","ublock":{"id":"uBlock0@raymondhill.net","version":"1.75.4","file":{"path":"ublock/1eb5f054aae2df7ac8cbc13076ecc2358aafccd4969224f2da41b61f137b4fff.tar.zst","stored":15464619,"sha256":"10c589bd334082810ab1ceb0d10f50c3a7512648a697df55bceff591841212a0","size":100191232,"sha256Raw":"1eb5f054aae2df7ac8cbc13076ecc2358aafccd4969224f2da41b61f137b4fff"}},"brandName":"Proxyfox","brandIcon":"2c126088a9210f3dceb643d75cf946b071e376f7d66c27baea86ee1bd40e1e64","date":"2026-12-23","defaultWisp":"","jitFunctions":[193110,193114,193135,193140,193159,193160,193161,193162,193163,193164,193165,193166,193167,193168,193169,193170,193171,193172,193173,193174,193175,193176,193177,193178,193179,193180,193181,193182,193183,193184,193185,193186,193187,193188,193189,193190,193191,193192,193193,193194,193195,193196,193197,193198,193199,193200,193201,193202,193203,193204,193205,193206,193207,193208,193209,193210,193211,193212,193213,193214,193215,193216,193217,193218,193219,193220,193221,193222,193223,193224,193225,193226,193227,193228,193229,193230,193231,193232,193233,193234],"wispsHidden":"󠅋󠄒󠅧󠅣󠅣󠄪󠄟󠄟󠅣󠅩󠅞󠅓󠄞󠅓󠅟󠅔󠅕󠅔󠅒󠅩󠅪󠅑󠅓󠅘󠄞󠅓󠅟󠅝󠄟󠄒󠄜󠄒󠅧󠅣󠅣󠄪󠄟󠄟󠅖󠅧󠄞󠅓󠅟󠅔󠅕󠅔󠅒󠅩󠅪󠅑󠅓󠅘󠄞󠅓󠅟󠅝󠄟󠄒󠄜󠄒󠅧󠅣󠅣󠄪󠄟󠄟󠅑󠅠󠅙󠄞󠅪󠅑󠅛󠅑󠄡󠄣󠄞󠅓󠅟󠅝󠄟󠅑󠅠󠅙󠄟󠄒󠄜󠄒󠅧󠅣󠅣󠄪󠄟󠄟󠅙󠅤󠅓󠅟󠅔󠅕󠄞󠅖󠅩󠅙󠄟󠅑󠅠󠅙󠄟󠄒󠄜󠄒󠅧󠅣󠅣󠄪󠄟󠄟󠅕󠅜󠅛󠅑󠅝󠅙󠅣󠅔󠄞󠅟󠅞󠅜󠅙󠅞󠅕󠄟󠅑󠅠󠅙󠄟󠄒󠄜󠄒󠅧󠅣󠅣󠄪󠄟󠄟󠅪󠅑󠅛󠅑󠅟󠅞󠄞󠅤󠅟󠅠󠄟󠅑󠅠󠅙󠄟󠄒󠄜󠄒󠅧󠅣󠅣󠄪󠄟󠄟󠅪󠅑󠅛󠅑󠄞󠅙󠅞󠅔󠅕󠅦󠅣󠄞󠅙󠅞󠄟󠅑󠅠󠅙󠄟󠄒󠄜󠄒󠅧󠅣󠅣󠄪󠄟󠄟󠅓󠅑󠅣󠅑󠅔󠅙󠅠󠅙󠅪󠅪󠅑󠅗󠅑󠅜󠅜󠅟󠅧󠅑󠅩󠅟󠅘󠅙󠅟󠄞󠅓󠅟󠅝󠄟󠅑󠅠󠅙󠄟󠄒󠄜󠄒󠅧󠅣󠅣󠄪󠄟󠄟󠅣󠅕󠅓󠅥󠅢󠅜󠅩󠄞󠅓󠅜󠅟󠅥󠅔󠄟󠅑󠅠󠅙󠄟󠄒󠄜󠄒󠅧󠅣󠅣󠄪󠄟󠄟󠅪󠅑󠅛󠅑󠄞󠅜󠅟󠅜󠄟󠅑󠅠󠅙󠄟󠄒󠄜󠄒󠅧󠅣󠅣󠄪󠄟󠄟󠅙󠅤󠅓󠅟󠅔󠅕󠄞󠅜󠅑󠅤󠄟󠅑󠅠󠅙󠄟󠄒󠄜󠄒󠅧󠅣󠅣󠄪󠄟󠄟󠅦󠅠󠅣󠄝󠄠󠄤󠄨󠄤󠄤󠄩󠅕󠄥󠄞󠅦󠅠󠅣󠄞󠅟󠅦󠅘󠄞󠅥󠅣󠄟󠅑󠅠󠅙󠄟󠄒󠄜󠄒󠅧󠅣󠅣󠄪󠄟󠄟󠅘󠅧󠄞󠅙󠅤󠅓󠅟󠅔󠅕󠄞󠅦󠅙󠅠󠄟󠅑󠅠󠅙󠄟󠄒󠄜󠄒󠅧󠅣󠅣󠄪󠄟󠄟󠄠󠄞󠅜󠅙󠅞󠅛󠅣󠄞󠅗󠅟󠅙󠅞󠅤󠅟󠅣󠅠󠅑󠅓󠅕󠄞󠅑󠅠󠅠󠄟󠅧󠅙󠅣󠅠󠄟󠄒󠄜󠄒󠅧󠅣󠅣󠄪󠄟󠄟󠄠󠄠󠄞󠅜󠅙󠅞󠅛󠅣󠄞󠅗󠅟󠅙󠅞󠅤󠅟󠅣󠅠󠅑󠅓󠅕󠄞󠅑󠅠󠅠󠄟󠅧󠅙󠅣󠅠󠄟󠄒󠄜󠄒󠅧󠅣󠅣󠄪󠄟󠄟󠄠󠅑󠅠󠅙󠄞󠅘󠅖󠅘󠅔󠅗󠅣󠅦󠅔󠅘󠅣󠅒󠅣󠅖󠅚󠅒󠅖󠅒󠅖󠅘󠅔󠅦󠅔󠄞󠅜󠅙󠅞󠅛󠅣󠄞󠅗󠅟󠅙󠅞󠅤󠅟󠅣󠅠󠅑󠅓󠅕󠄞󠅑󠅠󠅠󠄟󠅧󠅙󠅣󠅠󠄟󠄒󠄜󠄒󠅧󠅣󠅣󠄪󠄟󠄟󠄠󠅔󠅕󠅦󠄞󠅘󠅖󠅘󠅔󠅗󠅣󠅦󠅔󠅘󠅣󠅒󠅣󠅖󠅚󠅒󠅖󠅒󠅖󠅘󠅔󠅦󠅔󠄞󠅜󠅙󠅞󠅛󠅣󠄞󠅗󠅟󠅙󠅞󠅤󠅟󠅣󠅠󠅑󠅓󠅕󠄞󠅑󠅠󠅠󠄟󠅧󠅙󠅣󠅠󠄟󠄒󠄜󠄒󠅧󠅣󠅣󠄪󠄟󠄟󠄠󠅕󠄩󠅔󠄦󠄨󠄧󠄤󠄝󠄩󠅑󠅕󠄨󠄝󠄤󠅓󠅔󠄨󠄝󠄨󠄩󠄢󠅖󠄝󠄠󠄨󠄡󠅕󠄦󠅕󠄩󠅒󠄣󠅔󠄥󠅔󠄞󠅔󠅕󠅦󠄞󠅔󠅕󠅦󠄞󠅗󠅘󠅖󠅓󠅘󠅥󠅚󠅕󠅔󠅥󠅚󠅘󠅒󠅘󠅢󠅕󠄞󠅜󠅙󠅞󠅛󠅣󠄞󠅗󠅟󠅙󠅞󠅤󠅟󠅣󠅠󠅑󠅓󠅕󠄞󠅑󠅠󠅠󠄟󠅧󠅙󠅣󠅠󠄟󠄒󠄜󠄒󠅧󠅣󠅣󠄪󠄟󠄟󠄠󠅣󠅤󠅑󠅤󠅥󠅣󠄞󠅧󠅧󠅧󠅗󠅘󠅖󠅓󠅘󠅥󠅚󠅕󠅔󠅥󠅚󠅘󠅒󠅘󠅢󠅕󠄞󠅜󠅙󠅞󠅛󠅣󠄞󠅗󠅟󠅙󠅞󠅤󠅟󠅣󠅠󠅑󠅓󠅕󠄞󠅑󠅠󠅠󠄟󠅧󠅙󠅣󠅠󠄟󠄒󠄜󠄒󠅧󠅣󠅣󠄪󠄟󠄟󠄠󠅧󠅧󠅗󠅘󠅖󠅓󠅘󠅥󠅚󠅕󠅔󠅥󠅚󠅘󠅒󠅘󠅢󠅕󠄞󠅜󠅙󠅞󠅛󠅣󠄞󠅗󠅟󠅙󠅞󠅤󠅟󠅣󠅠󠅑󠅓󠅕󠄞󠅑󠅠󠅠󠄟󠅧󠅙󠅣󠅠󠄟󠄒󠄜󠄒󠅧󠅣󠅣󠄪󠄟󠄟󠄠󠅧󠅧󠅧󠄞󠅥󠅠󠅔󠅑󠅤󠅕󠄞󠅑󠅣󠅣󠅕󠅤󠅣󠄞󠅑󠅞󠅩󠅤󠅘󠅙󠅞󠅗󠄞󠅜󠅙󠅞󠅛󠅣󠄞󠅗󠅟󠅙󠅞󠅤󠅟󠅣󠅠󠅑󠅓󠅕󠄞󠅑󠅠󠅠󠄟󠅧󠅙󠅣󠅠󠄟󠄒󠄜󠄒󠅧󠅣󠅣󠄪󠄟󠄟󠄠󠅧󠅧󠅧󠄞󠅧󠅧󠅧󠄞󠅧󠅧󠅗󠅘󠅖󠅓󠅘󠅥󠅚󠅕󠅔󠅥󠅚󠅘󠅒󠅘󠅢󠅕󠄞󠅜󠅙󠅞󠅛󠅣󠄞󠅗󠅟󠅙󠅞󠅤󠅟󠅣󠅠󠅑󠅓󠅕󠄞󠅑󠅠󠅠󠄟󠅧󠅙󠅣󠅠󠄟󠄒󠄜󠄒󠅧󠅣󠅣󠄪󠄟󠄟󠄡󠄞󠅜󠅙󠅞󠅛󠅣󠄞󠅗󠅟󠅙󠅞󠅤󠅟󠅣󠅠󠅑󠅓󠅕󠄞󠅑󠅠󠅠󠄟󠅧󠅙󠅣󠅠󠄟󠄒󠄜󠄒󠅧󠅣󠅣󠄪󠄟󠄟󠄡󠄠󠄠󠄞󠅜󠅙󠅞󠅛󠅣󠄞󠅗󠅟󠅙󠅞󠅤󠅟󠅣󠅠󠅑󠅓󠅕󠄞󠅑󠅠󠅠󠄟󠅧󠅙󠅣󠅠󠄟󠄒󠄜󠄒󠅧󠅣󠅣󠄪󠄟󠄟󠄡󠄠󠄠󠄠󠄞󠅜󠅙󠅞󠅛󠅣󠄞󠅗󠅟󠅙󠅞󠅤󠅟󠅣󠅠󠅑󠅓󠅕󠄞󠅑󠅠󠅠󠄟󠅧󠅙󠅣󠅠󠄟󠄒󠄜󠄒󠅧󠅣󠅣󠄪󠄟󠄟󠄡󠅣󠅤󠅑󠅗󠅙󠅞󠅗󠄞󠅧󠅧󠅧󠅗󠅘󠅖󠅓󠅘󠅥󠅚󠅕󠅔󠅥󠅚󠅘󠅒󠅘󠅢󠅕󠄞󠅜󠅙󠅞󠅛󠅣󠄞󠅗󠅟󠅙󠅞󠅤󠅟󠅣󠅠󠅑󠅓󠅕󠄞󠅑󠅠󠅠󠄟󠅧󠅙󠅣󠅠󠄟󠄒󠄜󠄒󠅧󠅣󠅣󠄪󠄟󠄟󠄡󠅥󠅠󠅔󠅑󠅤󠅕󠄞󠅑󠅔󠅝󠅙󠅞󠄞󠅧󠅧󠅧󠄞󠅘󠅣󠅔󠅜󠅛󠅣󠅜󠅔󠅛󠅖󠄞󠅜󠅙󠅞󠅛󠅣󠄞󠅗󠅟󠅙󠅞󠅤󠅟󠅣󠅠󠅑󠅓󠅕󠄞󠅑󠅠󠅠󠄟󠅧󠅙󠅣󠅠󠄟󠄒󠄜󠄒󠅧󠅣󠅣󠄪󠄟󠄟󠄡󠅥󠅠󠅔󠅑󠅤󠅕󠄞󠅑󠅠󠅙󠄞󠅗󠅘󠅖󠅓󠅘󠅥󠅚󠅕󠅔󠅥󠅚󠅘󠅒󠅘󠅢󠅕󠄞󠅜󠅙󠅞󠅛󠅣󠄞󠅗󠅟󠅙󠅞󠅤󠅟󠅣󠅠󠅑󠅓󠅕󠄞󠅑󠅠󠅠󠄟󠅧󠅙󠅣󠅠󠄟󠄒󠄜󠄒󠅧󠅣󠅣󠄪󠄟󠄟󠄡󠅧󠅧󠅧󠄞󠅥󠅠󠅔󠅑󠅤󠅕󠄞󠅣󠅤󠅑󠅗󠅙󠅞󠅗󠄞󠅧󠅧󠅧󠄞󠅘󠅖󠅘󠅚󠄞󠅜󠅙󠅞󠅛󠅣󠄞󠅗󠅟󠅙󠅞󠅤󠅟󠅣󠅠󠅑󠅓󠅕󠄞󠅑󠅠󠅠󠄟󠅧󠅙󠅣󠅠󠄟󠄒󠄜󠄒󠅧󠅣󠅣󠄪󠄟󠄟󠄢󠄡󠅥󠅠󠅔󠅑󠅤󠅕󠄞󠅑󠅠󠅙󠄞󠅗󠅘󠅖󠅓󠅘󠅥󠅚󠅕󠅔󠅥󠅚󠅘󠅒󠅘󠅢󠅕󠄞󠅜󠅙󠅞󠅛󠅣󠄞󠅗󠅟󠅙󠅞󠅤󠅟󠅣󠅠󠅑󠅓󠅕󠄞󠅑󠅠󠅠󠄟󠅧󠅙󠅣󠅠󠄟󠄒󠄜󠄒󠅧󠅣󠅣󠄪󠄟󠄟󠄢󠄢󠄞󠅜󠅙󠅞󠅛󠅣󠄞󠅗󠅟󠅙󠅞󠅤󠅟󠅣󠅠󠅑󠅓󠅕󠄞󠅑󠅠󠅠󠄟󠅧󠅙󠅣󠅠󠄟󠄒󠄜󠄒󠅧󠅣󠅣󠄪󠄟󠄟󠄢󠄤󠄞󠅜󠅙󠅞󠅛󠅣󠄞󠅗󠅟󠅙󠅞󠅤󠅟󠅣󠅠󠅑󠅓󠅕󠄞󠅑󠅠󠅠󠄟󠅧󠅙󠅣󠅠󠄟󠄒󠄜󠄒󠅧󠅣󠅣󠄪󠄟󠄟󠄢󠄩󠅧󠅧󠅧󠅔󠅟󠅕󠅣󠄝󠅞󠅟󠄝󠅕󠅨󠅙󠅣󠅤󠄣󠄣󠄞󠅑󠅞󠅩󠅤󠅘󠅙󠅞󠅗󠄞󠅜󠅙󠅞󠅛󠅣󠄞󠅗󠅟󠅙󠅞󠅤󠅟󠅣󠅠󠅑󠅓󠅕󠄞󠅑󠅠󠅠󠄟󠅧󠅙󠅣󠅠󠄟󠄒󠄜󠄒󠅧󠅣󠅣󠄪󠄟󠄟󠄢󠅥󠅠󠅔󠅑󠅤󠅕󠄞󠄣󠄣󠄞󠅧󠅧󠅗󠅘󠅖󠅓󠅘󠅥󠅚󠅕󠅔󠅥󠅚󠅘󠅒󠅘󠅢󠅕󠄞󠅜󠅙󠅞󠅛󠅣󠄞󠅗󠅟󠅙󠅞󠅤󠅟󠅣󠅠󠅑󠅓󠅕󠄞󠅑󠅠󠅠󠄟󠅧󠅙󠅣󠅠󠄟󠄒󠄜󠄒󠅧󠅣󠅣󠄪󠄟󠄟󠄢󠅥󠅠󠅔󠅑󠅤󠅕󠄞󠅑󠅔󠅝󠅙󠅞󠄞󠅕󠅞󠄞󠅑󠅞󠅩󠅤󠅘󠅙󠅞󠅗󠄞󠅜󠅙󠅞󠅛󠅣󠄞󠅗󠅟󠅙󠅞󠅤󠅟󠅣󠅠󠅑󠅓󠅕󠄞󠅑󠅠󠅠󠄟󠅧󠅙󠅣󠅠󠄟󠄒󠄜󠄒󠅧󠅣󠅣󠄪󠄟󠄟󠄢󠅥󠅠󠅔󠅑󠅤󠅕󠄞󠅧󠅧󠅧󠄞󠅑󠅔󠅝󠅙󠅞󠄞󠅕󠅞󠄞󠅑󠅞󠅩󠅤󠅘󠅙󠅞󠅗󠄞󠅜󠅙󠅞󠅛󠅣󠄞󠅗󠅟󠅙󠅞󠅤󠅟󠅣󠅠󠅑󠅓󠅕󠄞󠅑󠅠󠅠󠄟󠅧󠅙󠅣󠅠󠄟󠄒󠄜󠄒󠅧󠅣󠅣󠄪󠄟󠄟󠄢󠅥󠅠󠅔󠅑󠅤󠅕󠄞󠅧󠅧󠅧󠄞󠅧󠅧󠅧󠄞󠅔󠅕󠅦󠄞󠅔󠅕󠅦󠄞󠅖󠅙󠅢󠅣󠅤󠄞󠅜󠅙󠅞󠅛󠅣󠄞󠅗󠅟󠅙󠅞󠅤󠅟󠅣󠅠󠅑󠅓󠅕󠄞󠅑󠅠󠅠󠄟󠅧󠅙󠅣󠅠󠄟󠄒󠄜󠄒󠅧󠅣󠅣󠄪󠄟󠄟󠄢󠅥󠅠󠅔󠅑󠅤󠅕󠄞󠅨󠅗󠅙󠅙󠅞󠅗󠅘󠅖󠅓󠅘󠅥󠅚󠅕󠅔󠅥󠅚󠅘󠅒󠅘󠅢󠅕󠄞󠅜󠅙󠅞󠅛󠅣󠄞󠅗󠅟󠅙󠅞󠅤󠅟󠅣󠅠󠅑󠅓󠅕󠄞󠅑󠅠󠅠󠄟󠅧󠅙󠅣󠅠󠄟󠄒󠄜󠄒󠅧󠅣󠅣󠄪󠄟󠄟󠄢󠅧󠅧󠅧󠄞󠅔󠅟󠅕󠅣󠄝󠅞󠅟󠄝󠅕󠅨󠅙󠅣󠅤󠄣󠄣󠄞󠅧󠅧󠅧󠄞󠅘󠅖󠅘󠅚󠄞󠅜󠅙󠅞󠅛󠅣󠄞󠅗󠅟󠅙󠅞󠅤󠅟󠅣󠅠󠅑󠅓󠅕󠄞󠅑󠅠󠅠󠄟󠅧󠅙󠅣󠅠󠄟󠄒󠄜󠄒󠅧󠅣󠅣󠄪󠄟󠄟󠄢󠅧󠅧󠅧󠄞󠅧󠅧󠅧󠄞󠅧󠅧󠅧󠅧󠅧󠅧󠄞󠅧󠅧󠅧󠄞󠅧󠅧󠅧󠄞󠅖󠅙󠅢󠅣󠅤󠄞󠅜󠅙󠅞󠅛󠅣󠄞󠅗󠅟󠅙󠅞󠅤󠅟󠅣󠅠󠅑󠅓󠅕󠄞󠅑󠅠󠅠󠄟󠅧󠅙󠅣󠅠󠄟󠄒󠄜󠄒󠅧󠅣󠅣󠄪󠄟󠄟󠄣󠄢󠅥󠅠󠅔󠅑󠅤󠅕󠄞󠅧󠅧󠅧󠄞󠅑󠅔󠅝󠅙󠅞󠄞󠅕󠅞󠄞󠅑󠅞󠅩󠅤󠅘󠅙󠅞󠅗󠄞󠅜󠅙󠅞󠅛󠅣󠄞󠅗󠅟󠅙󠅞󠅤󠅟󠅣󠅠󠅑󠅓󠅕󠄞󠅑󠅠󠅠󠄟󠅧󠅙󠅣󠅠󠄟󠄒󠄜󠄒󠅧󠅣󠅣󠄪󠄟󠄟󠄣󠄢󠅥󠅠󠅔󠅑󠅤󠅕󠄞󠅨󠅗󠅙󠅙󠅞󠅗󠅘󠅖󠅓󠅘󠅥󠅚󠅕󠅔󠅥󠅚󠅘󠅒󠅘󠅢󠅕󠄞󠅜󠅙󠅞󠅛󠅣󠄞󠅗󠅟󠅙󠅞󠅤󠅟󠅣󠅠󠅑󠅓󠅕󠄞󠅑󠅠󠅠󠄟󠅧󠅙󠅣󠅠󠄟󠄒󠄜󠄒󠅧󠅣󠅣󠄪󠄟󠄟󠄣󠄣󠄞󠅧󠅧󠅗󠅘󠅖󠅓󠅘󠅥󠅚󠅕󠅔󠅥󠅚󠅘󠅒󠅘󠅢󠅕󠄞󠅜󠅙󠅞󠅛󠅣󠄞󠅗󠅟󠅙󠅞󠅤󠅟󠅣󠅠󠅑󠅓󠅕󠄞󠅑󠅠󠅠󠄟󠅧󠅙󠅣󠅠󠄟󠄒󠄜󠄒󠅧󠅣󠅣󠄪󠄟󠄟󠄣󠄦󠅥󠅠󠅔󠅑󠅤󠅕󠄞󠅙󠅛󠅗󠅡󠅓󠅗󠅨󠅠󠅙󠅠󠅕󠅞󠄞󠅑󠅞󠅩󠅤󠅘󠅙󠅞󠅗󠄞󠅜󠅙󠅞󠅛󠅣󠄞󠅗󠅟󠅙󠅞󠅤󠅟󠅣󠅠󠅑󠅓󠅕󠄞󠅑󠅠󠅠󠄟󠅧󠅙󠅣󠅠󠄟󠄒󠄜󠄒󠅧󠅣󠅣󠄪󠄟󠄟󠄣󠅥󠅠󠅔󠅑󠅤󠅕󠄞󠅑󠅔󠅝󠅙󠅞󠄞󠅗󠅘󠅖󠅓󠅘󠅥󠅚󠅕󠅔󠅥󠅚󠅘󠅒󠅘󠅢󠅕󠄞󠅜󠅙󠅞󠅛󠅣󠄞󠅗󠅟󠅙󠅞󠅤󠅟󠅣󠅠󠅑󠅓󠅕󠄞󠅑󠅠󠅠󠄟󠅧󠅙󠅣󠅠󠄟󠄒󠄜󠄒󠅧󠅣󠅣󠄪󠄟󠄟󠄣󠅥󠅠󠅔󠅑󠅤󠅕󠄞󠅥󠅠󠅔󠅑󠅤󠅕󠄞󠅑󠅔󠅝󠅙󠅞󠄞󠅕󠅕󠅕󠅕󠅘󠅗󠅦󠅚󠅖󠄞󠅜󠅙󠅞󠅛󠅣󠄞󠅗󠅟󠅙󠅞󠅤󠅟󠅣󠅠󠅑󠅓󠅕󠄞󠅑󠅠󠅠󠄟󠅧󠅙󠅣󠅠󠄟󠄒󠄜󠄒󠅧󠅣󠅣󠄪󠄟󠄟󠄣󠅥󠅠󠅔󠅑󠅤󠅕󠄞󠅥󠅠󠅔󠅑󠅤󠅕󠄞󠅕󠅞󠄞󠅘󠅖󠅘󠅚󠄞󠅜󠅙󠅞󠅛󠅣󠄞󠅗󠅟󠅙󠅞󠅤󠅟󠅣󠅠󠅑󠅓󠅕󠄞󠅑󠅠󠅠󠄟󠅧󠅙󠅣󠅠󠄟󠄒󠄜󠄒󠅧󠅣󠅣󠄪󠄟󠄟󠄣󠅥󠅠󠅔󠅑󠅤󠅕󠄞󠅥󠅠󠅔󠅑󠅤󠅕󠄞󠅣󠅤󠅑󠅤󠅥󠅣󠄞󠅑󠅞󠅩󠅤󠅘󠅙󠅞󠅗󠄞󠅜󠅙󠅞󠅛󠅣󠄞󠅗󠅟󠅙󠅞󠅤󠅟󠅣󠅠󠅑󠅓󠅕󠄞󠅑󠅠󠅠󠄟󠅧󠅙󠅣󠅠󠄟󠄒󠄜󠄒󠅧󠅣󠅣󠄪󠄟󠄟󠄣󠅥󠅠󠅔󠅑󠅤󠅕󠄞󠅥󠅠󠅔󠅑󠅤󠅕󠄞󠅧󠅧󠅧󠄞󠅧󠅧󠅧󠄞󠅕󠅞󠄞󠅘󠅖󠅘󠅚󠄞󠅜󠅙󠅞󠅛󠅣󠄞󠅗󠅟󠅙󠅞󠅤󠅟󠅣󠅠󠅑󠅓󠅕󠄞󠅑󠅠󠅠󠄟󠅧󠅙󠅣󠅠󠄟󠄒󠄜󠄒󠅧󠅣󠅣󠄪󠄟󠄟󠄣󠅥󠅠󠅔󠅑󠅤󠅕󠄞󠅥󠅠󠅔󠅑󠅤󠅕󠄞󠅧󠅧󠅧󠄞󠅧󠅧󠅧󠄞󠅧󠅕󠅒󠅝󠅑󠅙󠅜󠄞󠅜󠅙󠅞󠅛󠅣󠄞󠅗󠅟󠅙󠅞󠅤󠅟󠅣󠅠󠅑󠅓󠅕󠄞󠅑󠅠󠅠󠄟󠅧󠅙󠅣󠅠󠄟󠄒󠄜󠄒󠅧󠅣󠅣󠄪󠄟󠄟󠄣󠅥󠅠󠅔󠅑󠅤󠅕󠄞󠅧󠅧󠅧󠄞󠅑󠅔󠅝󠅙󠅞󠄞󠅕󠅞󠄞󠅕󠅕󠅕󠅕󠅘󠅗󠅦󠅚󠅖󠄞󠅜󠅙󠅞󠅛󠅣󠄞󠅗󠅟󠅙󠅞󠅤󠅟󠅣󠅠󠅑󠅓󠅕󠄞󠅑󠅠󠅠󠄟󠅧󠅙󠅣󠅠󠄟󠄒󠄜󠄒󠅧󠅣󠅣󠄪󠄟󠄟󠄤󠄣󠄢󠅥󠅠󠅔󠅑󠅤󠅕󠄞󠅧󠅧󠅧󠄞󠅑󠅔󠅝󠅙󠅞󠄞󠅕󠅞󠄞󠅑󠅞󠅩󠅤󠅘󠅙󠅞󠅗󠄞󠅜󠅙󠅞󠅛󠅣󠄞󠅗󠅟󠅙󠅞󠅤󠅟󠅣󠅠󠅑󠅓󠅕󠄞󠅑󠅠󠅠󠄟󠅧󠅙󠅣󠅠󠄟󠄒󠄜󠄒󠅧󠅣󠅣󠄪󠄟󠄟󠄤󠄣󠅥󠅠󠅔󠅑󠅤󠅕󠄞󠅑󠅔󠅝󠅙󠅞󠄞󠅗󠅘󠅖󠅓󠅘󠅥󠅚󠅕󠅔󠅥󠅚󠅘󠅒󠅘󠅢󠅕󠄞󠅜󠅙󠅞󠅛󠅣󠄞󠅗󠅟󠅙󠅞󠅤󠅟󠅣󠅠󠅑󠅓󠅕󠄞󠅑󠅠󠅠󠄟󠅧󠅙󠅣󠅠󠄟󠄒󠄜󠄒󠅧󠅣󠅣󠄪󠄟󠄟󠄤󠄣󠅥󠅠󠅔󠅑󠅤󠅕󠄞󠅥󠅠󠅔󠅑󠅤󠅕󠄞󠅑󠅔󠅝󠅙󠅞󠄞󠅕󠅕󠅕󠅕󠅘󠅗󠅦󠅚󠅖󠄞󠅜󠅙󠅞󠅛󠅣󠄞󠅗󠅟󠅙󠅞󠅤󠅟󠅣󠅠󠅑󠅓󠅕󠄞󠅑󠅠󠅠󠄟󠅧󠅙󠅣󠅠󠄟󠄒󠄜󠄒󠅧󠅣󠅣󠄪󠄟󠄟󠄤󠅑󠅔󠅝󠅙󠅞󠄞󠅧󠅧󠅧󠄞󠅔󠅟󠅕󠅣󠄝󠅞󠅟󠄝󠅕󠅨󠅙󠅣󠅤󠄣󠄣󠄞󠅘󠅖󠅘󠅚󠄞󠅜󠅙󠅞󠅛󠅣󠄞󠅗󠅟󠅙󠅞󠅤󠅟󠅣󠅠󠅑󠅓󠅕󠄞󠅑󠅠󠅠󠄟󠅧󠅙󠅣󠅠󠄟󠄒󠄜󠄒󠅧󠅣󠅣󠄪󠄟󠄟󠄤󠅥󠅠󠅔󠅑󠅤󠅕󠄞󠅑󠅠󠅙󠄞󠅧󠅧󠅧󠅗󠅘󠅖󠅓󠅘󠅥󠅚󠅕󠅔󠅥󠅚󠅘󠅒󠅘󠅢󠅕󠄞󠅜󠅙󠅞󠅛󠅣󠄞󠅗󠅟󠅙󠅞󠅤󠅟󠅣󠅠󠅑󠅓󠅕󠄞󠅑󠅠󠅠󠄟󠅧󠅙󠅣󠅠󠄟󠄒󠄜󠄒󠅧󠅣󠅣󠄪󠄟󠄟󠄤󠅥󠅠󠅔󠅑󠅤󠅕󠄞󠅥󠅠󠅔󠅑󠅤󠅕󠄞󠅑󠅠󠅙󠄞󠅑󠅞󠅩󠅤󠅘󠅙󠅞󠅗󠄞󠅜󠅙󠅞󠅛󠅣󠄞󠅗󠅟󠅙󠅞󠅤󠅟󠅣󠅠󠅑󠅓󠅕󠄞󠅑󠅠󠅠󠄟󠅧󠅙󠅣󠅠󠄟󠄒󠄜󠄒󠅧󠅣󠅣󠄪󠄟󠄟󠄤󠅥󠅠󠅔󠅑󠅤󠅕󠄞󠅥󠅠󠅔󠅑󠅤󠅕󠄞󠅡󠅔󠅠󠅪󠅕󠅧󠅧󠅖󠅙󠅢󠅣󠅤󠄞󠅜󠅙󠅞󠅛󠅣󠄞󠅗󠅟󠅙󠅞󠅤󠅟󠅣󠅠󠅑󠅓󠅕󠄞󠅑󠅠󠅠󠄟󠅧󠅙󠅣󠅠󠄟󠄒󠄜󠄒󠅧󠅣󠅣󠄪󠄟󠄟󠄤󠅥󠅠󠅔󠅑󠅤󠅕󠄞󠅥󠅠󠅔󠅑󠅤󠅕󠄞󠅡󠅔󠅠󠅪󠅕󠅧󠅧󠅧󠅧󠅧󠄞󠅖󠅙󠅢󠅣󠅤󠄞󠅜󠅙󠅞󠅛󠅣󠄞󠅗󠅟󠅙󠅞󠅤󠅟󠅣󠅠󠅑󠅓󠅕󠄞󠅑󠅠󠅠󠄟󠅧󠅙󠅣󠅠󠄟󠄒󠄜󠄒󠅧󠅣󠅣󠄪󠄟󠄟󠄤󠅥󠅠󠅔󠅑󠅤󠅕󠄞󠅥󠅠󠅔󠅑󠅤󠅕󠄞󠅧󠅧󠅧󠄞󠅑󠅠󠅙󠄞󠅑󠅞󠅩󠅤󠅘󠅙󠅞󠅗󠄞󠅜󠅙󠅞󠅛󠅣󠄞󠅗󠅟󠅙󠅞󠅤󠅟󠅣󠅠󠅑󠅓󠅕󠄞󠅑󠅠󠅠󠄟󠅧󠅙󠅣󠅠󠄟󠄒󠄜󠄒󠅧󠅣󠅣󠄪󠄟󠄟󠄤󠅥󠅠󠅔󠅑󠅤󠅕󠄞󠅥󠅠󠅔󠅑󠅤󠅕󠄞󠅧󠅧󠅧󠄞󠅧󠅧󠅧󠄞󠅧󠅧󠅧󠄞󠅘󠅖󠅘󠅚󠄞󠅜󠅙󠅞󠅛󠅣󠄞󠅗󠅟󠅙󠅞󠅤󠅟󠅣󠅠󠅑󠅓󠅕󠄞󠅑󠅠󠅠󠄟󠅧󠅙󠅣󠅠󠄟󠄒󠄜󠄒󠅧󠅣󠅣󠄪󠄟󠄟󠄤󠅥󠅠󠅔󠅑󠅤󠅕󠄞󠅧󠅧󠅧󠄞󠅧󠅧󠅧󠄞󠅑󠅔󠅝󠅙󠅞󠄞󠅧󠅧󠅧󠄞󠅖󠅙󠅢󠅣󠅤󠄞󠅜󠅙󠅞󠅛󠅣󠄞󠅗󠅟󠅙󠅞󠅤󠅟󠅣󠅠󠅑󠅓󠅕󠄞󠅑󠅠󠅠󠄟󠅧󠅙󠅣󠅠󠄟󠄒󠄜󠄒󠅧󠅣󠅣󠄪󠄟󠄟󠄥󠄞󠅜󠅙󠅞󠅛󠅣󠄞󠅗󠅟󠅙󠅞󠅤󠅟󠅣󠅠󠅑󠅓󠅕󠄞󠅑󠅠󠅠󠄟󠅧󠅙󠅣󠅠󠄟󠄒󠄜󠄒󠅧󠅣󠅣󠄪󠄟󠄟󠄥󠄤󠄣󠅥󠅠󠅔󠅑󠅤󠅕󠄞󠅥󠅠󠅔󠅑󠅤󠅕󠄞󠅑󠅔󠅝󠅙󠅞󠄞󠅕󠅕󠅕󠅕󠅘󠅗󠅦󠅚󠅖󠄞󠅜󠅙󠅞󠅛󠅣󠄞󠅗󠅟󠅙󠅞󠅤󠅟󠅣󠅠󠅑󠅓󠅕󠄞󠅑󠅠󠅠󠄟󠅧󠅙󠅣󠅠󠄟󠄒󠄜󠄒󠅧󠅣󠅣󠄪󠄟󠄟󠄥󠄤󠅥󠅠󠅔󠅑󠅤󠅕󠄞󠅧󠅧󠅧󠄞󠅧󠅧󠅧󠄞󠅑󠅔󠅝󠅙󠅞󠄞󠅧󠅧󠅧󠄞󠅖󠅙󠅢󠅣󠅤󠄞󠅜󠅙󠅞󠅛󠅣󠄞󠅗󠅟󠅙󠅞󠅤󠅟󠅣󠅠󠅑󠅓󠅕󠄞󠅑󠅠󠅠󠄟󠅧󠅙󠅣󠅠󠄟󠄒󠄜󠄒󠅧󠅣󠅣󠄪󠄟󠄟󠄥󠄨󠅥󠅠󠅔󠅑󠅤󠅕󠄞󠅥󠅠󠅔󠅑󠅤󠅕󠄞󠅑󠅔󠅝󠅙󠅞󠄞󠅘󠅣󠅔󠅜󠅛󠅣󠅜󠅔󠅛󠅖󠄞󠅜󠅙󠅞󠅛󠅣󠄞󠅗󠅟󠅙󠅞󠅤󠅟󠅣󠅠󠅑󠅓󠅕󠄞󠅑󠅠󠅠󠄟󠅧󠅙󠅣󠅠󠄟󠄒󠄜󠄒󠅧󠅣󠅣󠄪󠄟󠄟󠄥󠅑󠅔󠅝󠅙󠅞󠄞󠅔󠅟󠅕󠅣󠄝󠅞󠅟󠄝󠅕󠅨󠅙󠅣󠅤󠄣󠄣󠄞󠅕󠅕󠅕󠅕󠅘󠅗󠅦󠅚󠅖󠄞󠅜󠅙󠅞󠅛󠅣󠄞󠅗󠅟󠅙󠅞󠅤󠅟󠅣󠅠󠅑󠅓󠅕󠄞󠅑󠅠󠅠󠄟󠅧󠅙󠅣󠅠󠄟󠄒󠄜󠄒󠅧󠅣󠅣󠄪󠄟󠄟󠄥󠅑󠅠󠅙󠄞󠅧󠅧󠅧󠄞󠅕󠅞󠄞󠅧󠅧󠅧󠄞󠅗󠅘󠅖󠅓󠅘󠅥󠅚󠅕󠅔󠅥󠅚󠅘󠅒󠅘󠅢󠅕󠄞󠅜󠅙󠅞󠅛󠅣󠄞󠅗󠅟󠅙󠅞󠅤󠅟󠅣󠅠󠅑󠅓󠅕󠄞󠅑󠅠󠅠󠄟󠅧󠅙󠅣󠅠󠄟󠄒󠄜󠄒󠅧󠅣󠅣󠄪󠄟󠄟󠄥󠅤󠅨󠅤󠅕󠅟󠅔󠅕󠅦󠄞󠅘󠅖󠅘󠅔󠅗󠅣󠅦󠅔󠅘󠅣󠅒󠅣󠅖󠅚󠅒󠅖󠅒󠅖󠅘󠅔󠅦󠅔󠄞󠅜󠅙󠅞󠅛󠅣󠄞󠅗󠅟󠅙󠅞󠅤󠅟󠅣󠅠󠅑󠅓󠅕󠄞󠅑󠅠󠅠󠄟󠅧󠅙󠅣󠅠󠄟󠄒󠄜󠄒󠅧󠅣󠅣󠄪󠄟󠄟󠄥󠅥󠅠󠅔󠅑󠅤󠅕󠄞󠄩󠅥󠅠󠅔󠅑󠅤󠅕󠄞󠅥󠅠󠅔󠅑󠅤󠅕󠄞󠅕󠅕󠅕󠅕󠅘󠅗󠅦󠅚󠅖󠄞󠅜󠅙󠅞󠅛󠅣󠄞󠅗󠅟󠅙󠅞󠅤󠅟󠅣󠅠󠅑󠅓󠅕󠄞󠅑󠅠󠅠󠄟󠅧󠅙󠅣󠅠󠄟󠄒󠄜󠄒󠅧󠅣󠅣󠄪󠄟󠄟󠄥󠅧󠅧󠅧󠄞󠅧󠅧󠅧󠄞󠅥󠅠󠅔󠅑󠅤󠅕󠄞󠅡󠅔󠅠󠅪󠅕󠅧󠅧󠅧󠅧󠅧󠄞󠅖󠅙󠅢󠅣󠅤󠄞󠅜󠅙󠅞󠅛󠅣󠄞󠅗󠅟󠅙󠅞󠅤󠅟󠅣󠅠󠅑󠅓󠅕󠄞󠅑󠅠󠅠󠄟󠅧󠅙󠅣󠅠󠄟󠄒󠄜󠄒󠅧󠅣󠅣󠄪󠄟󠄟󠄦󠄧󠄞󠅜󠅙󠅞󠅛󠅣󠄞󠅗󠅟󠅙󠅞󠅤󠅟󠅣󠅠󠅑󠅓󠅕󠄞󠅑󠅠󠅠󠄟󠅧󠅙󠅣󠅠󠄟󠄒󠄜󠄒󠅧󠅣󠅣󠄪󠄟󠄟󠄩󠄣󠄞󠅜󠅙󠅞󠅛󠅣󠄞󠅗󠅟󠅙󠅞󠅤󠅟󠅣󠅠󠅑󠅓󠅕󠄞󠅑󠅠󠅠󠄟󠅧󠅙󠅣󠅠󠄟󠄒󠄜󠄒󠅧󠅣󠅣󠄪󠄟󠄟󠅥󠅠󠅔󠅑󠅤󠅕󠄞󠅜󠅙󠅞󠅛󠅣󠄞󠅗󠅟󠅙󠅞󠅤󠅟󠅣󠅠󠅑󠅓󠅕󠄞󠅑󠅠󠅠󠄟󠅧󠅙󠅣󠅠󠄟󠄒󠄜󠄒󠅧󠅣󠅣󠄪󠄟󠄟󠅧󠅧󠅧󠄞󠅜󠅙󠅞󠅛󠅣󠄞󠅗󠅟󠅙󠅞󠅤󠅟󠅣󠅠󠅑󠅓󠅕󠄞󠅑󠅠󠅠󠄟󠅧󠅙󠅣󠅠󠄟󠄒󠄜󠄒󠅧󠅣󠅣󠄪󠄟󠄟󠅑󠅓󠅕󠄞󠅜󠅢󠅗󠅑󠄞󠅣󠅠󠅑󠅓󠅕󠄟󠅑󠅠󠅙󠄟󠅧󠅙󠅣󠅠󠄟󠄒󠄜󠄒󠅧󠅣󠅣󠄪󠄟󠄟󠅑󠅓󠅕󠄞󠅜󠅢󠅗󠅑󠄞󠅣󠅠󠅑󠅓󠅕󠄟󠅧󠅙󠅣󠅠󠄟󠄒󠄜󠄒󠅧󠅣󠅣󠄪󠄟󠄟󠅑󠅔󠅝󠅙󠅞󠄞󠅠󠅢󠅟󠅨󠅩󠄞󠅘󠅩󠅔󠅢󠅟󠅦󠅟󠅜󠅤󠅕󠅢󠄞󠅓󠅟󠅝󠄟󠅑󠅠󠅙󠄟󠅧󠅙󠅣󠅠󠄟󠄒󠄜󠄒󠅧󠅣󠅣󠄪󠄟󠄟󠅑󠅔󠅝󠅙󠅞󠄞󠅠󠅢󠅟󠅨󠅩󠄞󠅘󠅩󠅔󠅢󠅟󠅦󠅟󠅜󠅤󠅕󠅢󠄞󠅓󠅟󠅝󠄟󠅣󠅓󠅢󠅑󠅝󠅚󠅕󠅤󠄟󠅧󠅙󠅣󠅠󠄟󠄒󠄜󠄒󠅧󠅣󠅣󠄪󠄟󠄟󠅑󠅔󠅝󠅙󠅞󠄞󠅠󠅢󠅟󠅨󠅩󠄞󠅘󠅩󠅔󠅢󠅟󠅦󠅟󠅜󠅤󠅕󠅢󠄞󠅓󠅟󠅝󠄟󠅧󠅙󠅣󠅠󠄟󠄒󠄜󠄒󠅧󠅣󠅣󠄪󠄟󠄟󠅑󠅞󠅥󠅢󠅑󠄞󠅠󠅢󠅟󠄟󠄒󠄜󠄒󠅧󠅣󠅣󠄪󠄟󠄟󠅑󠅞󠅥󠅢󠅑󠄞󠅠󠅢󠅟󠄟󠅑󠅠󠅙󠄟󠅧󠅙󠅣󠅠󠄟󠄒󠄜󠄒󠅧󠅣󠅣󠄪󠄟󠄟󠅑󠅞󠅥󠅢󠅑󠄞󠅠󠅢󠅟󠄟󠅒󠅑󠅢󠅕󠄟󠄒󠄜󠄒󠅧󠅣󠅣󠄪󠄟󠄟󠅑󠅞󠅥󠅢󠅑󠄞󠅠󠅢󠅟󠄟󠅕󠅠󠅟󠅨󠅩󠄟󠄒󠄜󠄒󠅧󠅣󠅣󠄪󠄟󠄟󠅑󠅞󠅥󠅢󠅑󠄞󠅠󠅢󠅟󠄟󠅧󠅙󠅣󠅠󠄟󠄒󠄜󠄒󠅧󠅣󠅣󠄪󠄟󠄟󠅒󠅑󠅢󠅕󠄝󠅣󠅕󠅢󠅦󠅕󠅢󠄞󠅖󠅜󠅩󠄞󠅔󠅕󠅦󠄟󠅑󠅠󠅙󠄟󠅧󠅙󠅣󠅠󠄟󠄒󠄜󠄒󠅧󠅣󠅣󠄪󠄟󠄟󠅒󠅑󠅢󠅕󠄝󠅣󠅕󠅢󠅦󠅕󠅢󠄞󠅖󠅜󠅩󠄞󠅔󠅕󠅦󠄟󠅧󠅙󠅣󠅠󠄟󠄒󠄜󠄒󠅧󠅣󠅣󠄪󠄟󠄟󠅒󠅕󠅤󠅑󠄞󠅤󠅕󠅢󠅒󠅙󠅥󠅝󠅟󠅞󠄞󠅤󠅟󠅠󠄟󠅑󠅠󠅙󠄟󠅧󠅙󠅣󠅠󠄟󠄒󠄜󠄒󠅧󠅣󠅣󠄪󠄟󠄟󠅒󠅕󠅤󠅑󠄞󠅤󠅕󠅢󠅒󠅙󠅥󠅝󠅟󠅞󠄞󠅤󠅟󠅠󠄟󠅧󠅙󠅣󠅠󠄟󠄒󠄜󠄒󠅧󠅣󠅣󠄪󠄟󠄟󠅓󠅑󠅣󠅑󠅔󠅙󠅠󠅙󠅪󠅪󠅑󠅗󠅑󠅜󠅜󠅟󠅧󠅑󠅩󠅟󠅘󠅙󠅟󠄞󠅓󠅟󠅝󠄟󠅑󠅠󠅙󠄟󠅧󠅙󠅣󠅠󠄟󠄒󠄜󠄒󠅧󠅣󠅣󠄪󠄟󠄟󠅓󠅑󠅣󠅑󠅔󠅙󠅠󠅙󠅪󠅪󠅑󠅗󠅑󠅜󠅜󠅟󠅧󠅑󠅩󠅟󠅘󠅙󠅟󠄞󠅓󠅟󠅝󠄟󠅧󠅙󠅣󠅠󠄟󠄒󠄜󠄒󠅧󠅣󠅣󠄪󠄟󠄟󠅘󠅟󠅜󠅩󠅧󠅙󠅣󠅠󠄞󠅖󠅢󠅑󠅓󠅙󠅤󠄞󠅑󠅜󠄟󠄒󠄜󠄒󠅧󠅣󠅣󠄪󠄟󠄟󠅟󠅠󠅑󠅜󠄞󠅓󠅢󠅜󠅜󠅕󠅓󠅤󠄞󠅔󠅕󠅦󠄟󠅑󠅠󠅙󠄟󠅧󠅙󠅣󠅠󠄟󠄒󠄜󠄒󠅧󠅣󠅣󠄪󠄟󠄟󠅟󠅠󠅑󠅜󠄞󠅓󠅢󠅜󠅜󠅕󠅓󠅤󠄞󠅔󠅕󠅦󠄟󠅧󠅙󠅣󠅠󠄟󠄒󠄜󠄒󠅧󠅣󠅣󠄪󠄟󠄟󠅤󠅕󠅢󠅒󠅙󠅥󠅝󠅟󠅞󠄞󠅤󠅟󠅠󠄟󠅑󠅠󠅙󠄟󠅧󠅙󠅣󠅠󠄟󠄒󠄜󠄒󠅧󠅣󠅣󠄪󠄟󠄟󠅤󠅕󠅢󠅒󠅙󠅥󠅝󠅟󠅞󠄞󠅤󠅟󠅠󠄟󠅧󠅙󠅣󠅠󠄟󠄒󠄜󠄒󠅧󠅣󠅣󠄪󠄟󠄟󠅦󠅠󠅣󠄝󠄠󠄤󠄨󠄤󠄤󠄩󠅕󠄥󠄞󠅦󠅠󠅣󠄞󠅟󠅦󠅘󠄞󠅥󠅣󠄟󠅑󠅠󠅙󠄟󠅧󠅙󠅣󠅠󠄟󠄒󠄜󠄒󠅧󠅣󠅣󠄪󠄟󠄟󠅦󠅠󠅣󠄝󠄠󠄤󠄨󠄤󠄤󠄩󠅕󠄥󠄞󠅦󠅠󠅣󠄞󠅟󠅦󠅘󠄞󠅥󠅣󠄟󠅧󠅙󠅣󠅠󠄟󠄒󠄜󠄒󠅧󠅣󠅣󠄪󠄟󠄟󠅧󠅙󠅣󠅠󠄞󠅖󠅢󠅕󠅕󠅧󠅙󠅣󠅠󠄞󠅟󠅢󠅗󠄟󠄒󠄜󠄒󠅧󠅣󠅣󠄪󠄟󠄟󠅧󠅙󠅣󠅠󠄞󠅖󠅢󠅕󠅕󠅧󠅙󠅣󠅠󠄞󠅟󠅢󠅗󠄟󠅑󠅠󠅙󠄟󠄒󠄜󠄒󠅧󠅣󠅣󠄪󠄟󠄟󠅧󠅙󠅣󠅠󠄞󠅖󠅢󠅕󠅕󠅧󠅙󠅣󠅠󠄞󠅟󠅢󠅗󠄟󠅑󠅠󠅙󠄟󠅧󠅙󠅣󠅠󠄟󠄒󠄜󠄒󠅧󠅣󠅣󠄪󠄟󠄟󠅧󠅙󠅣󠅠󠄞󠅖󠅢󠅕󠅕󠅧󠅙󠅣󠅠󠄞󠅟󠅢󠅗󠄟󠅒󠅑󠅢󠅕󠄟󠄒󠄜󠄒󠅧󠅣󠅣󠄪󠄟󠄟󠅧󠅙󠅣󠅠󠄞󠅖󠅢󠅕󠅕󠅧󠅙󠅣󠅠󠄞󠅟󠅢󠅗󠄟󠅕󠅠󠅟󠅨󠅩󠄟󠄒󠄜󠄒󠅧󠅣󠅣󠄪󠄟󠄟󠅧󠅙󠅣󠅠󠄞󠅖󠅢󠅕󠅕󠅧󠅙󠅣󠅠󠄞󠅟󠅢󠅗󠄟󠅧󠅙󠅣󠅠󠄟󠄒󠄜󠄒󠅧󠅣󠅣󠄪󠄟󠄟󠅧󠅙󠅣󠅠󠄞󠅝󠅕󠅢󠅓󠅥󠅢󠅩󠅧󠅟󠅢󠅛󠄞󠅣󠅘󠅟󠅠󠄟󠄒󠄜󠄒󠅧󠅣󠅣󠄪󠄟󠄟󠅧󠅙󠅣󠅠󠄞󠅝󠅕󠅢󠅓󠅥󠅢󠅩󠅧󠅟󠅢󠅛󠄞󠅣󠅘󠅟󠅠󠄟󠅑󠅠󠅙󠄟󠄒󠄜󠄒󠅧󠅣󠅣󠄪󠄟󠄟󠅧󠅙󠅣󠅠󠄞󠅝󠅕󠅢󠅓󠅥󠅢󠅩󠅧󠅟󠅢󠅛󠄞󠅣󠅘󠅟󠅠󠄟󠅑󠅠󠅙󠄟󠅧󠅙󠅣󠅠󠄟󠄒󠄜󠄒󠅧󠅣󠅣󠄪󠄟󠄟󠅧󠅙󠅣󠅠󠄞󠅝󠅕󠅢󠅓󠅥󠅢󠅩󠅧󠅟󠅢󠅛󠄞󠅣󠅘󠅟󠅠󠄟󠅒󠅑󠅢󠅕󠄟󠄒󠄜󠄒󠅧󠅣󠅣󠄪󠄟󠄟󠅧󠅙󠅣󠅠󠄞󠅝󠅕󠅢󠅓󠅥󠅢󠅩󠅧󠅟󠅢󠅛󠄞󠅣󠅘󠅟󠅠󠄟󠅕󠅠󠅟󠅨󠅩󠄟󠄒󠄜󠄒󠅧󠅣󠅣󠄪󠄟󠄟󠅧󠅙󠅣󠅠󠄞󠅝󠅕󠅢󠅓󠅥󠅢󠅩󠅧󠅟󠅢󠅛󠄞󠅣󠅘󠅟󠅠󠄟󠅧󠅙󠅣󠅠󠄟󠄒󠄜󠄒󠅧󠅣󠅣󠄪󠄟󠄟󠅧󠅙󠅣󠅠󠄞󠅧󠅕󠅒󠅝󠅓󠄞󠅖󠅥󠅞󠄟󠄒󠄜󠄒󠅧󠅣󠅣󠄪󠄟󠄟󠅧󠅙󠅣󠅠󠄞󠅧󠅕󠅒󠅝󠅓󠄞󠅖󠅥󠅞󠄟󠅑󠅠󠅙󠄟󠄒󠄜󠄒󠅧󠅣󠅣󠄪󠄟󠄟󠅧󠅙󠅣󠅠󠄞󠅧󠅕󠅒󠅝󠅓󠄞󠅖󠅥󠅞󠄟󠅑󠅠󠅙󠄟󠅧󠅙󠅣󠅠󠄟󠄒󠄜󠄒󠅧󠅣󠅣󠄪󠄟󠄟󠅧󠅙󠅣󠅠󠄞󠅧󠅕󠅒󠅝󠅓󠄞󠅖󠅥󠅞󠄟󠅒󠅑󠅢󠅕󠄟󠄒󠄜󠄒󠅧󠅣󠅣󠄪󠄟󠄟󠅧󠅙󠅣󠅠󠄞󠅧󠅕󠅒󠅝󠅓󠄞󠅖󠅥󠅞󠄟󠅕󠅠󠅟󠅨󠅩󠄟󠄒󠄜󠄒󠅧󠅣󠅣󠄪󠄟󠄟󠅧󠅙󠅣󠅠󠄞󠅧󠅕󠅒󠅝󠅓󠄞󠅖󠅥󠅞󠄟󠅧󠅙󠅣󠅠󠄟󠄒󠄜󠄒󠅧󠅣󠅣󠄪󠄟󠄟󠅧󠅙󠅣󠅠󠄞󠅧󠅕󠅒󠅝󠅓󠄞󠅨󠅩󠅪󠄟󠄒󠄜󠄒󠅧󠅣󠅣󠄪󠄟󠄟󠅧󠅙󠅣󠅠󠄞󠅧󠅕󠅒󠅝󠅓󠄞󠅨󠅩󠅪󠄟󠅑󠅠󠅙󠄟󠄒󠄜󠄒󠅧󠅣󠅣󠄪󠄟󠄟󠅧󠅙󠅣󠅠󠄞󠅧󠅕󠅒󠅝󠅓󠄞󠅨󠅩󠅪󠄟󠅑󠅠󠅙󠄟󠅧󠅙󠅣󠅠󠄟󠄒󠄜󠄒󠅧󠅣󠅣󠄪󠄟󠄟󠅧󠅙󠅣󠅠󠄞󠅧󠅕󠅒󠅝󠅓󠄞󠅨󠅩󠅪󠄟󠅒󠅑󠅢󠅕󠄟󠄒󠄜󠄒󠅧󠅣󠅣󠄪󠄟󠄟󠅧󠅙󠅣󠅠󠄞󠅧󠅕󠅒󠅝󠅓󠄞󠅨󠅩󠅪󠄟󠅕󠅠󠅟󠅨󠅩󠄟󠄒󠄜󠄒󠅧󠅣󠅣󠄪󠄟󠄟󠅧󠅙󠅣󠅠󠄞󠅧󠅕󠅒󠅝󠅓󠄞󠅨󠅩󠅪󠄟󠅧󠅙󠅣󠅠󠄟󠄒󠄜󠄒󠅧󠅣󠅣󠄪󠄟󠄟󠅣󠅕󠄝󠅑󠅣󠅙󠅑󠄞󠅧󠅙󠅣󠅠󠄞󠅡󠄡󠄣󠅨󠄞󠅓󠅟󠅝󠄟󠄒󠄜󠄒󠅧󠅣󠅣󠄪󠄟󠄟󠅣󠅕󠄝󠅑󠅣󠅙󠅑󠄞󠅧󠅙󠅣󠅠󠄞󠅡󠄡󠄣󠅨󠄞󠅓󠅟󠅝󠄟󠅑󠅠󠅙󠄟󠄒󠄜󠄒󠅧󠅣󠅣󠄪󠄟󠄟󠅣󠅕󠄝󠅑󠅣󠅙󠅑󠄞󠅧󠅙󠅣󠅠󠄞󠅡󠄡󠄣󠅨󠄞󠅓󠅟󠅝󠄟󠅒󠅑󠅢󠅕󠄟󠄒󠄜󠄒󠅧󠅣󠅣󠄪󠄟󠄟󠅣󠅕󠄝󠅑󠅣󠅙󠅑󠄞󠅧󠅙󠅣󠅠󠄞󠅡󠄡󠄣󠅨󠄞󠅓󠅟󠅝󠄟󠅕󠅠󠅟󠅨󠅩󠄟󠄒󠄜󠄒󠅧󠅣󠅣󠄪󠄟󠄟󠅣󠅕󠄝󠅑󠅣󠅙󠅑󠄞󠅧󠅙󠅣󠅠󠄞󠅡󠄡󠄣󠅨󠄞󠅓󠅟󠅝󠄟󠅧󠅙󠅣󠅠󠄟󠄒󠄜󠄒󠅧󠅣󠅣󠄪󠄟󠄟󠅞󠅟󠅓󠄞󠅪󠅑󠅛󠅑󠄡󠄣󠄞󠅓󠅟󠅝󠄟󠄒󠄜󠄒󠅧󠅣󠅣󠄪󠄟󠄟󠅞󠅟󠅓󠄞󠅪󠅑󠅛󠅑󠄡󠄣󠄞󠅓󠅟󠅝󠄟󠅑󠅠󠅙󠄟󠄒󠄜󠄒󠅧󠅣󠅣󠄪󠄟󠄟󠅞󠅟󠅓󠄞󠅪󠅑󠅛󠅑󠄡󠄣󠄞󠅓󠅟󠅝󠄟󠅑󠅠󠅙󠄟󠅧󠅙󠅣󠅠󠄟󠄒󠄜󠄒󠅧󠅣󠅣󠄪󠄟󠄟󠅞󠅟󠅓󠄞󠅪󠅑󠅛󠅑󠄡󠄣󠄞󠅓󠅟󠅝󠄟󠅒󠅑󠅢󠅕󠄟󠄒󠄜󠄒󠅧󠅣󠅣󠄪󠄟󠄟󠅞󠅟󠅓󠄞󠅪󠅑󠅛󠅑󠄡󠄣󠄞󠅓󠅟󠅝󠄟󠅕󠅠󠅟󠅨󠅩󠄟󠄒󠄜󠄒󠅧󠅣󠅣󠄪󠄟󠄟󠅞󠅟󠅓󠄞󠅪󠅑󠅛󠅑󠄡󠄣󠄞󠅓󠅟󠅝󠄟󠅧󠅙󠅣󠅠󠄟󠄒󠄜󠄒󠅧󠅣󠅣󠄪󠄟󠄟󠅧󠅙󠅣󠅠󠄞󠅤󠅕󠅢󠅒󠅙󠅥󠅝󠅟󠅞󠄞󠅤󠅟󠅠󠄟󠅧󠅙󠅣󠅠󠄟󠄒󠄜󠄒󠅧󠅣󠅣󠄪󠄟󠄟󠅑󠅓󠅓󠅟󠅥󠅞󠅤󠄞󠅙󠅤󠅓󠅟󠅔󠅕󠄞󠅖󠅩󠅙󠄟󠅑󠅠󠅙󠄟󠄒󠄜󠄒󠅧󠅣󠅣󠄪󠄟󠄟󠅑󠅓󠅓󠅟󠅥󠅞󠅤󠄞󠅙󠅤󠅓󠅟󠅔󠅕󠄞󠅖󠅩󠅙󠄟󠅑󠅠󠅙󠄟󠅧󠅙󠅣󠅠󠄟󠄒󠄜󠄒󠅧󠅣󠅣󠄪󠄟󠄟󠅑󠅓󠅓󠅟󠅥󠅞󠅤󠄞󠅙󠅤󠅓󠅟󠅔󠅕󠄞󠅖󠅩󠅙󠄟󠅧󠅙󠅣󠅠󠄟󠄒󠄜󠄒󠅧󠅣󠅣󠄪󠄟󠄟󠅑󠅠󠅙󠄞󠅪󠅑󠅛󠅑󠄡󠄣󠄞󠅓󠅟󠅝󠄟󠅑󠅠󠅙󠄟󠅧󠅙󠅣󠅠󠄟󠄒󠄜󠄒󠅧󠅣󠅣󠄪󠄟󠄟󠅑󠅠󠅙󠄞󠅪󠅑󠅛󠅑󠄡󠄣󠄞󠅓󠅟󠅝󠄟󠅧󠅙󠅣󠅠󠄟󠄒󠄜󠄒󠅧󠅣󠅣󠄪󠄟󠄟󠅑󠅠󠅠󠄞󠅙󠅤󠅓󠅟󠅔󠅕󠄞󠅖󠅩󠅙󠄟󠅑󠅠󠅙󠄟󠄒󠄜󠄒󠅧󠅣󠅣󠄪󠄟󠄟󠅑󠅠󠅠󠄞󠅙󠅤󠅓󠅟󠅔󠅕󠄞󠅖󠅩󠅙󠄟󠅑󠅠󠅙󠄟󠅧󠅙󠅣󠅠󠄟󠄒󠄜󠄒󠅧󠅣󠅣󠄪󠄟󠄟󠅑󠅠󠅠󠄞󠅙󠅤󠅓󠅟󠅔󠅕󠄞󠅖󠅩󠅙󠄟󠅧󠅙󠅣󠅠󠄟󠄒󠄜󠄒󠅧󠅣󠅣󠄪󠄟󠄟󠅓󠄞󠅪󠅑󠅛󠅑󠄡󠄣󠄞󠅓󠅟󠅝󠄟󠅑󠅠󠅙󠄟󠄒󠄜󠄒󠅧󠅣󠅣󠄪󠄟󠄟󠅓󠄞󠅪󠅑󠅛󠅑󠄡󠄣󠄞󠅓󠅟󠅝󠄟󠅑󠅠󠅙󠄟󠅧󠅙󠅣󠅠󠄟󠄒󠄜󠄒󠅧󠅣󠅣󠄪󠄟󠄟󠅕󠅜󠅛󠅑󠅝󠅙󠅣󠅔󠄞󠅟󠅞󠅜󠅙󠅞󠅕󠄟󠅑󠅠󠅙󠄟󠅧󠅙󠅣󠅠󠄟󠄒󠄜󠄒󠅧󠅣󠅣󠄪󠄟󠄟󠅕󠅜󠅛󠅑󠅝󠅙󠅣󠅔󠄞󠅟󠅞󠅜󠅙󠅞󠅕󠄟󠅧󠅙󠅣󠅠󠄟󠄒󠄜󠄒󠅧󠅣󠅣󠄪󠄟󠄟󠅙󠅤󠅓󠅟󠅔󠅕󠄞󠅖󠅩󠅙󠄟󠅑󠅠󠅙󠄟󠅧󠅙󠅣󠅠󠄟󠄒󠄜󠄒󠅧󠅣󠅣󠄪󠄟󠄟󠅙󠅤󠅓󠅟󠅔󠅕󠄞󠅖󠅩󠅙󠄟󠅧󠅙󠅣󠅠󠄟󠄒󠄜󠄒󠅧󠅣󠅣󠄪󠄟󠄟󠅤󠅕󠅣󠅤󠄞󠅪󠅑󠅛󠅑󠄞󠅡󠅪󠅪󠄞󠅙󠅟󠄟󠅑󠅠󠅙󠄟󠄒󠄜󠄒󠅧󠅣󠅣󠄪󠄟󠄟󠅤󠅕󠅣󠅤󠄞󠅪󠅑󠅛󠅑󠄞󠅡󠅪󠅪󠄞󠅙󠅟󠄟󠅑󠅠󠅙󠄟󠅧󠅙󠅣󠅠󠄟󠄒󠄜󠄒󠅧󠅣󠅣󠄪󠄟󠄟󠅤󠅕󠅣󠅤󠄞󠅪󠅑󠅛󠅑󠄞󠅡󠅪󠅪󠄞󠅙󠅟󠄟󠅧󠅙󠅣󠅠󠄟󠄒󠄜󠄒󠅧󠅣󠅣󠄪󠄟󠄟󠅦󠅠󠅣󠄞󠅪󠅑󠅛󠅑󠄞󠅡󠅪󠅪󠄞󠅙󠅟󠄟󠅑󠅠󠅙󠄟󠄒󠄜󠄒󠅧󠅣󠅣󠄪󠄟󠄟󠅦󠅠󠅣󠄞󠅪󠅑󠅛󠅑󠄞󠅡󠅪󠅪󠄞󠅙󠅟󠄟󠅑󠅠󠅙󠄟󠅧󠅙󠅣󠅠󠄟󠄒󠄜󠄒󠅧󠅣󠅣󠄪󠄟󠄟󠅦󠅠󠅣󠄞󠅪󠅑󠅛󠅑󠄞󠅡󠅪󠅪󠄞󠅙󠅟󠄟󠅧󠅙󠅣󠅠󠄟󠄒󠄜󠄒󠅧󠅣󠅣󠄪󠄟󠄟󠅧󠅙󠅣󠅠󠄞󠅪󠅑󠅛󠅑󠄞󠅡󠅪󠅪󠄞󠅙󠅟󠄟󠅑󠅠󠅙󠄟󠄒󠄜󠄒󠅧󠅣󠅣󠄪󠄟󠄟󠅧󠅙󠅣󠅠󠄞󠅪󠅑󠅛󠅑󠄞󠅡󠅪󠅪󠄞󠅙󠅟󠄟󠅑󠅠󠅙󠄟󠅧󠅙󠅣󠅠󠄟󠄒󠄜󠄒󠅧󠅣󠅣󠄪󠄟󠄟󠅧󠅙󠅣󠅠󠄞󠅪󠅑󠅛󠅑󠄞󠅡󠅪󠅪󠄞󠅙󠅟󠄟󠅧󠅙󠅣󠅠󠄟󠄒󠄜󠄒󠅧󠅣󠅣󠄪󠄟󠄟󠅪󠅑󠅛󠅑󠄞󠅙󠅞󠅔󠅕󠅦󠅣󠄞󠅙󠅞󠄟󠅑󠅠󠅙󠄟󠅧󠅙󠅣󠅠󠄟󠄒󠄜󠄒󠅧󠅣󠅣󠄪󠄟󠄟󠅪󠅑󠅛󠅑󠄞󠅙󠅞󠅔󠅕󠅦󠅣󠄞󠅙󠅞󠄟󠅧󠅙󠅣󠅠󠄟󠄒󠄜󠄒󠅧󠅣󠅣󠄪󠄟󠄟󠅪󠅑󠅛󠅑󠄞󠅡󠅪󠅪󠄞󠅙󠅟󠄟󠅑󠅠󠅙󠄟󠄒󠄜󠄒󠅧󠅣󠅣󠄪󠄟󠄟󠅪󠅑󠅛󠅑󠄞󠅡󠅪󠅪󠄞󠅙󠅟󠄟󠅑󠅠󠅙󠄟󠅧󠅙󠅣󠅠󠄟󠄒󠄜󠄒󠅧󠅣󠅣󠄪󠄟󠄟󠅪󠅑󠅛󠅑󠄞󠅡󠅪󠅪󠄞󠅙󠅟󠄟󠅧󠅙󠅣󠅠󠄟󠄒󠄜󠄒󠅧󠅣󠅣󠄪󠄟󠄟󠅒󠅢󠅙󠅗󠅘󠅤󠅝󠅑󠅤󠅘󠄞󠅑󠅔󠅙󠅚󠅑󠅩󠅑󠄞󠅙󠅔󠄟󠅑󠅠󠅙󠄟󠅧󠅙󠅣󠅠󠄟󠄒󠄜󠄒󠅧󠅣󠅣󠄪󠄟󠄟󠅒󠅢󠅙󠅗󠅘󠅤󠅝󠅑󠅤󠅘󠄞󠅑󠅔󠅙󠅚󠅑󠅩󠅑󠄞󠅙󠅔󠄟󠅧󠅙󠅣󠅠󠄟󠄒󠄜󠄒󠅧󠅣󠅣󠄪󠄟󠄟󠅓󠅑󠅞󠅓󠅕󠅜󠄞󠅑󠅔󠅙󠅚󠅑󠅩󠅑󠄞󠅙󠅔󠄟󠅑󠅠󠅙󠄟󠅧󠅙󠅣󠅠󠄟󠄒󠄜󠄒󠅧󠅣󠅣󠄪󠄟󠄟󠅓󠅑󠅞󠅓󠅕󠅜󠄞󠅑󠅔󠅙󠅚󠅑󠅩󠅑󠄞󠅙󠅔󠄟󠅧󠅙󠅣󠅠󠄟󠄒󠄜󠄒󠅧󠅣󠅣󠄪󠄟󠄟󠅓󠅜󠅕󠅦󠅕󠅢󠅝󠅑󠅤󠅘󠄞󠅑󠅔󠅙󠅚󠅑󠅩󠅑󠄞󠅙󠅔󠄟󠅑󠅠󠅙󠄟󠅧󠅙󠅣󠅠󠄟󠄒󠄜󠄒󠅧󠅣󠅣󠄪󠄟󠄟󠅓󠅜󠅕󠅦󠅕󠅢󠅝󠅑󠅤󠅘󠄞󠅑󠅔󠅙󠅚󠅑󠅩󠅑󠄞󠅙󠅔󠄟󠅧󠅙󠅣󠅠󠄟󠄒󠄜󠄒󠅧󠅣󠅣󠄪󠄟󠄟󠅓󠅢󠅕󠅑󠅤󠅙󠅦󠅕󠅢󠅕󠅑󠅔󠅙󠅞󠅗󠄞󠅑󠅔󠅙󠅚󠅑󠅩󠅑󠄞󠅙󠅔󠄟󠅑󠅠󠅙󠄟󠅧󠅙󠅣󠅠󠄟󠄒󠄜󠄒󠅧󠅣󠅣󠄪󠄟󠄟󠅓󠅢󠅕󠅑󠅤󠅙󠅦󠅕󠅢󠅕󠅑󠅔󠅙󠅞󠅗󠄞󠅑󠅔󠅙󠅚󠅑󠅩󠅑󠄞󠅙󠅔󠄟󠅧󠅙󠅣󠅠󠄟󠄒󠄜󠄒󠅧󠅣󠅣󠄪󠄟󠄟󠅔󠅕󠅕󠅠󠅧󠅢󠅙󠅤󠅙󠅞󠅗󠄞󠅑󠅔󠅙󠅚󠅑󠅩󠅑󠄞󠅙󠅔󠄟󠅑󠅠󠅙󠄟󠅧󠅙󠅣󠅠󠄟󠄒󠄜󠄒󠅧󠅣󠅣󠄪󠄟󠄟󠅔󠅕󠅕󠅠󠅧󠅢󠅙󠅤󠅙󠅞󠅗󠄞󠅑󠅔󠅙󠅚󠅑󠅩󠅑󠄞󠅙󠅔󠄟󠅧󠅙󠅣󠅠󠄟󠄒󠄜󠄒󠅧󠅣󠅣󠄪󠄟󠄟󠅕󠅨󠅠󠅜󠅟󠅢󠅕󠅠󠅘󠅩󠅣󠅙󠅓󠅣󠄞󠅑󠅔󠅙󠅚󠅑󠅩󠅑󠄞󠅙󠅔󠄟󠅑󠅠󠅙󠄟󠅧󠅙󠅣󠅠󠄟󠄒󠄜󠄒󠅧󠅣󠅣󠄪󠄟󠄟󠅕󠅨󠅠󠅜󠅟󠅢󠅕󠅠󠅘󠅩󠅣󠅙󠅓󠅣󠄞󠅑󠅔󠅙󠅚󠅑󠅩󠅑󠄞󠅙󠅔󠄟󠅧󠅙󠅣󠅠󠄟󠄒󠄜󠄒󠅧󠅣󠅣󠄪󠄟󠄟󠅜󠅙󠅞󠅛󠄢󠄡󠅓󠄨󠅒󠅔󠄠󠄣󠄞󠅑󠅔󠅙󠅚󠅑󠅩󠅑󠄞󠅙󠅔󠄟󠅑󠅠󠅙󠄟󠅧󠅙󠅣󠅠󠄟󠄒󠄜󠄒󠅧󠅣󠅣󠄪󠄟󠄟󠅜󠅙󠅞󠅛󠄢󠄡󠅓󠄨󠅒󠅔󠄠󠄣󠄞󠅑󠅔󠅙󠅚󠅑󠅩󠅑󠄞󠅙󠅔󠄟󠅧󠅙󠅣󠅠󠄟󠄒󠄜󠄒󠅧󠅣󠅣󠄪󠄟󠄟󠅝󠅑󠅤󠅘󠅗󠅟󠅟󠅔󠄞󠅑󠅔󠅙󠅚󠅑󠅩󠅑󠄞󠅙󠅔󠄟󠅑󠅠󠅙󠄟󠅧󠅙󠅣󠅠󠄟󠄒󠄜󠄒󠅧󠅣󠅣󠄪󠄟󠄟󠅝󠅑󠅤󠅘󠅗󠅟󠅟󠅔󠄞󠅑󠅔󠅙󠅚󠅑󠅩󠅑󠄞󠅙󠅔󠄟󠅧󠅙󠅣󠅠󠄟󠄒󠄜󠄒󠅧󠅣󠅣󠄪󠄟󠄟󠅟󠅠󠅕󠅞󠅖󠅑󠅓󠅤󠅣󠄞󠅑󠅔󠅙󠅚󠅑󠅩󠅑󠄞󠅙󠅔󠄟󠅑󠅠󠅙󠄟󠅧󠅙󠅣󠅠󠄟󠄒󠄜󠄒󠅧󠅣󠅣󠄪󠄟󠄟󠅟󠅠󠅕󠅞󠅖󠅑󠅓󠅤󠅣󠄞󠅑󠅔󠅙󠅚󠅑󠅩󠅑󠄞󠅙󠅔󠄟󠅧󠅙󠅣󠅠󠄟󠄒󠄜󠄒󠅧󠅣󠅣󠄪󠄟󠄟󠅢󠅕󠅗󠄞󠅑󠅔󠅙󠅚󠅑󠅩󠅑󠄞󠅙󠅔󠄟󠅑󠅠󠅙󠄟󠅧󠅙󠅣󠅠󠄟󠄒󠄜󠄒󠅧󠅣󠅣󠄪󠄟󠄟󠅢󠅕󠅗󠄞󠅑󠅔󠅙󠅚󠅑󠅩󠅑󠄞󠅙󠅔󠄟󠅧󠅙󠅣󠅠󠄟󠄒󠄜󠄒󠅧󠅣󠅣󠄪󠄟󠄟󠅣󠅟󠅜󠅙󠅔󠅜󠅕󠅣󠅣󠅟󠅞󠄞󠅑󠅔󠅙󠅚󠅑󠅩󠅑󠄞󠅙󠅔󠄟󠅑󠅠󠅙󠄟󠅧󠅙󠅣󠅠󠄟󠄒󠄜󠄒󠅧󠅣󠅣󠄪󠄟󠄟󠅣󠅟󠅜󠅙󠅔󠅜󠅕󠅣󠅣󠅟󠅞󠄞󠅑󠅔󠅙󠅚󠅑󠅩󠅑󠄞󠅙󠅔󠄟󠅧󠅙󠅣󠅠󠄟󠄒󠄜󠄒󠅧󠅣󠅣󠄪󠄟󠄟󠅣󠅤󠅢󠅟󠅒󠅕󠅢󠅢󠅙󠄝󠅣󠅓󠅘󠅟󠅟󠅜󠄞󠅑󠅔󠅙󠅚󠅑󠅩󠅑󠄞󠅙󠅔󠄟󠅑󠅠󠅙󠄟󠅧󠅙󠅣󠅠󠄟󠄒󠄜󠄒󠅧󠅣󠅣󠄪󠄟󠄟󠅣󠅤󠅢󠅟󠅒󠅕󠅢󠅢󠅙󠄝󠅣󠅓󠅘󠅟󠅟󠅜󠄞󠅑󠅔󠅙󠅚󠅑󠅩󠅑󠄞󠅙󠅔󠄟󠅧󠅙󠅣󠅠󠄟󠄒󠄜󠄒󠅧󠅣󠅣󠄪󠄟󠄟󠅤󠅥󠅞󠅗󠅓󠅥󠅤󠅕󠄞󠅑󠅔󠅙󠅚󠅑󠅩󠅑󠄞󠅙󠅔󠄟󠅑󠅠󠅙󠄟󠅧󠅙󠅣󠅠󠄟󠄒󠄜󠄒󠅧󠅣󠅣󠄪󠄟󠄟󠅤󠅥󠅞󠅗󠅓󠅥󠅤󠅕󠄞󠅑󠅔󠅙󠅚󠅑󠅩󠅑󠄞󠅙󠅔󠄟󠅧󠅙󠅣󠅠󠄟󠄒󠄜󠄒󠅧󠅣󠅣󠄪󠄟󠄟󠅦󠅓󠅣󠅑󠅩󠅤󠄞󠅑󠅔󠅙󠅚󠅑󠅩󠅑󠄞󠅙󠅔󠄟󠅑󠅠󠅙󠄟󠅧󠅙󠅣󠅠󠄟󠄒󠄜󠄒󠅧󠅣󠅣󠄪󠄟󠄟󠅦󠅓󠅣󠅑󠅩󠅤󠄞󠅑󠅔󠅙󠅚󠅑󠅩󠅑󠄞󠅙󠅔󠄟󠅧󠅙󠅣󠅠󠄟󠄒󠄜󠄒󠅧󠅣󠅣󠄪󠄟󠄟󠅧󠅕󠅗󠅕󠅤󠄞󠅑󠅔󠅙󠅚󠅑󠅩󠅑󠄞󠅙󠅔󠄟󠅑󠅠󠅙󠄟󠅧󠅙󠅣󠅠󠄟󠄒󠄜󠄒󠅧󠅣󠅣󠄪󠄟󠄟󠅧󠅕󠅗󠅕󠅤󠄞󠅑󠅔󠅙󠅚󠅑󠅩󠅑󠄞󠅙󠅔󠄟󠅧󠅙󠅣󠅠󠄟󠄒󠄜󠄒󠅧󠅣󠅣󠄪󠄟󠄟󠅙󠅞󠅛󠅝󠅑󠅤󠅘󠄞󠅑󠅔󠅙󠅚󠅑󠅩󠅑󠄞󠅙󠅔󠄟󠅧󠅙󠅣󠅠󠄟󠄒󠄜󠄒󠅧󠅣󠅣󠄪󠄟󠄟󠅣󠅠󠅑󠅢󠅛󠄞󠅪󠅑󠅛󠅑󠄡󠄣󠄞󠅓󠅟󠅝󠄟󠅑󠅠󠅙󠄟󠅧󠅙󠅣󠅠󠄟󠄒󠄜󠄒󠅧󠅣󠅣󠄪󠄟󠄟󠅣󠅠󠅑󠅢󠅛󠄞󠅪󠅑󠅛󠅑󠄡󠄣󠄞󠅓󠅟󠅝󠄟󠅧󠅙󠅣󠅠󠄟󠄒󠄜󠄒󠅧󠅣󠅣󠄪󠄟󠄟󠅣󠅠󠅢󠅛󠄞󠅪󠅑󠅛󠅑󠄞󠅡󠅪󠅪󠄞󠅙󠅟󠄟󠅑󠅠󠅙󠄟󠅧󠅙󠅣󠅠󠄟󠄒󠄜󠄒󠅧󠅣󠅣󠄪󠄟󠄟󠅣󠅠󠅢󠅛󠄞󠅪󠅑󠅛󠅑󠄞󠅡󠅪󠅪󠄞󠅙󠅟󠄟󠅧󠅙󠅣󠅠󠄟󠄒󠅍","update":{"id":155,"date":"2026-12-23","name":"Sites can't control Prоxyfox, and your tabs are kept"},"site":"https://proxyfox.codedbyzach.com/","buildId":"87989136f1824c72"}}</script>
+<script type="application/json" id="asset-manifest">{"format":1,"assets":{"gecko.js":{"encoding":"ascii7x","encodedLength":92503,"compression":"zstd","stored":80360,"sha256":"8d77d18352a028b327f237d8f4f9919c95b25d1f9de10878e7327addba931a14","size":399519,"sha256Raw":"26c99f6a3fc9c3092a7fb5105997a9e26552eccee1b8a450d3d5e4cf6b61ee5a"},"chrome-assets.tar":{"encoding":"ascii7x","encodedLength":11953021,"blocks":23,"compression":"zstd","stored":10377533,"sha256":"3b815f8c6b61ffb9033f7916da9fc22b1d8341bd4117767a2fd4b61ed7d2a9a6","size":55581696,"sha256Raw":"b48167f521bbbc76932816e715feab76775bea5bd54fc69da3d96c4561e9ee64"},"gecko.wasm":{"encoding":"ascii7x","encodedLength":30934993,"blocks":59,"compression":"lzma","stored":26856950,"sha256":"f20a3faf3a8957555d71f4e87c8b45c3081d78ced4c2118c585e7f0f37c2a6ea","size":130131689,"sha256Raw":"be200d0d8496463e9084457c1a27313f0735c316b3a6dab073b5deb2451d766c"},"emoji.ttf":{"encoding":"ascii7x","encodedLength":2406145,"blocks":5,"compression":"lzma","stored":2089062,"sha256":"81a975e21aff02d9e0d39698345c5d3065164d453998176292bcf31318c4092f","size":5058876,"split":4931880,"sha256Raw":"3e51d279074e506afccf1b6fb4b576385b24bd20ebf94165308cd29825d46270"},"fonts.tar":{"encoding":"ascii7x","encodedLength":5184378,"blocks":10,"compression":"lzma","stored":4500987,"sha256":"e90ae68822a4136763ff8f012db4c714e2ffd16153bc040a200bdb396bdc304c","size":21709824,"split":21491006,"sha256Raw":"7825bf433b358bfc5a0652d866941364fe3210599f1dd9cb09857f455344f745"},"branding.tar":{"encoding":"ascii7x","encodedLength":404482,"compression":"zstd","stored":351257,"sha256":"ceca68b868fbb6d5e23b3bfa7990703e7c4a9c2e788629155d716152f99b51f4","size":623104,"sha256Raw":"3e2343e9f81fa7e634dafc1e120b99c0e0fe8fcdbdef9669cdb5b04d22461f24"},"mpl-source.zip":{"encoding":"ascii7x","encodedLength":1018456,"compression":"zstd","stored":884372,"sha256":"cbb6ef069fac7deacb05c4fe0c4810b00fbab36886aadebbeb143adb2689de2e","size":4614223,"sha256Raw":"850e0a5cfe8732c18fc4ec312b928090d1273eb918ede0e3ea8cbdb080e023a0"}},"build":{"firefoxWasmCommit":"bc69aaa5e2c5388bcf93a43b975b490bb940f4c0","geckoCommit":"ddb95fa1bb32e33d7ed8c6b615d83b0fb18eadd1","geckoVersion":"153.9.0","emscripten":"6.0.1","ublock":{"id":"uBlock0@raymondhill.net","version":"1.75.4","file":{"path":"ublock/1eb5f054aae2df7ac8cbc13076ecc2358aafccd4969224f2da41b61f137b4fff.tar.zst","stored":15464619,"sha256":"10c589bd334082810ab1ceb0d10f50c3a7512648a697df55bceff591841212a0","size":100191232,"sha256Raw":"1eb5f054aae2df7ac8cbc13076ecc2358aafccd4969224f2da41b61f137b4fff"}},"brandName":"Proxyfox","brandIcon":"2c126088a9210f3dceb643d75cf946b071e376f7d66c27baea86ee1bd40e1e64","date":"2026-12-23","defaultWisp":"","jitFunctions":[193110,193114,193135,193140,193159,193160,193161,193162,193163,193164,193165,193166,193167,193168,193169,193170,193171,193172,193173,193174,193175,193176,193177,193178,193179,193180,193181,193182,193183,193184,193185,193186,193187,193188,193189,193190,193191,193192,193193,193194,193195,193196,193197,193198,193199,193200,193201,193202,193203,193204,193205,193206,193207,193208,193209,193210,193211,193212,193213,193214,193215,193216,193217,193218,193219,193220,193221,193222,193223,193224,193225,193226,193227,193228,193229,193230,193231,193232,193233,193234],"wispsHidden":"󠅋󠄒󠅧󠅣󠅣󠄪󠄟󠄟󠅣󠅩󠅞󠅓󠄞󠅓󠅟󠅔󠅕󠅔󠅒󠅩󠅪󠅑󠅓󠅘󠄞󠅓󠅟󠅝󠄟󠄒󠄜󠄒󠅧󠅣󠅣󠄪󠄟󠄟󠅖󠅧󠄞󠅓󠅟󠅔󠅕󠅔󠅒󠅩󠅪󠅑󠅓󠅘󠄞󠅓󠅟󠅝󠄟󠄒󠄜󠄒󠅧󠅣󠅣󠄪󠄟󠄟󠅑󠅠󠅙󠄞󠅪󠅑󠅛󠅑󠄡󠄣󠄞󠅓󠅟󠅝󠄟󠅑󠅠󠅙󠄟󠄒󠄜󠄒󠅧󠅣󠅣󠄪󠄟󠄟󠅙󠅤󠅓󠅟󠅔󠅕󠄞󠅖󠅩󠅙󠄟󠅑󠅠󠅙󠄟󠄒󠄜󠄒󠅧󠅣󠅣󠄪󠄟󠄟󠅕󠅜󠅛󠅑󠅝󠅙󠅣󠅔󠄞󠅟󠅞󠅜󠅙󠅞󠅕󠄟󠅑󠅠󠅙󠄟󠄒󠄜󠄒󠅧󠅣󠅣󠄪󠄟󠄟󠅪󠅑󠅛󠅑󠅟󠅞󠄞󠅤󠅟󠅠󠄟󠅑󠅠󠅙󠄟󠄒󠄜󠄒󠅧󠅣󠅣󠄪󠄟󠄟󠅪󠅑󠅛󠅑󠄞󠅙󠅞󠅔󠅕󠅦󠅣󠄞󠅙󠅞󠄟󠅑󠅠󠅙󠄟󠄒󠄜󠄒󠅧󠅣󠅣󠄪󠄟󠄟󠅓󠅑󠅣󠅑󠅔󠅙󠅠󠅙󠅪󠅪󠅑󠅗󠅑󠅜󠅜󠅟󠅧󠅑󠅩󠅟󠅘󠅙󠅟󠄞󠅓󠅟󠅝󠄟󠅑󠅠󠅙󠄟󠄒󠄜󠄒󠅧󠅣󠅣󠄪󠄟󠄟󠅣󠅕󠅓󠅥󠅢󠅜󠅩󠄞󠅓󠅜󠅟󠅥󠅔󠄟󠅑󠅠󠅙󠄟󠄒󠄜󠄒󠅧󠅣󠅣󠄪󠄟󠄟󠅪󠅑󠅛󠅑󠄞󠅜󠅟󠅜󠄟󠅑󠅠󠅙󠄟󠄒󠄜󠄒󠅧󠅣󠅣󠄪󠄟󠄟󠅙󠅤󠅓󠅟󠅔󠅕󠄞󠅜󠅑󠅤󠄟󠅑󠅠󠅙󠄟󠄒󠄜󠄒󠅧󠅣󠅣󠄪󠄟󠄟󠅦󠅠󠅣󠄝󠄠󠄤󠄨󠄤󠄤󠄩󠅕󠄥󠄞󠅦󠅠󠅣󠄞󠅟󠅦󠅘󠄞󠅥󠅣󠄟󠅑󠅠󠅙󠄟󠄒󠄜󠄒󠅧󠅣󠅣󠄪󠄟󠄟󠅘󠅧󠄞󠅙󠅤󠅓󠅟󠅔󠅕󠄞󠅦󠅙󠅠󠄟󠅑󠅠󠅙󠄟󠄒󠄜󠄒󠅧󠅣󠅣󠄪󠄟󠄟󠄠󠄞󠅜󠅙󠅞󠅛󠅣󠄞󠅗󠅟󠅙󠅞󠅤󠅟󠅣󠅠󠅑󠅓󠅕󠄞󠅑󠅠󠅠󠄟󠅧󠅙󠅣󠅠󠄟󠄒󠄜󠄒󠅧󠅣󠅣󠄪󠄟󠄟󠄠󠄠󠄞󠅜󠅙󠅞󠅛󠅣󠄞󠅗󠅟󠅙󠅞󠅤󠅟󠅣󠅠󠅑󠅓󠅕󠄞󠅑󠅠󠅠󠄟󠅧󠅙󠅣󠅠󠄟󠄒󠄜󠄒󠅧󠅣󠅣󠄪󠄟󠄟󠄠󠅑󠅠󠅙󠄞󠅘󠅖󠅘󠅔󠅗󠅣󠅦󠅔󠅘󠅣󠅒󠅣󠅖󠅚󠅒󠅖󠅒󠅖󠅘󠅔󠅦󠅔󠄞󠅜󠅙󠅞󠅛󠅣󠄞󠅗󠅟󠅙󠅞󠅤󠅟󠅣󠅠󠅑󠅓󠅕󠄞󠅑󠅠󠅠󠄟󠅧󠅙󠅣󠅠󠄟󠄒󠄜󠄒󠅧󠅣󠅣󠄪󠄟󠄟󠄠󠅔󠅕󠅦󠄞󠅘󠅖󠅘󠅔󠅗󠅣󠅦󠅔󠅘󠅣󠅒󠅣󠅖󠅚󠅒󠅖󠅒󠅖󠅘󠅔󠅦󠅔󠄞󠅜󠅙󠅞󠅛󠅣󠄞󠅗󠅟󠅙󠅞󠅤󠅟󠅣󠅠󠅑󠅓󠅕󠄞󠅑󠅠󠅠󠄟󠅧󠅙󠅣󠅠󠄟󠄒󠄜󠄒󠅧󠅣󠅣󠄪󠄟󠄟󠄠󠅕󠄩󠅔󠄦󠄨󠄧󠄤󠄝󠄩󠅑󠅕󠄨󠄝󠄤󠅓󠅔󠄨󠄝󠄨󠄩󠄢󠅖󠄝󠄠󠄨󠄡󠅕󠄦󠅕󠄩󠅒󠄣󠅔󠄥󠅔󠄞󠅔󠅕󠅦󠄞󠅔󠅕󠅦󠄞󠅗󠅘󠅖󠅓󠅘󠅥󠅚󠅕󠅔󠅥󠅚󠅘󠅒󠅘󠅢󠅕󠄞󠅜󠅙󠅞󠅛󠅣󠄞󠅗󠅟󠅙󠅞󠅤󠅟󠅣󠅠󠅑󠅓󠅕󠄞󠅑󠅠󠅠󠄟󠅧󠅙󠅣󠅠󠄟󠄒󠄜󠄒󠅧󠅣󠅣󠄪󠄟󠄟󠄠󠅣󠅤󠅑󠅤󠅥󠅣󠄞󠅧󠅧󠅧󠅗󠅘󠅖󠅓󠅘󠅥󠅚󠅕󠅔󠅥󠅚󠅘󠅒󠅘󠅢󠅕󠄞󠅜󠅙󠅞󠅛󠅣󠄞󠅗󠅟󠅙󠅞󠅤󠅟󠅣󠅠󠅑󠅓󠅕󠄞󠅑󠅠󠅠󠄟󠅧󠅙󠅣󠅠󠄟󠄒󠄜󠄒󠅧󠅣󠅣󠄪󠄟󠄟󠄠󠅧󠅧󠅗󠅘󠅖󠅓󠅘󠅥󠅚󠅕󠅔󠅥󠅚󠅘󠅒󠅘󠅢󠅕󠄞󠅜󠅙󠅞󠅛󠅣󠄞󠅗󠅟󠅙󠅞󠅤󠅟󠅣󠅠󠅑󠅓󠅕󠄞󠅑󠅠󠅠󠄟󠅧󠅙󠅣󠅠󠄟󠄒󠄜󠄒󠅧󠅣󠅣󠄪󠄟󠄟󠄠󠅧󠅧󠅧󠄞󠅥󠅠󠅔󠅑󠅤󠅕󠄞󠅑󠅣󠅣󠅕󠅤󠅣󠄞󠅑󠅞󠅩󠅤󠅘󠅙󠅞󠅗󠄞󠅜󠅙󠅞󠅛󠅣󠄞󠅗󠅟󠅙󠅞󠅤󠅟󠅣󠅠󠅑󠅓󠅕󠄞󠅑󠅠󠅠󠄟󠅧󠅙󠅣󠅠󠄟󠄒󠄜󠄒󠅧󠅣󠅣󠄪󠄟󠄟󠄠󠅧󠅧󠅧󠄞󠅧󠅧󠅧󠄞󠅧󠅧󠅗󠅘󠅖󠅓󠅘󠅥󠅚󠅕󠅔󠅥󠅚󠅘󠅒󠅘󠅢󠅕󠄞󠅜󠅙󠅞󠅛󠅣󠄞󠅗󠅟󠅙󠅞󠅤󠅟󠅣󠅠󠅑󠅓󠅕󠄞󠅑󠅠󠅠󠄟󠅧󠅙󠅣󠅠󠄟󠄒󠄜󠄒󠅧󠅣󠅣󠄪󠄟󠄟󠄡󠄞󠅜󠅙󠅞󠅛󠅣󠄞󠅗󠅟󠅙󠅞󠅤󠅟󠅣󠅠󠅑󠅓󠅕󠄞󠅑󠅠󠅠󠄟󠅧󠅙󠅣󠅠󠄟󠄒󠄜󠄒󠅧󠅣󠅣󠄪󠄟󠄟󠄡󠄠󠄠󠄞󠅜󠅙󠅞󠅛󠅣󠄞󠅗󠅟󠅙󠅞󠅤󠅟󠅣󠅠󠅑󠅓󠅕󠄞󠅑󠅠󠅠󠄟󠅧󠅙󠅣󠅠󠄟󠄒󠄜󠄒󠅧󠅣󠅣󠄪󠄟󠄟󠄡󠄠󠄠󠄠󠄞󠅜󠅙󠅞󠅛󠅣󠄞󠅗󠅟󠅙󠅞󠅤󠅟󠅣󠅠󠅑󠅓󠅕󠄞󠅑󠅠󠅠󠄟󠅧󠅙󠅣󠅠󠄟󠄒󠄜󠄒󠅧󠅣󠅣󠄪󠄟󠄟󠄡󠅣󠅤󠅑󠅗󠅙󠅞󠅗󠄞󠅧󠅧󠅧󠅗󠅘󠅖󠅓󠅘󠅥󠅚󠅕󠅔󠅥󠅚󠅘󠅒󠅘󠅢󠅕󠄞󠅜󠅙󠅞󠅛󠅣󠄞󠅗󠅟󠅙󠅞󠅤󠅟󠅣󠅠󠅑󠅓󠅕󠄞󠅑󠅠󠅠󠄟󠅧󠅙󠅣󠅠󠄟󠄒󠄜󠄒󠅧󠅣󠅣󠄪󠄟󠄟󠄡󠅥󠅠󠅔󠅑󠅤󠅕󠄞󠅑󠅔󠅝󠅙󠅞󠄞󠅧󠅧󠅧󠄞󠅘󠅣󠅔󠅜󠅛󠅣󠅜󠅔󠅛󠅖󠄞󠅜󠅙󠅞󠅛󠅣󠄞󠅗󠅟󠅙󠅞󠅤󠅟󠅣󠅠󠅑󠅓󠅕󠄞󠅑󠅠󠅠󠄟󠅧󠅙󠅣󠅠󠄟󠄒󠄜󠄒󠅧󠅣󠅣󠄪󠄟󠄟󠄡󠅥󠅠󠅔󠅑󠅤󠅕󠄞󠅑󠅠󠅙󠄞󠅗󠅘󠅖󠅓󠅘󠅥󠅚󠅕󠅔󠅥󠅚󠅘󠅒󠅘󠅢󠅕󠄞󠅜󠅙󠅞󠅛󠅣󠄞󠅗󠅟󠅙󠅞󠅤󠅟󠅣󠅠󠅑󠅓󠅕󠄞󠅑󠅠󠅠󠄟󠅧󠅙󠅣󠅠󠄟󠄒󠄜󠄒󠅧󠅣󠅣󠄪󠄟󠄟󠄡󠅧󠅧󠅧󠄞󠅥󠅠󠅔󠅑󠅤󠅕󠄞󠅣󠅤󠅑󠅗󠅙󠅞󠅗󠄞󠅧󠅧󠅧󠄞󠅘󠅖󠅘󠅚󠄞󠅜󠅙󠅞󠅛󠅣󠄞󠅗󠅟󠅙󠅞󠅤󠅟󠅣󠅠󠅑󠅓󠅕󠄞󠅑󠅠󠅠󠄟󠅧󠅙󠅣󠅠󠄟󠄒󠄜󠄒󠅧󠅣󠅣󠄪󠄟󠄟󠄢󠄡󠅥󠅠󠅔󠅑󠅤󠅕󠄞󠅑󠅠󠅙󠄞󠅗󠅘󠅖󠅓󠅘󠅥󠅚󠅕󠅔󠅥󠅚󠅘󠅒󠅘󠅢󠅕󠄞󠅜󠅙󠅞󠅛󠅣󠄞󠅗󠅟󠅙󠅞󠅤󠅟󠅣󠅠󠅑󠅓󠅕󠄞󠅑󠅠󠅠󠄟󠅧󠅙󠅣󠅠󠄟󠄒󠄜󠄒󠅧󠅣󠅣󠄪󠄟󠄟󠄢󠄢󠄞󠅜󠅙󠅞󠅛󠅣󠄞󠅗󠅟󠅙󠅞󠅤󠅟󠅣󠅠󠅑󠅓󠅕󠄞󠅑󠅠󠅠󠄟󠅧󠅙󠅣󠅠󠄟󠄒󠄜󠄒󠅧󠅣󠅣󠄪󠄟󠄟󠄢󠄤󠄞󠅜󠅙󠅞󠅛󠅣󠄞󠅗󠅟󠅙󠅞󠅤󠅟󠅣󠅠󠅑󠅓󠅕󠄞󠅑󠅠󠅠󠄟󠅧󠅙󠅣󠅠󠄟󠄒󠄜󠄒󠅧󠅣󠅣󠄪󠄟󠄟󠄢󠄩󠅧󠅧󠅧󠅔󠅟󠅕󠅣󠄝󠅞󠅟󠄝󠅕󠅨󠅙󠅣󠅤󠄣󠄣󠄞󠅑󠅞󠅩󠅤󠅘󠅙󠅞󠅗󠄞󠅜󠅙󠅞󠅛󠅣󠄞󠅗󠅟󠅙󠅞󠅤󠅟󠅣󠅠󠅑󠅓󠅕󠄞󠅑󠅠󠅠󠄟󠅧󠅙󠅣󠅠󠄟󠄒󠄜󠄒󠅧󠅣󠅣󠄪󠄟󠄟󠄢󠅥󠅠󠅔󠅑󠅤󠅕󠄞󠄣󠄣󠄞󠅧󠅧󠅗󠅘󠅖󠅓󠅘󠅥󠅚󠅕󠅔󠅥󠅚󠅘󠅒󠅘󠅢󠅕󠄞󠅜󠅙󠅞󠅛󠅣󠄞󠅗󠅟󠅙󠅞󠅤󠅟󠅣󠅠󠅑󠅓󠅕󠄞󠅑󠅠󠅠󠄟󠅧󠅙󠅣󠅠󠄟󠄒󠄜󠄒󠅧󠅣󠅣󠄪󠄟󠄟󠄢󠅥󠅠󠅔󠅑󠅤󠅕󠄞󠅑󠅔󠅝󠅙󠅞󠄞󠅕󠅞󠄞󠅑󠅞󠅩󠅤󠅘󠅙󠅞󠅗󠄞󠅜󠅙󠅞󠅛󠅣󠄞󠅗󠅟󠅙󠅞󠅤󠅟󠅣󠅠󠅑󠅓󠅕󠄞󠅑󠅠󠅠󠄟󠅧󠅙󠅣󠅠󠄟󠄒󠄜󠄒󠅧󠅣󠅣󠄪󠄟󠄟󠄢󠅥󠅠󠅔󠅑󠅤󠅕󠄞󠅧󠅧󠅧󠄞󠅑󠅔󠅝󠅙󠅞󠄞󠅕󠅞󠄞󠅑󠅞󠅩󠅤󠅘󠅙󠅞󠅗󠄞󠅜󠅙󠅞󠅛󠅣󠄞󠅗󠅟󠅙󠅞󠅤󠅟󠅣󠅠󠅑󠅓󠅕󠄞󠅑󠅠󠅠󠄟󠅧󠅙󠅣󠅠󠄟󠄒󠄜󠄒󠅧󠅣󠅣󠄪󠄟󠄟󠄢󠅥󠅠󠅔󠅑󠅤󠅕󠄞󠅧󠅧󠅧󠄞󠅧󠅧󠅧󠄞󠅔󠅕󠅦󠄞󠅔󠅕󠅦󠄞󠅖󠅙󠅢󠅣󠅤󠄞󠅜󠅙󠅞󠅛󠅣󠄞󠅗󠅟󠅙󠅞󠅤󠅟󠅣󠅠󠅑󠅓󠅕󠄞󠅑󠅠󠅠󠄟󠅧󠅙󠅣󠅠󠄟󠄒󠄜󠄒󠅧󠅣󠅣󠄪󠄟󠄟󠄢󠅥󠅠󠅔󠅑󠅤󠅕󠄞󠅨󠅗󠅙󠅙󠅞󠅗󠅘󠅖󠅓󠅘󠅥󠅚󠅕󠅔󠅥󠅚󠅘󠅒󠅘󠅢󠅕󠄞󠅜󠅙󠅞󠅛󠅣󠄞󠅗󠅟󠅙󠅞󠅤󠅟󠅣󠅠󠅑󠅓󠅕󠄞󠅑󠅠󠅠󠄟󠅧󠅙󠅣󠅠󠄟󠄒󠄜󠄒󠅧󠅣󠅣󠄪󠄟󠄟󠄢󠅧󠅧󠅧󠄞󠅔󠅟󠅕󠅣󠄝󠅞󠅟󠄝󠅕󠅨󠅙󠅣󠅤󠄣󠄣󠄞󠅧󠅧󠅧󠄞󠅘󠅖󠅘󠅚󠄞󠅜󠅙󠅞󠅛󠅣󠄞󠅗󠅟󠅙󠅞󠅤󠅟󠅣󠅠󠅑󠅓󠅕󠄞󠅑󠅠󠅠󠄟󠅧󠅙󠅣󠅠󠄟󠄒󠄜󠄒󠅧󠅣󠅣󠄪󠄟󠄟󠄢󠅧󠅧󠅧󠄞󠅧󠅧󠅧󠄞󠅧󠅧󠅧󠅧󠅧󠅧󠄞󠅧󠅧󠅧󠄞󠅧󠅧󠅧󠄞󠅖󠅙󠅢󠅣󠅤󠄞󠅜󠅙󠅞󠅛󠅣󠄞󠅗󠅟󠅙󠅞󠅤󠅟󠅣󠅠󠅑󠅓󠅕󠄞󠅑󠅠󠅠󠄟󠅧󠅙󠅣󠅠󠄟󠄒󠄜󠄒󠅧󠅣󠅣󠄪󠄟󠄟󠄣󠄢󠅥󠅠󠅔󠅑󠅤󠅕󠄞󠅧󠅧󠅧󠄞󠅑󠅔󠅝󠅙󠅞󠄞󠅕󠅞󠄞󠅑󠅞󠅩󠅤󠅘󠅙󠅞󠅗󠄞󠅜󠅙󠅞󠅛󠅣󠄞󠅗󠅟󠅙󠅞󠅤󠅟󠅣󠅠󠅑󠅓󠅕󠄞󠅑󠅠󠅠󠄟󠅧󠅙󠅣󠅠󠄟󠄒󠄜󠄒󠅧󠅣󠅣󠄪󠄟󠄟󠄣󠄢󠅥󠅠󠅔󠅑󠅤󠅕󠄞󠅨󠅗󠅙󠅙󠅞󠅗󠅘󠅖󠅓󠅘󠅥󠅚󠅕󠅔󠅥󠅚󠅘󠅒󠅘󠅢󠅕󠄞󠅜󠅙󠅞󠅛󠅣󠄞󠅗󠅟󠅙󠅞󠅤󠅟󠅣󠅠󠅑󠅓󠅕󠄞󠅑󠅠󠅠󠄟󠅧󠅙󠅣󠅠󠄟󠄒󠄜󠄒󠅧󠅣󠅣󠄪󠄟󠄟󠄣󠄣󠄞󠅧󠅧󠅗󠅘󠅖󠅓󠅘󠅥󠅚󠅕󠅔󠅥󠅚󠅘󠅒󠅘󠅢󠅕󠄞󠅜󠅙󠅞󠅛󠅣󠄞󠅗󠅟󠅙󠅞󠅤󠅟󠅣󠅠󠅑󠅓󠅕󠄞󠅑󠅠󠅠󠄟󠅧󠅙󠅣󠅠󠄟󠄒󠄜󠄒󠅧󠅣󠅣󠄪󠄟󠄟󠄣󠄦󠅥󠅠󠅔󠅑󠅤󠅕󠄞󠅙󠅛󠅗󠅡󠅓󠅗󠅨󠅠󠅙󠅠󠅕󠅞󠄞󠅑󠅞󠅩󠅤󠅘󠅙󠅞󠅗󠄞󠅜󠅙󠅞󠅛󠅣󠄞󠅗󠅟󠅙󠅞󠅤󠅟󠅣󠅠󠅑󠅓󠅕󠄞󠅑󠅠󠅠󠄟󠅧󠅙󠅣󠅠󠄟󠄒󠄜󠄒󠅧󠅣󠅣󠄪󠄟󠄟󠄣󠅥󠅠󠅔󠅑󠅤󠅕󠄞󠅑󠅔󠅝󠅙󠅞󠄞󠅗󠅘󠅖󠅓󠅘󠅥󠅚󠅕󠅔󠅥󠅚󠅘󠅒󠅘󠅢󠅕󠄞󠅜󠅙󠅞󠅛󠅣󠄞󠅗󠅟󠅙󠅞󠅤󠅟󠅣󠅠󠅑󠅓󠅕󠄞󠅑󠅠󠅠󠄟󠅧󠅙󠅣󠅠󠄟󠄒󠄜󠄒󠅧󠅣󠅣󠄪󠄟󠄟󠄣󠅥󠅠󠅔󠅑󠅤󠅕󠄞󠅥󠅠󠅔󠅑󠅤󠅕󠄞󠅑󠅔󠅝󠅙󠅞󠄞󠅕󠅕󠅕󠅕󠅘󠅗󠅦󠅚󠅖󠄞󠅜󠅙󠅞󠅛󠅣󠄞󠅗󠅟󠅙󠅞󠅤󠅟󠅣󠅠󠅑󠅓󠅕󠄞󠅑󠅠󠅠󠄟󠅧󠅙󠅣󠅠󠄟󠄒󠄜󠄒󠅧󠅣󠅣󠄪󠄟󠄟󠄣󠅥󠅠󠅔󠅑󠅤󠅕󠄞󠅥󠅠󠅔󠅑󠅤󠅕󠄞󠅕󠅞󠄞󠅘󠅖󠅘󠅚󠄞󠅜󠅙󠅞󠅛󠅣󠄞󠅗󠅟󠅙󠅞󠅤󠅟󠅣󠅠󠅑󠅓󠅕󠄞󠅑󠅠󠅠󠄟󠅧󠅙󠅣󠅠󠄟󠄒󠄜󠄒󠅧󠅣󠅣󠄪󠄟󠄟󠄣󠅥󠅠󠅔󠅑󠅤󠅕󠄞󠅥󠅠󠅔󠅑󠅤󠅕󠄞󠅣󠅤󠅑󠅤󠅥󠅣󠄞󠅑󠅞󠅩󠅤󠅘󠅙󠅞󠅗󠄞󠅜󠅙󠅞󠅛󠅣󠄞󠅗󠅟󠅙󠅞󠅤󠅟󠅣󠅠󠅑󠅓󠅕󠄞󠅑󠅠󠅠󠄟󠅧󠅙󠅣󠅠󠄟󠄒󠄜󠄒󠅧󠅣󠅣󠄪󠄟󠄟󠄣󠅥󠅠󠅔󠅑󠅤󠅕󠄞󠅥󠅠󠅔󠅑󠅤󠅕󠄞󠅧󠅧󠅧󠄞󠅧󠅧󠅧󠄞󠅕󠅞󠄞󠅘󠅖󠅘󠅚󠄞󠅜󠅙󠅞󠅛󠅣󠄞󠅗󠅟󠅙󠅞󠅤󠅟󠅣󠅠󠅑󠅓󠅕󠄞󠅑󠅠󠅠󠄟󠅧󠅙󠅣󠅠󠄟󠄒󠄜󠄒󠅧󠅣󠅣󠄪󠄟󠄟󠄣󠅥󠅠󠅔󠅑󠅤󠅕󠄞󠅥󠅠󠅔󠅑󠅤󠅕󠄞󠅧󠅧󠅧󠄞󠅧󠅧󠅧󠄞󠅧󠅕󠅒󠅝󠅑󠅙󠅜󠄞󠅜󠅙󠅞󠅛󠅣󠄞󠅗󠅟󠅙󠅞󠅤󠅟󠅣󠅠󠅑󠅓󠅕󠄞󠅑󠅠󠅠󠄟󠅧󠅙󠅣󠅠󠄟󠄒󠄜󠄒󠅧󠅣󠅣󠄪󠄟󠄟󠄣󠅥󠅠󠅔󠅑󠅤󠅕󠄞󠅧󠅧󠅧󠄞󠅑󠅔󠅝󠅙󠅞󠄞󠅕󠅞󠄞󠅕󠅕󠅕󠅕󠅘󠅗󠅦󠅚󠅖󠄞󠅜󠅙󠅞󠅛󠅣󠄞󠅗󠅟󠅙󠅞󠅤󠅟󠅣󠅠󠅑󠅓󠅕󠄞󠅑󠅠󠅠󠄟󠅧󠅙󠅣󠅠󠄟󠄒󠄜󠄒󠅧󠅣󠅣󠄪󠄟󠄟󠄤󠄣󠄢󠅥󠅠󠅔󠅑󠅤󠅕󠄞󠅧󠅧󠅧󠄞󠅑󠅔󠅝󠅙󠅞󠄞󠅕󠅞󠄞󠅑󠅞󠅩󠅤󠅘󠅙󠅞󠅗󠄞󠅜󠅙󠅞󠅛󠅣󠄞󠅗󠅟󠅙󠅞󠅤󠅟󠅣󠅠󠅑󠅓󠅕󠄞󠅑󠅠󠅠󠄟󠅧󠅙󠅣󠅠󠄟󠄒󠄜󠄒󠅧󠅣󠅣󠄪󠄟󠄟󠄤󠄣󠅥󠅠󠅔󠅑󠅤󠅕󠄞󠅑󠅔󠅝󠅙󠅞󠄞󠅗󠅘󠅖󠅓󠅘󠅥󠅚󠅕󠅔󠅥󠅚󠅘󠅒󠅘󠅢󠅕󠄞󠅜󠅙󠅞󠅛󠅣󠄞󠅗󠅟󠅙󠅞󠅤󠅟󠅣󠅠󠅑󠅓󠅕󠄞󠅑󠅠󠅠󠄟󠅧󠅙󠅣󠅠󠄟󠄒󠄜󠄒󠅧󠅣󠅣󠄪󠄟󠄟󠄤󠄣󠅥󠅠󠅔󠅑󠅤󠅕󠄞󠅥󠅠󠅔󠅑󠅤󠅕󠄞󠅑󠅔󠅝󠅙󠅞󠄞󠅕󠅕󠅕󠅕󠅘󠅗󠅦󠅚󠅖󠄞󠅜󠅙󠅞󠅛󠅣󠄞󠅗󠅟󠅙󠅞󠅤󠅟󠅣󠅠󠅑󠅓󠅕󠄞󠅑󠅠󠅠󠄟󠅧󠅙󠅣󠅠󠄟󠄒󠄜󠄒󠅧󠅣󠅣󠄪󠄟󠄟󠄤󠅑󠅔󠅝󠅙󠅞󠄞󠅧󠅧󠅧󠄞󠅔󠅟󠅕󠅣󠄝󠅞󠅟󠄝󠅕󠅨󠅙󠅣󠅤󠄣󠄣󠄞󠅘󠅖󠅘󠅚󠄞󠅜󠅙󠅞󠅛󠅣󠄞󠅗󠅟󠅙󠅞󠅤󠅟󠅣󠅠󠅑󠅓󠅕󠄞󠅑󠅠󠅠󠄟󠅧󠅙󠅣󠅠󠄟󠄒󠄜󠄒󠅧󠅣󠅣󠄪󠄟󠄟󠄤󠅥󠅠󠅔󠅑󠅤󠅕󠄞󠅑󠅠󠅙󠄞󠅧󠅧󠅧󠅗󠅘󠅖󠅓󠅘󠅥󠅚󠅕󠅔󠅥󠅚󠅘󠅒󠅘󠅢󠅕󠄞󠅜󠅙󠅞󠅛󠅣󠄞󠅗󠅟󠅙󠅞󠅤󠅟󠅣󠅠󠅑󠅓󠅕󠄞󠅑󠅠󠅠󠄟󠅧󠅙󠅣󠅠󠄟󠄒󠄜󠄒󠅧󠅣󠅣󠄪󠄟󠄟󠄤󠅥󠅠󠅔󠅑󠅤󠅕󠄞󠅥󠅠󠅔󠅑󠅤󠅕󠄞󠅑󠅠󠅙󠄞󠅑󠅞󠅩󠅤󠅘󠅙󠅞󠅗󠄞󠅜󠅙󠅞󠅛󠅣󠄞󠅗󠅟󠅙󠅞󠅤󠅟󠅣󠅠󠅑󠅓󠅕󠄞󠅑󠅠󠅠󠄟󠅧󠅙󠅣󠅠󠄟󠄒󠄜󠄒󠅧󠅣󠅣󠄪󠄟󠄟󠄤󠅥󠅠󠅔󠅑󠅤󠅕󠄞󠅥󠅠󠅔󠅑󠅤󠅕󠄞󠅡󠅔󠅠󠅪󠅕󠅧󠅧󠅖󠅙󠅢󠅣󠅤󠄞󠅜󠅙󠅞󠅛󠅣󠄞󠅗󠅟󠅙󠅞󠅤󠅟󠅣󠅠󠅑󠅓󠅕󠄞󠅑󠅠󠅠󠄟󠅧󠅙󠅣󠅠󠄟󠄒󠄜󠄒󠅧󠅣󠅣󠄪󠄟󠄟󠄤󠅥󠅠󠅔󠅑󠅤󠅕󠄞󠅥󠅠󠅔󠅑󠅤󠅕󠄞󠅡󠅔󠅠󠅪󠅕󠅧󠅧󠅧󠅧󠅧󠄞󠅖󠅙󠅢󠅣󠅤󠄞󠅜󠅙󠅞󠅛󠅣󠄞󠅗󠅟󠅙󠅞󠅤󠅟󠅣󠅠󠅑󠅓󠅕󠄞󠅑󠅠󠅠󠄟󠅧󠅙󠅣󠅠󠄟󠄒󠄜󠄒󠅧󠅣󠅣󠄪󠄟󠄟󠄤󠅥󠅠󠅔󠅑󠅤󠅕󠄞󠅥󠅠󠅔󠅑󠅤󠅕󠄞󠅧󠅧󠅧󠄞󠅑󠅠󠅙󠄞󠅑󠅞󠅩󠅤󠅘󠅙󠅞󠅗󠄞󠅜󠅙󠅞󠅛󠅣󠄞󠅗󠅟󠅙󠅞󠅤󠅟󠅣󠅠󠅑󠅓󠅕󠄞󠅑󠅠󠅠󠄟󠅧󠅙󠅣󠅠󠄟󠄒󠄜󠄒󠅧󠅣󠅣󠄪󠄟󠄟󠄤󠅥󠅠󠅔󠅑󠅤󠅕󠄞󠅥󠅠󠅔󠅑󠅤󠅕󠄞󠅧󠅧󠅧󠄞󠅧󠅧󠅧󠄞󠅧󠅧󠅧󠄞󠅘󠅖󠅘󠅚󠄞󠅜󠅙󠅞󠅛󠅣󠄞󠅗󠅟󠅙󠅞󠅤󠅟󠅣󠅠󠅑󠅓󠅕󠄞󠅑󠅠󠅠󠄟󠅧󠅙󠅣󠅠󠄟󠄒󠄜󠄒󠅧󠅣󠅣󠄪󠄟󠄟󠄤󠅥󠅠󠅔󠅑󠅤󠅕󠄞󠅧󠅧󠅧󠄞󠅧󠅧󠅧󠄞󠅑󠅔󠅝󠅙󠅞󠄞󠅧󠅧󠅧󠄞󠅖󠅙󠅢󠅣󠅤󠄞󠅜󠅙󠅞󠅛󠅣󠄞󠅗󠅟󠅙󠅞󠅤󠅟󠅣󠅠󠅑󠅓󠅕󠄞󠅑󠅠󠅠󠄟󠅧󠅙󠅣󠅠󠄟󠄒󠄜󠄒󠅧󠅣󠅣󠄪󠄟󠄟󠄥󠄞󠅜󠅙󠅞󠅛󠅣󠄞󠅗󠅟󠅙󠅞󠅤󠅟󠅣󠅠󠅑󠅓󠅕󠄞󠅑󠅠󠅠󠄟󠅧󠅙󠅣󠅠󠄟󠄒󠄜󠄒󠅧󠅣󠅣󠄪󠄟󠄟󠄥󠄤󠄣󠅥󠅠󠅔󠅑󠅤󠅕󠄞󠅥󠅠󠅔󠅑󠅤󠅕󠄞󠅑󠅔󠅝󠅙󠅞󠄞󠅕󠅕󠅕󠅕󠅘󠅗󠅦󠅚󠅖󠄞󠅜󠅙󠅞󠅛󠅣󠄞󠅗󠅟󠅙󠅞󠅤󠅟󠅣󠅠󠅑󠅓󠅕󠄞󠅑󠅠󠅠󠄟󠅧󠅙󠅣󠅠󠄟󠄒󠄜󠄒󠅧󠅣󠅣󠄪󠄟󠄟󠄥󠄤󠅥󠅠󠅔󠅑󠅤󠅕󠄞󠅧󠅧󠅧󠄞󠅧󠅧󠅧󠄞󠅑󠅔󠅝󠅙󠅞󠄞󠅧󠅧󠅧󠄞󠅖󠅙󠅢󠅣󠅤󠄞󠅜󠅙󠅞󠅛󠅣󠄞󠅗󠅟󠅙󠅞󠅤󠅟󠅣󠅠󠅑󠅓󠅕󠄞󠅑󠅠󠅠󠄟󠅧󠅙󠅣󠅠󠄟󠄒󠄜󠄒󠅧󠅣󠅣󠄪󠄟󠄟󠄥󠄨󠅥󠅠󠅔󠅑󠅤󠅕󠄞󠅥󠅠󠅔󠅑󠅤󠅕󠄞󠅑󠅔󠅝󠅙󠅞󠄞󠅘󠅣󠅔󠅜󠅛󠅣󠅜󠅔󠅛󠅖󠄞󠅜󠅙󠅞󠅛󠅣󠄞󠅗󠅟󠅙󠅞󠅤󠅟󠅣󠅠󠅑󠅓󠅕󠄞󠅑󠅠󠅠󠄟󠅧󠅙󠅣󠅠󠄟󠄒󠄜󠄒󠅧󠅣󠅣󠄪󠄟󠄟󠄥󠅑󠅔󠅝󠅙󠅞󠄞󠅔󠅟󠅕󠅣󠄝󠅞󠅟󠄝󠅕󠅨󠅙󠅣󠅤󠄣󠄣󠄞󠅕󠅕󠅕󠅕󠅘󠅗󠅦󠅚󠅖󠄞󠅜󠅙󠅞󠅛󠅣󠄞󠅗󠅟󠅙󠅞󠅤󠅟󠅣󠅠󠅑󠅓󠅕󠄞󠅑󠅠󠅠󠄟󠅧󠅙󠅣󠅠󠄟󠄒󠄜󠄒󠅧󠅣󠅣󠄪󠄟󠄟󠄥󠅑󠅠󠅙󠄞󠅧󠅧󠅧󠄞󠅕󠅞󠄞󠅧󠅧󠅧󠄞󠅗󠅘󠅖󠅓󠅘󠅥󠅚󠅕󠅔󠅥󠅚󠅘󠅒󠅘󠅢󠅕󠄞󠅜󠅙󠅞󠅛󠅣󠄞󠅗󠅟󠅙󠅞󠅤󠅟󠅣󠅠󠅑󠅓󠅕󠄞󠅑󠅠󠅠󠄟󠅧󠅙󠅣󠅠󠄟󠄒󠄜󠄒󠅧󠅣󠅣󠄪󠄟󠄟󠄥󠅤󠅨󠅤󠅕󠅟󠅔󠅕󠅦󠄞󠅘󠅖󠅘󠅔󠅗󠅣󠅦󠅔󠅘󠅣󠅒󠅣󠅖󠅚󠅒󠅖󠅒󠅖󠅘󠅔󠅦󠅔󠄞󠅜󠅙󠅞󠅛󠅣󠄞󠅗󠅟󠅙󠅞󠅤󠅟󠅣󠅠󠅑󠅓󠅕󠄞󠅑󠅠󠅠󠄟󠅧󠅙󠅣󠅠󠄟󠄒󠄜󠄒󠅧󠅣󠅣󠄪󠄟󠄟󠄥󠅥󠅠󠅔󠅑󠅤󠅕󠄞󠄩󠅥󠅠󠅔󠅑󠅤󠅕󠄞󠅥󠅠󠅔󠅑󠅤󠅕󠄞󠅕󠅕󠅕󠅕󠅘󠅗󠅦󠅚󠅖󠄞󠅜󠅙󠅞󠅛󠅣󠄞󠅗󠅟󠅙󠅞󠅤󠅟󠅣󠅠󠅑󠅓󠅕󠄞󠅑󠅠󠅠󠄟󠅧󠅙󠅣󠅠󠄟󠄒󠄜󠄒󠅧󠅣󠅣󠄪󠄟󠄟󠄥󠅧󠅧󠅧󠄞󠅧󠅧󠅧󠄞󠅥󠅠󠅔󠅑󠅤󠅕󠄞󠅡󠅔󠅠󠅪󠅕󠅧󠅧󠅧󠅧󠅧󠄞󠅖󠅙󠅢󠅣󠅤󠄞󠅜󠅙󠅞󠅛󠅣󠄞󠅗󠅟󠅙󠅞󠅤󠅟󠅣󠅠󠅑󠅓󠅕󠄞󠅑󠅠󠅠󠄟󠅧󠅙󠅣󠅠󠄟󠄒󠄜󠄒󠅧󠅣󠅣󠄪󠄟󠄟󠄦󠄧󠄞󠅜󠅙󠅞󠅛󠅣󠄞󠅗󠅟󠅙󠅞󠅤󠅟󠅣󠅠󠅑󠅓󠅕󠄞󠅑󠅠󠅠󠄟󠅧󠅙󠅣󠅠󠄟󠄒󠄜󠄒󠅧󠅣󠅣󠄪󠄟󠄟󠄩󠄣󠄞󠅜󠅙󠅞󠅛󠅣󠄞󠅗󠅟󠅙󠅞󠅤󠅟󠅣󠅠󠅑󠅓󠅕󠄞󠅑󠅠󠅠󠄟󠅧󠅙󠅣󠅠󠄟󠄒󠄜󠄒󠅧󠅣󠅣󠄪󠄟󠄟󠅥󠅠󠅔󠅑󠅤󠅕󠄞󠅜󠅙󠅞󠅛󠅣󠄞󠅗󠅟󠅙󠅞󠅤󠅟󠅣󠅠󠅑󠅓󠅕󠄞󠅑󠅠󠅠󠄟󠅧󠅙󠅣󠅠󠄟󠄒󠄜󠄒󠅧󠅣󠅣󠄪󠄟󠄟󠅧󠅧󠅧󠄞󠅜󠅙󠅞󠅛󠅣󠄞󠅗󠅟󠅙󠅞󠅤󠅟󠅣󠅠󠅑󠅓󠅕󠄞󠅑󠅠󠅠󠄟󠅧󠅙󠅣󠅠󠄟󠄒󠄜󠄒󠅧󠅣󠅣󠄪󠄟󠄟󠅑󠅓󠅕󠄞󠅜󠅢󠅗󠅑󠄞󠅣󠅠󠅑󠅓󠅕󠄟󠅑󠅠󠅙󠄟󠅧󠅙󠅣󠅠󠄟󠄒󠄜󠄒󠅧󠅣󠅣󠄪󠄟󠄟󠅑󠅓󠅕󠄞󠅜󠅢󠅗󠅑󠄞󠅣󠅠󠅑󠅓󠅕󠄟󠅧󠅙󠅣󠅠󠄟󠄒󠄜󠄒󠅧󠅣󠅣󠄪󠄟󠄟󠅑󠅔󠅝󠅙󠅞󠄞󠅠󠅢󠅟󠅨󠅩󠄞󠅘󠅩󠅔󠅢󠅟󠅦󠅟󠅜󠅤󠅕󠅢󠄞󠅓󠅟󠅝󠄟󠅑󠅠󠅙󠄟󠅧󠅙󠅣󠅠󠄟󠄒󠄜󠄒󠅧󠅣󠅣󠄪󠄟󠄟󠅑󠅔󠅝󠅙󠅞󠄞󠅠󠅢󠅟󠅨󠅩󠄞󠅘󠅩󠅔󠅢󠅟󠅦󠅟󠅜󠅤󠅕󠅢󠄞󠅓󠅟󠅝󠄟󠅣󠅓󠅢󠅑󠅝󠅚󠅕󠅤󠄟󠅧󠅙󠅣󠅠󠄟󠄒󠄜󠄒󠅧󠅣󠅣󠄪󠄟󠄟󠅑󠅔󠅝󠅙󠅞󠄞󠅠󠅢󠅟󠅨󠅩󠄞󠅘󠅩󠅔󠅢󠅟󠅦󠅟󠅜󠅤󠅕󠅢󠄞󠅓󠅟󠅝󠄟󠅧󠅙󠅣󠅠󠄟󠄒󠄜󠄒󠅧󠅣󠅣󠄪󠄟󠄟󠅑󠅞󠅥󠅢󠅑󠄞󠅠󠅢󠅟󠄟󠄒󠄜󠄒󠅧󠅣󠅣󠄪󠄟󠄟󠅑󠅞󠅥󠅢󠅑󠄞󠅠󠅢󠅟󠄟󠅑󠅠󠅙󠄟󠅧󠅙󠅣󠅠󠄟󠄒󠄜󠄒󠅧󠅣󠅣󠄪󠄟󠄟󠅑󠅞󠅥󠅢󠅑󠄞󠅠󠅢󠅟󠄟󠅒󠅑󠅢󠅕󠄟󠄒󠄜󠄒󠅧󠅣󠅣󠄪󠄟󠄟󠅑󠅞󠅥󠅢󠅑󠄞󠅠󠅢󠅟󠄟󠅕󠅠󠅟󠅨󠅩󠄟󠄒󠄜󠄒󠅧󠅣󠅣󠄪󠄟󠄟󠅑󠅞󠅥󠅢󠅑󠄞󠅠󠅢󠅟󠄟󠅧󠅙󠅣󠅠󠄟󠄒󠄜󠄒󠅧󠅣󠅣󠄪󠄟󠄟󠅒󠅑󠅢󠅕󠄝󠅣󠅕󠅢󠅦󠅕󠅢󠄞󠅖󠅜󠅩󠄞󠅔󠅕󠅦󠄟󠅑󠅠󠅙󠄟󠅧󠅙󠅣󠅠󠄟󠄒󠄜󠄒󠅧󠅣󠅣󠄪󠄟󠄟󠅒󠅑󠅢󠅕󠄝󠅣󠅕󠅢󠅦󠅕󠅢󠄞󠅖󠅜󠅩󠄞󠅔󠅕󠅦󠄟󠅧󠅙󠅣󠅠󠄟󠄒󠄜󠄒󠅧󠅣󠅣󠄪󠄟󠄟󠅒󠅕󠅤󠅑󠄞󠅤󠅕󠅢󠅒󠅙󠅥󠅝󠅟󠅞󠄞󠅤󠅟󠅠󠄟󠅑󠅠󠅙󠄟󠅧󠅙󠅣󠅠󠄟󠄒󠄜󠄒󠅧󠅣󠅣󠄪󠄟󠄟󠅒󠅕󠅤󠅑󠄞󠅤󠅕󠅢󠅒󠅙󠅥󠅝󠅟󠅞󠄞󠅤󠅟󠅠󠄟󠅧󠅙󠅣󠅠󠄟󠄒󠄜󠄒󠅧󠅣󠅣󠄪󠄟󠄟󠅓󠅑󠅣󠅑󠅔󠅙󠅠󠅙󠅪󠅪󠅑󠅗󠅑󠅜󠅜󠅟󠅧󠅑󠅩󠅟󠅘󠅙󠅟󠄞󠅓󠅟󠅝󠄟󠅑󠅠󠅙󠄟󠅧󠅙󠅣󠅠󠄟󠄒󠄜󠄒󠅧󠅣󠅣󠄪󠄟󠄟󠅓󠅑󠅣󠅑󠅔󠅙󠅠󠅙󠅪󠅪󠅑󠅗󠅑󠅜󠅜󠅟󠅧󠅑󠅩󠅟󠅘󠅙󠅟󠄞󠅓󠅟󠅝󠄟󠅧󠅙󠅣󠅠󠄟󠄒󠄜󠄒󠅧󠅣󠅣󠄪󠄟󠄟󠅘󠅟󠅜󠅩󠅧󠅙󠅣󠅠󠄞󠅖󠅢󠅑󠅓󠅙󠅤󠄞󠅑󠅜󠄟󠄒󠄜󠄒󠅧󠅣󠅣󠄪󠄟󠄟󠅟󠅠󠅑󠅜󠄞󠅓󠅢󠅜󠅜󠅕󠅓󠅤󠄞󠅔󠅕󠅦󠄟󠅑󠅠󠅙󠄟󠅧󠅙󠅣󠅠󠄟󠄒󠄜󠄒󠅧󠅣󠅣󠄪󠄟󠄟󠅟󠅠󠅑󠅜󠄞󠅓󠅢󠅜󠅜󠅕󠅓󠅤󠄞󠅔󠅕󠅦󠄟󠅧󠅙󠅣󠅠󠄟󠄒󠄜󠄒󠅧󠅣󠅣󠄪󠄟󠄟󠅤󠅕󠅢󠅒󠅙󠅥󠅝󠅟󠅞󠄞󠅤󠅟󠅠󠄟󠅑󠅠󠅙󠄟󠅧󠅙󠅣󠅠󠄟󠄒󠄜󠄒󠅧󠅣󠅣󠄪󠄟󠄟󠅤󠅕󠅢󠅒󠅙󠅥󠅝󠅟󠅞󠄞󠅤󠅟󠅠󠄟󠅧󠅙󠅣󠅠󠄟󠄒󠄜󠄒󠅧󠅣󠅣󠄪󠄟󠄟󠅦󠅠󠅣󠄝󠄠󠄤󠄨󠄤󠄤󠄩󠅕󠄥󠄞󠅦󠅠󠅣󠄞󠅟󠅦󠅘󠄞󠅥󠅣󠄟󠅑󠅠󠅙󠄟󠅧󠅙󠅣󠅠󠄟󠄒󠄜󠄒󠅧󠅣󠅣󠄪󠄟󠄟󠅦󠅠󠅣󠄝󠄠󠄤󠄨󠄤󠄤󠄩󠅕󠄥󠄞󠅦󠅠󠅣󠄞󠅟󠅦󠅘󠄞󠅥󠅣󠄟󠅧󠅙󠅣󠅠󠄟󠄒󠄜󠄒󠅧󠅣󠅣󠄪󠄟󠄟󠅧󠅙󠅣󠅠󠄞󠅖󠅢󠅕󠅕󠅧󠅙󠅣󠅠󠄞󠅟󠅢󠅗󠄟󠄒󠄜󠄒󠅧󠅣󠅣󠄪󠄟󠄟󠅧󠅙󠅣󠅠󠄞󠅖󠅢󠅕󠅕󠅧󠅙󠅣󠅠󠄞󠅟󠅢󠅗󠄟󠅑󠅠󠅙󠄟󠄒󠄜󠄒󠅧󠅣󠅣󠄪󠄟󠄟󠅧󠅙󠅣󠅠󠄞󠅖󠅢󠅕󠅕󠅧󠅙󠅣󠅠󠄞󠅟󠅢󠅗󠄟󠅑󠅠󠅙󠄟󠅧󠅙󠅣󠅠󠄟󠄒󠄜󠄒󠅧󠅣󠅣󠄪󠄟󠄟󠅧󠅙󠅣󠅠󠄞󠅖󠅢󠅕󠅕󠅧󠅙󠅣󠅠󠄞󠅟󠅢󠅗󠄟󠅒󠅑󠅢󠅕󠄟󠄒󠄜󠄒󠅧󠅣󠅣󠄪󠄟󠄟󠅧󠅙󠅣󠅠󠄞󠅖󠅢󠅕󠅕󠅧󠅙󠅣󠅠󠄞󠅟󠅢󠅗󠄟󠅕󠅠󠅟󠅨󠅩󠄟󠄒󠄜󠄒󠅧󠅣󠅣󠄪󠄟󠄟󠅧󠅙󠅣󠅠󠄞󠅖󠅢󠅕󠅕󠅧󠅙󠅣󠅠󠄞󠅟󠅢󠅗󠄟󠅧󠅙󠅣󠅠󠄟󠄒󠄜󠄒󠅧󠅣󠅣󠄪󠄟󠄟󠅧󠅙󠅣󠅠󠄞󠅝󠅕󠅢󠅓󠅥󠅢󠅩󠅧󠅟󠅢󠅛󠄞󠅣󠅘󠅟󠅠󠄟󠄒󠄜󠄒󠅧󠅣󠅣󠄪󠄟󠄟󠅧󠅙󠅣󠅠󠄞󠅝󠅕󠅢󠅓󠅥󠅢󠅩󠅧󠅟󠅢󠅛󠄞󠅣󠅘󠅟󠅠󠄟󠅑󠅠󠅙󠄟󠄒󠄜󠄒󠅧󠅣󠅣󠄪󠄟󠄟󠅧󠅙󠅣󠅠󠄞󠅝󠅕󠅢󠅓󠅥󠅢󠅩󠅧󠅟󠅢󠅛󠄞󠅣󠅘󠅟󠅠󠄟󠅑󠅠󠅙󠄟󠅧󠅙󠅣󠅠󠄟󠄒󠄜󠄒󠅧󠅣󠅣󠄪󠄟󠄟󠅧󠅙󠅣󠅠󠄞󠅝󠅕󠅢󠅓󠅥󠅢󠅩󠅧󠅟󠅢󠅛󠄞󠅣󠅘󠅟󠅠󠄟󠅒󠅑󠅢󠅕󠄟󠄒󠄜󠄒󠅧󠅣󠅣󠄪󠄟󠄟󠅧󠅙󠅣󠅠󠄞󠅝󠅕󠅢󠅓󠅥󠅢󠅩󠅧󠅟󠅢󠅛󠄞󠅣󠅘󠅟󠅠󠄟󠅕󠅠󠅟󠅨󠅩󠄟󠄒󠄜󠄒󠅧󠅣󠅣󠄪󠄟󠄟󠅧󠅙󠅣󠅠󠄞󠅝󠅕󠅢󠅓󠅥󠅢󠅩󠅧󠅟󠅢󠅛󠄞󠅣󠅘󠅟󠅠󠄟󠅧󠅙󠅣󠅠󠄟󠄒󠄜󠄒󠅧󠅣󠅣󠄪󠄟󠄟󠅧󠅙󠅣󠅠󠄞󠅧󠅕󠅒󠅝󠅓󠄞󠅖󠅥󠅞󠄟󠄒󠄜󠄒󠅧󠅣󠅣󠄪󠄟󠄟󠅧󠅙󠅣󠅠󠄞󠅧󠅕󠅒󠅝󠅓󠄞󠅖󠅥󠅞󠄟󠅑󠅠󠅙󠄟󠄒󠄜󠄒󠅧󠅣󠅣󠄪󠄟󠄟󠅧󠅙󠅣󠅠󠄞󠅧󠅕󠅒󠅝󠅓󠄞󠅖󠅥󠅞󠄟󠅑󠅠󠅙󠄟󠅧󠅙󠅣󠅠󠄟󠄒󠄜󠄒󠅧󠅣󠅣󠄪󠄟󠄟󠅧󠅙󠅣󠅠󠄞󠅧󠅕󠅒󠅝󠅓󠄞󠅖󠅥󠅞󠄟󠅒󠅑󠅢󠅕󠄟󠄒󠄜󠄒󠅧󠅣󠅣󠄪󠄟󠄟󠅧󠅙󠅣󠅠󠄞󠅧󠅕󠅒󠅝󠅓󠄞󠅖󠅥󠅞󠄟󠅕󠅠󠅟󠅨󠅩󠄟󠄒󠄜󠄒󠅧󠅣󠅣󠄪󠄟󠄟󠅧󠅙󠅣󠅠󠄞󠅧󠅕󠅒󠅝󠅓󠄞󠅖󠅥󠅞󠄟󠅧󠅙󠅣󠅠󠄟󠄒󠄜󠄒󠅧󠅣󠅣󠄪󠄟󠄟󠅧󠅙󠅣󠅠󠄞󠅧󠅕󠅒󠅝󠅓󠄞󠅨󠅩󠅪󠄟󠄒󠄜󠄒󠅧󠅣󠅣󠄪󠄟󠄟󠅧󠅙󠅣󠅠󠄞󠅧󠅕󠅒󠅝󠅓󠄞󠅨󠅩󠅪󠄟󠅑󠅠󠅙󠄟󠄒󠄜󠄒󠅧󠅣󠅣󠄪󠄟󠄟󠅧󠅙󠅣󠅠󠄞󠅧󠅕󠅒󠅝󠅓󠄞󠅨󠅩󠅪󠄟󠅑󠅠󠅙󠄟󠅧󠅙󠅣󠅠󠄟󠄒󠄜󠄒󠅧󠅣󠅣󠄪󠄟󠄟󠅧󠅙󠅣󠅠󠄞󠅧󠅕󠅒󠅝󠅓󠄞󠅨󠅩󠅪󠄟󠅒󠅑󠅢󠅕󠄟󠄒󠄜󠄒󠅧󠅣󠅣󠄪󠄟󠄟󠅧󠅙󠅣󠅠󠄞󠅧󠅕󠅒󠅝󠅓󠄞󠅨󠅩󠅪󠄟󠅕󠅠󠅟󠅨󠅩󠄟󠄒󠄜󠄒󠅧󠅣󠅣󠄪󠄟󠄟󠅧󠅙󠅣󠅠󠄞󠅧󠅕󠅒󠅝󠅓󠄞󠅨󠅩󠅪󠄟󠅧󠅙󠅣󠅠󠄟󠄒󠄜󠄒󠅧󠅣󠅣󠄪󠄟󠄟󠅣󠅕󠄝󠅑󠅣󠅙󠅑󠄞󠅧󠅙󠅣󠅠󠄞󠅡󠄡󠄣󠅨󠄞󠅓󠅟󠅝󠄟󠄒󠄜󠄒󠅧󠅣󠅣󠄪󠄟󠄟󠅣󠅕󠄝󠅑󠅣󠅙󠅑󠄞󠅧󠅙󠅣󠅠󠄞󠅡󠄡󠄣󠅨󠄞󠅓󠅟󠅝󠄟󠅑󠅠󠅙󠄟󠄒󠄜󠄒󠅧󠅣󠅣󠄪󠄟󠄟󠅣󠅕󠄝󠅑󠅣󠅙󠅑󠄞󠅧󠅙󠅣󠅠󠄞󠅡󠄡󠄣󠅨󠄞󠅓󠅟󠅝󠄟󠅒󠅑󠅢󠅕󠄟󠄒󠄜󠄒󠅧󠅣󠅣󠄪󠄟󠄟󠅣󠅕󠄝󠅑󠅣󠅙󠅑󠄞󠅧󠅙󠅣󠅠󠄞󠅡󠄡󠄣󠅨󠄞󠅓󠅟󠅝󠄟󠅕󠅠󠅟󠅨󠅩󠄟󠄒󠄜󠄒󠅧󠅣󠅣󠄪󠄟󠄟󠅣󠅕󠄝󠅑󠅣󠅙󠅑󠄞󠅧󠅙󠅣󠅠󠄞󠅡󠄡󠄣󠅨󠄞󠅓󠅟󠅝󠄟󠅧󠅙󠅣󠅠󠄟󠄒󠄜󠄒󠅧󠅣󠅣󠄪󠄟󠄟󠅞󠅟󠅓󠄞󠅪󠅑󠅛󠅑󠄡󠄣󠄞󠅓󠅟󠅝󠄟󠄒󠄜󠄒󠅧󠅣󠅣󠄪󠄟󠄟󠅞󠅟󠅓󠄞󠅪󠅑󠅛󠅑󠄡󠄣󠄞󠅓󠅟󠅝󠄟󠅑󠅠󠅙󠄟󠄒󠄜󠄒󠅧󠅣󠅣󠄪󠄟󠄟󠅞󠅟󠅓󠄞󠅪󠅑󠅛󠅑󠄡󠄣󠄞󠅓󠅟󠅝󠄟󠅑󠅠󠅙󠄟󠅧󠅙󠅣󠅠󠄟󠄒󠄜󠄒󠅧󠅣󠅣󠄪󠄟󠄟󠅞󠅟󠅓󠄞󠅪󠅑󠅛󠅑󠄡󠄣󠄞󠅓󠅟󠅝󠄟󠅒󠅑󠅢󠅕󠄟󠄒󠄜󠄒󠅧󠅣󠅣󠄪󠄟󠄟󠅞󠅟󠅓󠄞󠅪󠅑󠅛󠅑󠄡󠄣󠄞󠅓󠅟󠅝󠄟󠅕󠅠󠅟󠅨󠅩󠄟󠄒󠄜󠄒󠅧󠅣󠅣󠄪󠄟󠄟󠅞󠅟󠅓󠄞󠅪󠅑󠅛󠅑󠄡󠄣󠄞󠅓󠅟󠅝󠄟󠅧󠅙󠅣󠅠󠄟󠄒󠄜󠄒󠅧󠅣󠅣󠄪󠄟󠄟󠅧󠅙󠅣󠅠󠄞󠅤󠅕󠅢󠅒󠅙󠅥󠅝󠅟󠅞󠄞󠅤󠅟󠅠󠄟󠅧󠅙󠅣󠅠󠄟󠄒󠄜󠄒󠅧󠅣󠅣󠄪󠄟󠄟󠅑󠅓󠅓󠅟󠅥󠅞󠅤󠄞󠅙󠅤󠅓󠅟󠅔󠅕󠄞󠅖󠅩󠅙󠄟󠅑󠅠󠅙󠄟󠄒󠄜󠄒󠅧󠅣󠅣󠄪󠄟󠄟󠅑󠅓󠅓󠅟󠅥󠅞󠅤󠄞󠅙󠅤󠅓󠅟󠅔󠅕󠄞󠅖󠅩󠅙󠄟󠅑󠅠󠅙󠄟󠅧󠅙󠅣󠅠󠄟󠄒󠄜󠄒󠅧󠅣󠅣󠄪󠄟󠄟󠅑󠅓󠅓󠅟󠅥󠅞󠅤󠄞󠅙󠅤󠅓󠅟󠅔󠅕󠄞󠅖󠅩󠅙󠄟󠅧󠅙󠅣󠅠󠄟󠄒󠄜󠄒󠅧󠅣󠅣󠄪󠄟󠄟󠅑󠅠󠅙󠄞󠅪󠅑󠅛󠅑󠄡󠄣󠄞󠅓󠅟󠅝󠄟󠅑󠅠󠅙󠄟󠅧󠅙󠅣󠅠󠄟󠄒󠄜󠄒󠅧󠅣󠅣󠄪󠄟󠄟󠅑󠅠󠅙󠄞󠅪󠅑󠅛󠅑󠄡󠄣󠄞󠅓󠅟󠅝󠄟󠅧󠅙󠅣󠅠󠄟󠄒󠄜󠄒󠅧󠅣󠅣󠄪󠄟󠄟󠅑󠅠󠅠󠄞󠅙󠅤󠅓󠅟󠅔󠅕󠄞󠅖󠅩󠅙󠄟󠅑󠅠󠅙󠄟󠄒󠄜󠄒󠅧󠅣󠅣󠄪󠄟󠄟󠅑󠅠󠅠󠄞󠅙󠅤󠅓󠅟󠅔󠅕󠄞󠅖󠅩󠅙󠄟󠅑󠅠󠅙󠄟󠅧󠅙󠅣󠅠󠄟󠄒󠄜󠄒󠅧󠅣󠅣󠄪󠄟󠄟󠅑󠅠󠅠󠄞󠅙󠅤󠅓󠅟󠅔󠅕󠄞󠅖󠅩󠅙󠄟󠅧󠅙󠅣󠅠󠄟󠄒󠄜󠄒󠅧󠅣󠅣󠄪󠄟󠄟󠅓󠄞󠅪󠅑󠅛󠅑󠄡󠄣󠄞󠅓󠅟󠅝󠄟󠅑󠅠󠅙󠄟󠄒󠄜󠄒󠅧󠅣󠅣󠄪󠄟󠄟󠅓󠄞󠅪󠅑󠅛󠅑󠄡󠄣󠄞󠅓󠅟󠅝󠄟󠅑󠅠󠅙󠄟󠅧󠅙󠅣󠅠󠄟󠄒󠄜󠄒󠅧󠅣󠅣󠄪󠄟󠄟󠅕󠅜󠅛󠅑󠅝󠅙󠅣󠅔󠄞󠅟󠅞󠅜󠅙󠅞󠅕󠄟󠅑󠅠󠅙󠄟󠅧󠅙󠅣󠅠󠄟󠄒󠄜󠄒󠅧󠅣󠅣󠄪󠄟󠄟󠅕󠅜󠅛󠅑󠅝󠅙󠅣󠅔󠄞󠅟󠅞󠅜󠅙󠅞󠅕󠄟󠅧󠅙󠅣󠅠󠄟󠄒󠄜󠄒󠅧󠅣󠅣󠄪󠄟󠄟󠅙󠅤󠅓󠅟󠅔󠅕󠄞󠅖󠅩󠅙󠄟󠅑󠅠󠅙󠄟󠅧󠅙󠅣󠅠󠄟󠄒󠄜󠄒󠅧󠅣󠅣󠄪󠄟󠄟󠅙󠅤󠅓󠅟󠅔󠅕󠄞󠅖󠅩󠅙󠄟󠅧󠅙󠅣󠅠󠄟󠄒󠄜󠄒󠅧󠅣󠅣󠄪󠄟󠄟󠅤󠅕󠅣󠅤󠄞󠅪󠅑󠅛󠅑󠄞󠅡󠅪󠅪󠄞󠅙󠅟󠄟󠅑󠅠󠅙󠄟󠄒󠄜󠄒󠅧󠅣󠅣󠄪󠄟󠄟󠅤󠅕󠅣󠅤󠄞󠅪󠅑󠅛󠅑󠄞󠅡󠅪󠅪󠄞󠅙󠅟󠄟󠅑󠅠󠅙󠄟󠅧󠅙󠅣󠅠󠄟󠄒󠄜󠄒󠅧󠅣󠅣󠄪󠄟󠄟󠅤󠅕󠅣󠅤󠄞󠅪󠅑󠅛󠅑󠄞󠅡󠅪󠅪󠄞󠅙󠅟󠄟󠅧󠅙󠅣󠅠󠄟󠄒󠄜󠄒󠅧󠅣󠅣󠄪󠄟󠄟󠅦󠅠󠅣󠄞󠅪󠅑󠅛󠅑󠄞󠅡󠅪󠅪󠄞󠅙󠅟󠄟󠅑󠅠󠅙󠄟󠄒󠄜󠄒󠅧󠅣󠅣󠄪󠄟󠄟󠅦󠅠󠅣󠄞󠅪󠅑󠅛󠅑󠄞󠅡󠅪󠅪󠄞󠅙󠅟󠄟󠅑󠅠󠅙󠄟󠅧󠅙󠅣󠅠󠄟󠄒󠄜󠄒󠅧󠅣󠅣󠄪󠄟󠄟󠅦󠅠󠅣󠄞󠅪󠅑󠅛󠅑󠄞󠅡󠅪󠅪󠄞󠅙󠅟󠄟󠅧󠅙󠅣󠅠󠄟󠄒󠄜󠄒󠅧󠅣󠅣󠄪󠄟󠄟󠅧󠅙󠅣󠅠󠄞󠅪󠅑󠅛󠅑󠄞󠅡󠅪󠅪󠄞󠅙󠅟󠄟󠅑󠅠󠅙󠄟󠄒󠄜󠄒󠅧󠅣󠅣󠄪󠄟󠄟󠅧󠅙󠅣󠅠󠄞󠅪󠅑󠅛󠅑󠄞󠅡󠅪󠅪󠄞󠅙󠅟󠄟󠅑󠅠󠅙󠄟󠅧󠅙󠅣󠅠󠄟󠄒󠄜󠄒󠅧󠅣󠅣󠄪󠄟󠄟󠅧󠅙󠅣󠅠󠄞󠅪󠅑󠅛󠅑󠄞󠅡󠅪󠅪󠄞󠅙󠅟󠄟󠅧󠅙󠅣󠅠󠄟󠄒󠄜󠄒󠅧󠅣󠅣󠄪󠄟󠄟󠅪󠅑󠅛󠅑󠄞󠅙󠅞󠅔󠅕󠅦󠅣󠄞󠅙󠅞󠄟󠅑󠅠󠅙󠄟󠅧󠅙󠅣󠅠󠄟󠄒󠄜󠄒󠅧󠅣󠅣󠄪󠄟󠄟󠅪󠅑󠅛󠅑󠄞󠅙󠅞󠅔󠅕󠅦󠅣󠄞󠅙󠅞󠄟󠅧󠅙󠅣󠅠󠄟󠄒󠄜󠄒󠅧󠅣󠅣󠄪󠄟󠄟󠅪󠅑󠅛󠅑󠄞󠅡󠅪󠅪󠄞󠅙󠅟󠄟󠅑󠅠󠅙󠄟󠄒󠄜󠄒󠅧󠅣󠅣󠄪󠄟󠄟󠅪󠅑󠅛󠅑󠄞󠅡󠅪󠅪󠄞󠅙󠅟󠄟󠅑󠅠󠅙󠄟󠅧󠅙󠅣󠅠󠄟󠄒󠄜󠄒󠅧󠅣󠅣󠄪󠄟󠄟󠅪󠅑󠅛󠅑󠄞󠅡󠅪󠅪󠄞󠅙󠅟󠄟󠅧󠅙󠅣󠅠󠄟󠄒󠄜󠄒󠅧󠅣󠅣󠄪󠄟󠄟󠅒󠅢󠅙󠅗󠅘󠅤󠅝󠅑󠅤󠅘󠄞󠅑󠅔󠅙󠅚󠅑󠅩󠅑󠄞󠅙󠅔󠄟󠅑󠅠󠅙󠄟󠅧󠅙󠅣󠅠󠄟󠄒󠄜󠄒󠅧󠅣󠅣󠄪󠄟󠄟󠅒󠅢󠅙󠅗󠅘󠅤󠅝󠅑󠅤󠅘󠄞󠅑󠅔󠅙󠅚󠅑󠅩󠅑󠄞󠅙󠅔󠄟󠅧󠅙󠅣󠅠󠄟󠄒󠄜󠄒󠅧󠅣󠅣󠄪󠄟󠄟󠅓󠅑󠅞󠅓󠅕󠅜󠄞󠅑󠅔󠅙󠅚󠅑󠅩󠅑󠄞󠅙󠅔󠄟󠅑󠅠󠅙󠄟󠅧󠅙󠅣󠅠󠄟󠄒󠄜󠄒󠅧󠅣󠅣󠄪󠄟󠄟󠅓󠅑󠅞󠅓󠅕󠅜󠄞󠅑󠅔󠅙󠅚󠅑󠅩󠅑󠄞󠅙󠅔󠄟󠅧󠅙󠅣󠅠󠄟󠄒󠄜󠄒󠅧󠅣󠅣󠄪󠄟󠄟󠅓󠅜󠅕󠅦󠅕󠅢󠅝󠅑󠅤󠅘󠄞󠅑󠅔󠅙󠅚󠅑󠅩󠅑󠄞󠅙󠅔󠄟󠅑󠅠󠅙󠄟󠅧󠅙󠅣󠅠󠄟󠄒󠄜󠄒󠅧󠅣󠅣󠄪󠄟󠄟󠅓󠅜󠅕󠅦󠅕󠅢󠅝󠅑󠅤󠅘󠄞󠅑󠅔󠅙󠅚󠅑󠅩󠅑󠄞󠅙󠅔󠄟󠅧󠅙󠅣󠅠󠄟󠄒󠄜󠄒󠅧󠅣󠅣󠄪󠄟󠄟󠅓󠅢󠅕󠅑󠅤󠅙󠅦󠅕󠅢󠅕󠅑󠅔󠅙󠅞󠅗󠄞󠅑󠅔󠅙󠅚󠅑󠅩󠅑󠄞󠅙󠅔󠄟󠅑󠅠󠅙󠄟󠅧󠅙󠅣󠅠󠄟󠄒󠄜󠄒󠅧󠅣󠅣󠄪󠄟󠄟󠅓󠅢󠅕󠅑󠅤󠅙󠅦󠅕󠅢󠅕󠅑󠅔󠅙󠅞󠅗󠄞󠅑󠅔󠅙󠅚󠅑󠅩󠅑󠄞󠅙󠅔󠄟󠅧󠅙󠅣󠅠󠄟󠄒󠄜󠄒󠅧󠅣󠅣󠄪󠄟󠄟󠅔󠅕󠅕󠅠󠅧󠅢󠅙󠅤󠅙󠅞󠅗󠄞󠅑󠅔󠅙󠅚󠅑󠅩󠅑󠄞󠅙󠅔󠄟󠅑󠅠󠅙󠄟󠅧󠅙󠅣󠅠󠄟󠄒󠄜󠄒󠅧󠅣󠅣󠄪󠄟󠄟󠅔󠅕󠅕󠅠󠅧󠅢󠅙󠅤󠅙󠅞󠅗󠄞󠅑󠅔󠅙󠅚󠅑󠅩󠅑󠄞󠅙󠅔󠄟󠅧󠅙󠅣󠅠󠄟󠄒󠄜󠄒󠅧󠅣󠅣󠄪󠄟󠄟󠅕󠅨󠅠󠅜󠅟󠅢󠅕󠅠󠅘󠅩󠅣󠅙󠅓󠅣󠄞󠅑󠅔󠅙󠅚󠅑󠅩󠅑󠄞󠅙󠅔󠄟󠅑󠅠󠅙󠄟󠅧󠅙󠅣󠅠󠄟󠄒󠄜󠄒󠅧󠅣󠅣󠄪󠄟󠄟󠅕󠅨󠅠󠅜󠅟󠅢󠅕󠅠󠅘󠅩󠅣󠅙󠅓󠅣󠄞󠅑󠅔󠅙󠅚󠅑󠅩󠅑󠄞󠅙󠅔󠄟󠅧󠅙󠅣󠅠󠄟󠄒󠄜󠄒󠅧󠅣󠅣󠄪󠄟󠄟󠅜󠅙󠅞󠅛󠄢󠄡󠅓󠄨󠅒󠅔󠄠󠄣󠄞󠅑󠅔󠅙󠅚󠅑󠅩󠅑󠄞󠅙󠅔󠄟󠅑󠅠󠅙󠄟󠅧󠅙󠅣󠅠󠄟󠄒󠄜󠄒󠅧󠅣󠅣󠄪󠄟󠄟󠅜󠅙󠅞󠅛󠄢󠄡󠅓󠄨󠅒󠅔󠄠󠄣󠄞󠅑󠅔󠅙󠅚󠅑󠅩󠅑󠄞󠅙󠅔󠄟󠅧󠅙󠅣󠅠󠄟󠄒󠄜󠄒󠅧󠅣󠅣󠄪󠄟󠄟󠅝󠅑󠅤󠅘󠅗󠅟󠅟󠅔󠄞󠅑󠅔󠅙󠅚󠅑󠅩󠅑󠄞󠅙󠅔󠄟󠅑󠅠󠅙󠄟󠅧󠅙󠅣󠅠󠄟󠄒󠄜󠄒󠅧󠅣󠅣󠄪󠄟󠄟󠅝󠅑󠅤󠅘󠅗󠅟󠅟󠅔󠄞󠅑󠅔󠅙󠅚󠅑󠅩󠅑󠄞󠅙󠅔󠄟󠅧󠅙󠅣󠅠󠄟󠄒󠄜󠄒󠅧󠅣󠅣󠄪󠄟󠄟󠅟󠅠󠅕󠅞󠅖󠅑󠅓󠅤󠅣󠄞󠅑󠅔󠅙󠅚󠅑󠅩󠅑󠄞󠅙󠅔󠄟󠅑󠅠󠅙󠄟󠅧󠅙󠅣󠅠󠄟󠄒󠄜󠄒󠅧󠅣󠅣󠄪󠄟󠄟󠅟󠅠󠅕󠅞󠅖󠅑󠅓󠅤󠅣󠄞󠅑󠅔󠅙󠅚󠅑󠅩󠅑󠄞󠅙󠅔󠄟󠅧󠅙󠅣󠅠󠄟󠄒󠄜󠄒󠅧󠅣󠅣󠄪󠄟󠄟󠅢󠅕󠅗󠄞󠅑󠅔󠅙󠅚󠅑󠅩󠅑󠄞󠅙󠅔󠄟󠅑󠅠󠅙󠄟󠅧󠅙󠅣󠅠󠄟󠄒󠄜󠄒󠅧󠅣󠅣󠄪󠄟󠄟󠅢󠅕󠅗󠄞󠅑󠅔󠅙󠅚󠅑󠅩󠅑󠄞󠅙󠅔󠄟󠅧󠅙󠅣󠅠󠄟󠄒󠄜󠄒󠅧󠅣󠅣󠄪󠄟󠄟󠅣󠅟󠅜󠅙󠅔󠅜󠅕󠅣󠅣󠅟󠅞󠄞󠅑󠅔󠅙󠅚󠅑󠅩󠅑󠄞󠅙󠅔󠄟󠅑󠅠󠅙󠄟󠅧󠅙󠅣󠅠󠄟󠄒󠄜󠄒󠅧󠅣󠅣󠄪󠄟󠄟󠅣󠅟󠅜󠅙󠅔󠅜󠅕󠅣󠅣󠅟󠅞󠄞󠅑󠅔󠅙󠅚󠅑󠅩󠅑󠄞󠅙󠅔󠄟󠅧󠅙󠅣󠅠󠄟󠄒󠄜󠄒󠅧󠅣󠅣󠄪󠄟󠄟󠅣󠅤󠅢󠅟󠅒󠅕󠅢󠅢󠅙󠄝󠅣󠅓󠅘󠅟󠅟󠅜󠄞󠅑󠅔󠅙󠅚󠅑󠅩󠅑󠄞󠅙󠅔󠄟󠅑󠅠󠅙󠄟󠅧󠅙󠅣󠅠󠄟󠄒󠄜󠄒󠅧󠅣󠅣󠄪󠄟󠄟󠅣󠅤󠅢󠅟󠅒󠅕󠅢󠅢󠅙󠄝󠅣󠅓󠅘󠅟󠅟󠅜󠄞󠅑󠅔󠅙󠅚󠅑󠅩󠅑󠄞󠅙󠅔󠄟󠅧󠅙󠅣󠅠󠄟󠄒󠄜󠄒󠅧󠅣󠅣󠄪󠄟󠄟󠅤󠅥󠅞󠅗󠅓󠅥󠅤󠅕󠄞󠅑󠅔󠅙󠅚󠅑󠅩󠅑󠄞󠅙󠅔󠄟󠅑󠅠󠅙󠄟󠅧󠅙󠅣󠅠󠄟󠄒󠄜󠄒󠅧󠅣󠅣󠄪󠄟󠄟󠅤󠅥󠅞󠅗󠅓󠅥󠅤󠅕󠄞󠅑󠅔󠅙󠅚󠅑󠅩󠅑󠄞󠅙󠅔󠄟󠅧󠅙󠅣󠅠󠄟󠄒󠄜󠄒󠅧󠅣󠅣󠄪󠄟󠄟󠅦󠅓󠅣󠅑󠅩󠅤󠄞󠅑󠅔󠅙󠅚󠅑󠅩󠅑󠄞󠅙󠅔󠄟󠅑󠅠󠅙󠄟󠅧󠅙󠅣󠅠󠄟󠄒󠄜󠄒󠅧󠅣󠅣󠄪󠄟󠄟󠅦󠅓󠅣󠅑󠅩󠅤󠄞󠅑󠅔󠅙󠅚󠅑󠅩󠅑󠄞󠅙󠅔󠄟󠅧󠅙󠅣󠅠󠄟󠄒󠄜󠄒󠅧󠅣󠅣󠄪󠄟󠄟󠅧󠅕󠅗󠅕󠅤󠄞󠅑󠅔󠅙󠅚󠅑󠅩󠅑󠄞󠅙󠅔󠄟󠅑󠅠󠅙󠄟󠅧󠅙󠅣󠅠󠄟󠄒󠄜󠄒󠅧󠅣󠅣󠄪󠄟󠄟󠅧󠅕󠅗󠅕󠅤󠄞󠅑󠅔󠅙󠅚󠅑󠅩󠅑󠄞󠅙󠅔󠄟󠅧󠅙󠅣󠅠󠄟󠄒󠄜󠄒󠅧󠅣󠅣󠄪󠄟󠄟󠅙󠅞󠅛󠅝󠅑󠅤󠅘󠄞󠅑󠅔󠅙󠅚󠅑󠅩󠅑󠄞󠅙󠅔󠄟󠅧󠅙󠅣󠅠󠄟󠄒󠄜󠄒󠅧󠅣󠅣󠄪󠄟󠄟󠅣󠅠󠅑󠅢󠅛󠄞󠅪󠅑󠅛󠅑󠄡󠄣󠄞󠅓󠅟󠅝󠄟󠅑󠅠󠅙󠄟󠅧󠅙󠅣󠅠󠄟󠄒󠄜󠄒󠅧󠅣󠅣󠄪󠄟󠄟󠅣󠅠󠅑󠅢󠅛󠄞󠅪󠅑󠅛󠅑󠄡󠄣󠄞󠅓󠅟󠅝󠄟󠅧󠅙󠅣󠅠󠄟󠄒󠄜󠄒󠅧󠅣󠅣󠄪󠄟󠄟󠅣󠅠󠅢󠅛󠄞󠅪󠅑󠅛󠅑󠄞󠅡󠅪󠅪󠄞󠅙󠅟󠄟󠅑󠅠󠅙󠄟󠅧󠅙󠅣󠅠󠄟󠄒󠄜󠄒󠅧󠅣󠅣󠄪󠄟󠄟󠅣󠅠󠅢󠅛󠄞󠅪󠅑󠅛󠅑󠄞󠅡󠅪󠅪󠄞󠅙󠅟󠄟󠅧󠅙󠅣󠅠󠄟󠄒󠅍","update":{"id":156,"date":"2026-12-23","name":"Safer video calls and camera, and fewer sudden restarts"},"site":"https://proxyfox.codedbyzach.com/","buildId":"60e758c58ae7db09"}}</script>
 <script type="application/octet-stream" data-asset="gecko.wasm" data-encoding="ascii7x">>_SFaL;VIi2-Exil66vVyiDnLF|&7LF
 ZNcpt2/b$Qz++P\'=zK]jf99=Ubgj_>/oZ8{2Dtc@gyn
 oa:c@R\=OYWJ4xMv*X6hwyTyso^Opi~o3l;H|Zy1G'`?B1ADn^^ho*Gwe>83qZRc6^~Mx;z5e9>w]'`k 0EGf5R:%xpyS1mQtkwrOzUs|emI}AEr/B#:2K[`2|5r|MZhrtt]0%m~>o%~S"&?r7v[.0'.#p$/%-L!lEY4$(,2*#[.24i[L\= q"ap}:Y 8S5YQZA]R)fp4G1@aNV6?D~_Sv;Z]0#}k 7W$0HN|7!J+cNDX7(;5HAD
@@ -431187,15 +431187,33 @@ var cut = (s, n) => {
 var block = (s, n) => `\`\`\`
 ${cut(String(s ?? "").replace(/```/g, "`\u200B``"), n - 8)}
 \`\`\``;
+var SECRET_NAME = "(?:(?:token|secret|password|passwd|passcode|api[-_]?key|session[-_]?id|csrf|xsrf|jwt)[\\w-]{0,40}|\\b(?:pwd|pass|sid|otp|authorization|cookie))";
+var SCRIPT_PATH = /\.(m?js|css|wasm)$/i;
+var keptPath = (path) => !path || path === "/" || /^\/(proxyfox|loader|index)\.html$/i.test(path) ? path : SCRIPT_PATH.test(path) ? path.split("/").map((p) => longId(p) ? "..." : p).join("/") : "/...";
+var longId = (part) => {
+  let p = part;
+  try {
+    p = decodeURIComponent(part);
+  } catch {
+  }
+  return p.includes("@") || p.length > 40 || p.length >= 16 && /\d/.test(p) && !/\.(m?js|css|html?|wasm|json|php|aspx?)$/i.test(p);
+};
+function withoutPrivate(text) {
+  return String(text ?? "").replace(/\b(https?|wss?|ftp):\/\/([^\s"'<>`\u201c\u201d)\]}|\\]+)/gi, (all, scheme, rest) => {
+    const [, where, path = "", extra = "", line = ""] = rest.match(/^([^/?#]*)([^?#]*?)([?#].*?)?((?::\d+){0,2}[.,;:]?)$/) || [];
+    if (where === void 0) return `${scheme}://...`;
+    return `${scheme}://${where.replace(/^.*@/, "")}${keptPath(path)}${extra ? "?..." : ""}${line}`;
+  }).replace(/\beyJ[\w-]{8,}(?:\.[\w-]*){0,2}/g, "(token)").replace(/\b(Bearer|Basic)\s+[\w.~+/=-]{8,}/gi, "$1 (token)").replace(new RegExp(`(${SECRET_NAME}["']?\\s*[=:]\\s*)(?:"[^"]{6,}"|'[^']{6,}'|(?=[^\\s"',;&})]*\\d)[^\\s"',;&})]{6,})`, "gi"), "$1(removed)").replace(/[\w.+-]{1,64}(?:@|%40)[\w-]+(?:\.[\w-]+)+/g, "(email)");
+}
 function buildReport({ message, title, what, details, consoleLog, info, anonymous = false }) {
   const fields = [
     { name: "Version", value: cut(`Update ${info.update ?? "?"}${info.updateName ? ` (${info.updateName})` : ""}
 Build \`${info.build || "?"}\``, 1024), inline: true },
     { name: "Running for", value: info.uptime != null ? `${Math.round(info.uptime)} s` : "Didn't start", inline: true },
     { name: "Settings", value: cut(info.settings || "?", 1024), inline: false },
-    { name: "Relay", value: cut(info.relay || "none", 1024), inline: true },
+    { name: "Relay", value: cut(withoutPrivate(info.relay || "none"), 1024), inline: true },
     { name: "Opened from", value: cut(info.page || "?", 1024), inline: true },
-    { name: "Stopped by", value: block(what || "?", 1024), inline: false },
+    { name: "Stopped by", value: block(withoutPrivate(what || "?"), 1024), inline: false },
     { name: "Browser", value: cut(info.browser || "?", 1024), inline: false }
   ];
   const payload = {
@@ -431219,8 +431237,8 @@ Build \`${info.build || "?"}\``, 1024), inline: true },
   };
   return multipart([
     { name: "payload_json", data: JSON.stringify(payload) },
-    { name: "files[0]", filename: "error-details.txt", type: "text/plain; charset=utf-8", data: details || "(none)" },
-    { name: "files[1]", filename: "console-log.txt", type: "text/plain; charset=utf-8", data: consoleLog || "(empty)" }
+    { name: "files[0]", filename: "error-details.txt", type: "text/plain; charset=utf-8", data: withoutPrivate(details) || "(none)" },
+    { name: "files[1]", filename: "console-log.txt", type: "text/plain; charset=utf-8", data: withoutPrivate(consoleLog) || "(empty)" }
   ]);
 }
 async function viaWisp(wisp, url, init, { insecure = false, bytes: bytes2 = false } = {}) {
@@ -431607,7 +431625,7 @@ Sec-WebSocket-Accept: ${accept}\r
         this.json({ t: "ret", w: m.w, id: m.id, ok: true, v });
         return;
       }
-      const P = this.pcs.get(m.pc);
+      const P = this.pcOf(m.pc, m.w);
       if (m.t === "send") {
         P?.channels.get(m.ch)?.send(m.d);
         return;
@@ -431618,7 +431636,7 @@ Sec-WebSocket-Accept: ${accept}\r
       }
       if (m.t === "rect") {
         const T = P?.tracks.get(m.track);
-        if (T?.el) placeOverlay(T, m.r, m.fit);
+        if (T?.el) placeOverlay(T, m.r, m.fit, m.clip);
         return;
       }
       if (m.t === "tabs") {
@@ -431657,9 +431675,14 @@ Sec-WebSocket-Accept: ${accept}\r
       if (m.t === "call") this.json({ t: "ret", w: m.w, id: m.id, ok: false, e: String(e?.message || e), n: e?.name || "Error" });
     }
   }
+  // A window's own connection only (patch 16): the ids are small numbers, so a site could name another's.
+  pcOf(id, w) {
+    const P = this.pcs.get(id);
+    return P && P.w === w ? P : void 0;
+  }
   binary(p) {
     if (DEBUG) console.log("[proxyfox.html] rtc <- Firefox binary", p.length, u322(p, 0), u322(p, 4), u322(p, 8));
-    const P = this.pcs.get(u322(p, 4));
+    const P = this.pcOf(u322(p, 4), u322(p, 0));
     P?.channels.get(u322(p, 8))?.send(p.slice(12));
   }
   async call(m) {
@@ -431682,7 +431705,7 @@ Sec-WebSocket-Accept: ${accept}\r
       });
       return id;
     }
-    const P = this.pcs.get(m.pc);
+    const P = this.pcOf(m.pc, m.w);
     if (!P) throw new Error("This RTCPeerConnection is closed");
     const a = m.a || [];
     switch (m.m) {
@@ -431833,8 +431856,11 @@ function pcmPlayer() {
 }
 var chInfo = (dc) => ({ ch: dc.ch, label: dc.label, id: dc.id, ordered: dc.ordered, maxRetransmits: dc.maxRetransmits, maxPacketLifeTime: dc.maxPacketLifeTime, protocol: dc.protocol, negotiated: dc.negotiated, readyState: dc.readyState });
 var screenEl = () => document.getElementById("screen");
-function placeOverlay(T, r, fit) {
-  if (r !== void 0) T.r = r;
+function placeOverlay(T, r, fit, clip) {
+  if (r !== void 0) {
+    T.r = r;
+    T.clip = clip;
+  }
   if (fit) T.el.style.objectFit = fit;
   const s = screenEl();
   if (!T.r || !s) {
@@ -431842,7 +431868,8 @@ function placeOverlay(T, r, fit) {
     return;
   }
   const c = s.getBoundingClientRect(), kx = c.width / s.width, ky = c.height / s.height;
-  const x0 = Math.max(0, T.r.x), y0 = Math.max(0, T.r.y), x1 = Math.min(s.width, T.r.x + T.r.w), y1 = Math.min(s.height, T.r.y + T.r.h);
+  const k = T.clip || { x: 0, y: 0, w: s.width, h: s.height };
+  const x0 = Math.max(0, k.x, T.r.x), y0 = Math.max(0, k.y, T.r.y), x1 = Math.min(s.width, k.x + k.w, T.r.x + T.r.w), y1 = Math.min(s.height, k.y + k.h, T.r.y + T.r.h);
   if (x1 - x0 < 2 || y1 - y0 < 2) {
     T.el.style.display = "none";
     return;
@@ -432583,6 +432610,40 @@ function rtcBridge(chromeUa) {
     const d = win.devicePixelRatio, cd = top.devicePixelRatio;
     return { x: (win.mozInnerScreenX + r.x) * d - top.mozInnerScreenX * cd, y: (win.mozInnerScreenY + r.y) * d - top.mozInnerScreenY * cd, w: r.w * d, h: r.h * d };
   }
+  // Whether the window is in the tab on screen, and that tab's page area in the engine's pixels.
+  function pageArea(win) {
+    const top = win.browsingContext?.topChromeWindow || window;
+    const sel = win.browsingContext?.top?.embedderElement;
+    if (sel && top.gBrowser && sel !== top.gBrowser.selectedBrowser) return null;
+    const b = (sel || top.gBrowser.selectedBrowser).getBoundingClientRect(), k = top.devicePixelRatio;
+    return { x: b.left * k, y: b.top * k, w: b.width * k, h: b.height * k };
+  }
+  // What a page sends (patch 16). The page can get at __pfSend itself (RTCPeerConnection.constructor is
+  // the sandbox's Function), so nothing in a message is trusted: it gets its own window's number, only
+  // the kinds a page sends, its picture only inside the page area of the tab on screen, and the mouse
+  // only for the tab on screen. null: not passed on.
+  const KINDS = ['call', 'send', 'dcclose', 'rect', 'volume', 'lock', 'pads', 'rumble'];
+  function fromPage(w, data) {
+    if (typeof data !== 'string') {
+      const b = Cu.cloneInto(data, window); // the page's ArrayBuffer, copied to this side
+      if (!(b instanceof ArrayBuffer) || b.byteLength < 12) return null;
+      new DataView(b).setUint32(0, w.wid, true);
+      return b;
+    }
+    const m = JSON.parse(data);
+    if (!m || !KINDS.includes(m.t)) return null;
+    m.w = w.wid;
+    if (m.t === 'rect') {
+      const area = m.r && pageArea(w.win);
+      m.r = area ? { x: Number(m.r.x) || 0, y: Number(m.r.y) || 0, w: Number(m.r.w) || 0, h: Number(m.r.h) || 0 } : null;
+      m.clip = area || null;
+    } else if (m.t === 'lock') {
+      if (m.on && !pageArea(w.win)) { deliver(w, JSON.stringify({ t: 'lock', on: false, error: true })); return null; }
+      if (m.on) lockWid = w.wid;
+      else if (lockWid !== w.wid) return null;
+    } else if (m.t === 'pads') w.pads = true;
+    return JSON.stringify(m);
+  }
   const installed = new Set(); // inner window ids
   function install(win) {
     if (!win || !/^https?:$/.test(win.location.protocol || '')) return;
@@ -432593,13 +432654,7 @@ function rtcBridge(chromeUa) {
     const sb = Cu.Sandbox(win, { sandboxPrototype: win, wantXrays: false, sameZoneAs: win, sandboxName: 'Prоxyfox WebRTC' });
     const w = { wid, win, sb, recv: null, pads: false };
     wins.set(wid, w);
-    Cu.exportFunction((data) => {
-      if (typeof data === 'string') {
-        if (data.includes('"t":"lock"')) lockWid = wid;
-        if (data.includes('"t":"pads"')) w.pads = true;
-        wsSend(data);
-      } else wsSend(Cu.cloneInto(data, window)); // the page's ArrayBuffer, copied to this side
-    }, sb, { defineAs: '__pfSend' });
+    Cu.exportFunction((data) => { const m = fromPage(w, data); if (m) wsSend(m); }, sb, { defineAs: '__pfSend' });
     Cu.exportFunction((fn) => { w.recv = fn; }, sb, { defineAs: '__pfListen' });
     Cu.exportFunction((r) => { const b = toEngine(win, r); return b ? Cu.cloneInto(b, sb) : null; }, sb, { defineAs: '__pfToEngine' });
     sb.__pfWid = wid;
@@ -434174,7 +434229,8 @@ function setupGame() {
   });
 }
 var MEMORY_WASM_MAX = 4 * 2 ** 30;
-var DEVICE_GB = Number(navigator.deviceMemory) || 0;
+var APPLE_TOUCH = navigator.maxTouchPoints > 1 && /^(Mac|iP)/.test(navigator.platform || "");
+var DEVICE_GB = Number(navigator.deviceMemory) || (APPLE_TOUCH ? 4 : 0);
 var MEMORY_LIMIT;
 var MEMORY_CLEAN_FROM;
 var MEMORY_LOW_FROM;
@@ -434212,12 +434268,13 @@ function recentMemoryRestarts() {
 var MB = (bytes2) => Math.round(bytes2 / 2 ** 20).toLocaleString("en-US");
 var memoryLow = { level: 0, sent: 0, lastAt: 0, lastBytes: 0 };
 var MEMORY_FREE_EVERY = 3e4;
+var MEMORY_FREE_NOTICE = 2e3;
 var memoryFree = { at: 0, bytesAt: 0, free: 0, ms: 0 };
-function engineFreeBytes(bytes2) {
+function engineFreeBytes(bytes2, every = MEMORY_FREE_EVERY) {
   const count = window.gecko?.mod?._GeckoHeapFreeBytes;
   if (typeof count !== "function") return 0;
   const now = performance.now();
-  if (memoryFree.at && now - memoryFree.at < MEMORY_FREE_EVERY && bytes2 < memoryFree.bytesAt + MEMORY_LOW_STEP) return memoryFree.free;
+  if (memoryFree.at && now - memoryFree.at < every && bytes2 < memoryFree.bytesAt + MEMORY_LOW_STEP) return memoryFree.free;
   let free = 0;
   try {
     free = count() >>> 0;
@@ -434258,7 +434315,7 @@ var pressure = async (gecko, how) => {
 var UNLOAD_BACKGROUND_TABS = `(() => { let n = 0; for (const t of gBrowser.tabs) { if (t.selected || t.hasAttribute('pending') || !t.linkedPanel) continue; try { gBrowser.discardBrowser(t); n++; } catch (e) {} } return String(n); })()`;
 function watchEngineMemory(gecko) {
   if (new URLSearchParams(location.search).get("memwatch") === "0") return;
-  let lastClean = performance.now(), unloadedAt = 0, restartAt = 0, launchBytes = 0;
+  let lastClean = performance.now(), unloadedAt = 0, restartAt = 0, launchBytes = 0, restartWhy = "";
   const engineMax = Number(gecko.mod?.engineMemoryMax) || 0;
   if (engineMax && engineMax < MEMORY_LIMIT) setMemoryLimit(engineMax);
   console.log(`[proxyfox.html] memory limit ${MB(MEMORY_LIMIT)} MB (${DEVICE_GB ? `device: about ${DEVICE_GB} GB` : "device memory unknown"})`);
@@ -434276,7 +434333,7 @@ function watchEngineMemory(gecko) {
       console.log(`[proxyfox.html] engine memory at ${MB(bytes2)} MB of ${MB(MEMORY_LIMIT)}: freeing Firefox's caches (every ${MEMORY_CLEAN_EVERY / 6e4} min)`);
       await pressure(gecko, "low-memory");
     }
-    let used = bytes2 >= MEMORY_UNLOAD_FROM ? bytes2 - engineFreeBytes(bytes2) : bytes2;
+    let used = bytes2 >= MEMORY_UNLOAD_FROM ? bytes2 - engineFreeBytes(bytes2, restartAt ? MEMORY_FREE_NOTICE : MEMORY_FREE_EVERY) : bytes2;
     const level = bytes2 >= MEMORY_LOW_FROM ? 1 + Math.floor((bytes2 - MEMORY_LOW_FROM) / MEMORY_LOW_STEP) : 0;
     if (level > memoryLow.level) {
       memoryLow.level = level;
@@ -434288,6 +434345,10 @@ function watchEngineMemory(gecko) {
       engineFreeBytes(bytes2);
       console.warn(`[proxyfox.html] engine memory at ${MB(bytes2)} MB of ${MB(MEMORY_LIMIT)}: told Firefox memory is low (${how})`);
       await pressure(gecko, how);
+      if (bytes2 >= MEMORY_UNLOAD_FROM) {
+        memoryFree.at = 0;
+        used = bytes2 - engineFreeBytes(bytes2);
+      }
     }
     if (used >= MEMORY_UNLOAD_FROM && now - unloadedAt > 6e4) {
       unloadedAt = now;
@@ -434297,14 +434358,14 @@ function watchEngineMemory(gecko) {
       memoryFree.at = 0;
       used = bytes2 - engineFreeBytes(bytes2);
     }
-    const over = bytes2 >= 0.98 * MEMORY_LIMIT;
     const atCeiling = bytes2 >= 0.98 * (engineMax || 4 * 1024 ** 3);
+    const over = used >= 0.98 * MEMORY_LIMIT || atCeiling;
     if ((used >= MEMORY_RESTART_FROM || atCeiling && bytes2 - used < CEILING_FREE) && !restartAt) {
       const secs = over ? MEMORY_RESTART_OVER : MEMORY_RESTART_IN;
       restartAt = Date.now() + secs * 1e3;
       const inUse = used < bytes2 ? ` (${MB(used)} MB in use)` : "";
       console.warn(`[proxyfox.html] engine memory at ${MB(bytes2)} MB of ${MB(MEMORY_LIMIT)}${inUse}: restarting Firefox in ${secs} s, with your tabs`);
-      void sendCrashReport?.("memory-restart", `engine memory reached ${MB(bytes2)} MB of ${MB(MEMORY_LIMIT)} MB${inUse}; Firefox restarted with ${over ? "10 s" : "a minute's"} notice; restart ${recentMemoryRestarts().length + 1} in this tab within 15 min`);
+      restartWhy = `engine memory reached ${MB(bytes2)} MB of ${MB(MEMORY_LIMIT)} MB${inUse}; Firefox restarted with ${over ? "10 s" : "a minute's"} notice; restart ${recentMemoryRestarts().length + 1} in this tab within 15 min`;
     } else if (restartAt && over && restartAt > Date.now() + MEMORY_RESTART_OVER * 1e3) {
       restartAt = Date.now() + MEMORY_RESTART_OVER * 1e3;
       console.warn(`[proxyfox.html] engine memory at ${MB(bytes2)} MB, past its limit: restarting Firefox in ${MEMORY_RESTART_OVER} s`);
@@ -434318,7 +434379,11 @@ function watchEngineMemory(gecko) {
     if (restartAt) {
       const left = Math.max(0, Math.ceil((restartAt - Date.now()) / 1e3));
       const now2 = await gecko.evalChrome(memoryRestartNotice(left)).catch(() => "");
-      if (left === 0 || now2 === "now") return void restartForMemory();
+      if (left === 0 || now2 === "now") {
+        await Promise.race([sendCrashReport("memory-restart", restartWhy), new Promise((r) => setTimeout(r, 1500))]).catch(() => {
+        });
+        return void restartForMemory();
+      }
     }
     setTimeout(tick2, 1e3);
   };
@@ -434435,7 +434500,7 @@ try {
 var TAB_ALIVE = "proxyfox-tab-alive";
 function noteTabAlive(bytes2) {
   try {
-    sessionStorage.setItem(TAB_ALIVE, JSON.stringify({ at: Date.now(), mb: Math.round(bytes2 / 2 ** 20), limit: Math.round(MEMORY_LIMIT / 2 ** 20), hidden: document.hidden }));
+    sessionStorage.setItem(TAB_ALIVE, JSON.stringify({ at: Date.now(), mb: Math.round(bytes2 / 2 ** 20), limit: Math.round(MEMORY_LIMIT / 2 ** 20), hidden: document.hidden, lock: TAB_LOCK }));
   } catch {
   }
 }
@@ -434454,7 +434519,8 @@ try {
 var TAB_KILLS = "proxyfox-tab-kills";
 var TAB_KILL_LOOP_MS = 10 * 60 * 1e3;
 var tabKills = 0;
-if (tabKilled) {
+var tabDiscarded = !!tabKilled && !!document.wasDiscarded;
+if (tabKilled && !tabDiscarded) {
   try {
     const now = Date.now();
     const list = JSON.parse(sessionStorage.getItem(TAB_KILLS) || "[]");
@@ -434466,9 +434532,19 @@ if (tabKilled) {
   }
 }
 var killLoop = tabKills >= 2;
-if (tabKilled && tabKills <= 2) {
+var tabCopied = tabKilled?.lock && navigator.locks?.query ? Promise.race([navigator.locks.query(), new Promise((r) => setTimeout(() => r({}), 1e3))]).then(({ held = [] }) => held.some((l) => l.name === tabKilled?.lock), () => false).then((copied) => {
+  if (!copied) return;
+  tabKilled = null;
+  tabKills = 0;
+  killLoop = false;
+  try {
+    sessionStorage.removeItem(TAB_KILLS);
+  } catch {
+  }
+}) : Promise.resolve();
+if (tabKilled && !tabDiscarded && tabKills <= 2) {
   setTimeout(() => {
-    if (crashReportSent) return;
+    if (crashReportSent || !tabKilled) return;
     const ago = Math.max(0, Math.round((Date.now() - tabKilled.at) / 1e3));
     const what = `the last page in this tab was closed by the browser (killed or discarded) with the engine at ${tabKilled.mb} MB of ${tabKilled.limit} MB${tabKilled.hidden ? ", in the background" : ""}, ${ago} s before this load; kill ${tabKills} in this tab within 10 min${killLoop ? ", so Firefox waits for Launch this time" : ""}`;
     void sendCrashReport("tab-killed", what).finally(() => {
@@ -435009,7 +435085,8 @@ async function sendAutoCrashReport(what, thread = false) {
 function engineCrashed(what) {
   if (crashed || !launched) return;
   crashed = true;
-  if (/Unable to grow instance memory|Cannot enlarge memory|Out of memory/i.test([what, ...recentErrors].join("\n"))) {
+  const own = recentErrors.filter((l) => !/^(JavaScript (error|warning)|\[site\]|\[Parent |console\.)/.test(l));
+  if (/Unable to grow instance memory|Cannot enlarge memory|Out of memory|unhandlable oom/i.test([what, ...own].join("\n"))) {
     console.warn("[proxyfox.html] the browser refused the engine more memory: restarting Firefox with your tabs");
     const sent = sendCrashReport("memory-restart", `the browser refused the engine more memory and it stopped (${what}); Firefox restarted with your tabs; restart ${recentMemoryRestarts().length + 1} in this tab within 15 min`);
     try {
@@ -435064,7 +435141,7 @@ async function sendCrashReport(kind, what) {
   const otherTabs = await otherProxyfoxTabs();
   const body = JSON.stringify({
     kind,
-    report: crashReport(what, otherTabs).slice(0, 12e3),
+    report: withoutPrivate(crashReport(what, otherTabs)).slice(0, 12e3),
     build: manifest.build.buildId,
     update: manifest.build.update?.id,
     page: reportSite(),
@@ -435091,8 +435168,8 @@ async function postCrashLog(body, what) {
 }
 async function storeUserReport(kind, note, what, details) {
   try {
-    const log = consoleLines.join("\n");
-    const report = [`Note: ${note || "(none)"}`, "", `About: ${what || "?"}`, "", details || crashReport(what || "sent by hand"), "", "Console log (the end):", log.slice(-8e3)].join("\n");
+    const log = withoutPrivate(consoleLines.slice(-400).join("\n"));
+    const report = [`Note: ${note || "(none)"}`, "", withoutPrivate([`About: ${what || "?"}`, "", details || crashReport(what || "sent by hand")].join("\n")), "", "Console log (the end):", log.slice(-8e3)].join("\n");
     const body = JSON.stringify({
       kind,
       report: report.slice(0, 2e4),
@@ -435150,6 +435227,7 @@ function deviceText() {
   return [
     `memory ${n.deviceMemory ? `${n.deviceMemory} GB` : "not told"}`,
     `${n.hardwareConcurrency || "?"} cores`,
+    n.maxTouchPoints > 0 && "touch",
     self.crossOriginIsolated ? "cross-origin isolated" : "not cross-origin isolated",
     cpuHints && `CPU ${cpuHints}`,
     n.platform && `platform ${n.platform}`,
@@ -436546,7 +436624,7 @@ var DEVICE_BRIDGE = `(() => {
   alertService.showAlert = (alert, listener) => {
     const id = 'n' + (++alertSeq);
     alerts.set(id, { listener, cookie: alert.cookie || '' });
-    post('/notify', JSON.stringify({ id, title: alert.title || '', text: alert.text || '', tag: alert.name || '' })).then((r) => { if (r?.shown) { try { listener?.observe(null, 'alertshow', alert.cookie || ''); } catch {} } else globalThis.__proxyfoxAlert(id, 'alertfinished'); });
+    post('/notify', JSON.stringify({ id, title: alert.title || '', text: alert.text || '', tag: alert.name || '', site: alert.source || '' })).then((r) => { if (r?.shown) { try { listener?.observe(null, 'alertshow', alert.cookie || ''); } catch {} } else globalThis.__proxyfoxAlert(id, 'alertfinished'); });
   };
   alertService.showAlertNotification = (imageUrl, title, text, clickable, cookie, listener, name) => alertService.showAlert({ title, text, cookie, name }, listener);
   alertService.closeAlert = () => {};
@@ -436645,15 +436723,20 @@ var PASSKEYS = `(() => {
         proto[name] = Cu.exportFunction(function (opts) {
           const self = Cu.waiveXrays(this);
           const o = opts == null ? opts : Cu.waiveXrays(opts);
-          const pk = o?.publicKey;
+          if (o == null) return orig.call(self, o);
+          // Each option read once and passed on as read (patch 17): a site's getter could say
+          // "conditional", or no publicKey, here and something else to Firefox, which skipped the question.
+          const same = Object.setPrototypeOf(Cu.waiveXrays(Cu.createObjectIn(win)), null); // nothing of the site's to read from
+          for (const k of ['publicKey', 'signal', 'mediation', 'password', 'federated', 'identity', 'digital']) same[k] = o[k];
+          const pk = same.publicKey;
           // Not a passkey, or the address bar's passkey suggestions (picking one is the answer).
-          if (!pk || o.mediation === 'conditional') return orig.call(self, o);
+          if (!pk || (name === 'get' && String(same.mediation) === 'conditional')) return orig.call(self, same);
           let rp = '';
           try { rp = String((name === 'create' ? pk.rp?.id : pk.rpId) || win.location.hostname); } catch {}
           return new w.Promise(Cu.exportFunction((resolve, reject) => {
             restored.then(() => ask({ id: 'pk' + (++seq) + '-' + Date.now(), type: 'passkey', action: name, rp, origin: win.location.origin })).then((ok) => {
               if (!ok) { reject(new w.DOMException('The passkey request was canceled.', 'NotAllowedError')); return; }
-              orig.call(self, o).then(Cu.exportFunction((v) => { resolve(v); save(); }, win), reject);
+              orig.call(self, same).then(Cu.exportFunction((v) => { resolve(v); save(); }, win), reject);
             });
           }, win));
         }, win);
@@ -436676,11 +436759,24 @@ var MEDIA_BRIDGE = String.raw`(() => {
   });
   let seq = 0;
   const dead = (o) => { try { return Cu.isDeadWrapper(o); } catch { return true; } };
+  // Whether a frame may ask (patch 17), as in Firefox: a frame from another site only when the page
+  // around it gives it the camera or microphone (<iframe allow="camera">), at every level.
+  const mayAsk = (win, kind) => {
+    for (let bc = win.browsingContext; bc && bc.parent; bc = bc.parent) {
+      let same = false;
+      try { same = bc.window.document.nodePrincipal.equals(bc.parent.window.document.nodePrincipal); } catch {}
+      if (same) continue;
+      const given = String(bc.embedderElement?.getAttribute('allow') || '').split(';').map((x) => x.trim().split(/\s+/)).find((x) => x[0].toLowerCase() === kind);
+      if (!given || given.includes("'none'")) return false;
+    }
+    return true;
+  };
+  const topOf = (win) => { try { return win.browsingContext.top.window.location.origin; } catch { return ''; } };
   // Builds the site's MediaStream in its own window (through Xrays: DOM objects of the page, made
   // and used from here) and keeps it fed until it ends. Rejects with { name, message }.
   const capture = async (win, wantAudio, wantVideo) => {
     const id = 'm' + Date.now() + '-' + (++seq);
-    const r = await post('/media?op=open', JSON.stringify({ id, audio: wantAudio, video: wantVideo, origin: win.location.origin }));
+    const r = await post('/media?op=open', JSON.stringify({ id, audio: wantAudio, video: wantVideo, origin: win.location.origin, top: topOf(win) }));
     if (!r || !r.ok) throw { name: (r && r.error) || 'NotAllowedError', message: r && r.error === 'NotFoundError' ? 'Requested device not found' : 'Permission denied' };
     // Allowed by you (Prоxyfox's question, then Chrome's): the page counts as used, as Firefox
     // treats a page that captures, so its Web Audio (the microphone's sound here, and the site's
@@ -436750,6 +436846,7 @@ var MEDIA_BRIDGE = String.raw`(() => {
         const c = constraints || {};
         const a = !!c.audio, v = !!c.video;
         if (!a && !v) return reject(new win.TypeError('getUserMedia needs audio or video'));
+        if ((a && !mayAsk(win, 'microphone')) || (v && !mayAsk(win, 'camera'))) return reject(new win.DOMException('The request is not allowed by the page this frame is in.', 'NotAllowedError'));
         capture(win, a, v).then(resolve, (e) => reject(new win.DOMException(String((e && e.message) || e), (e && e.name) || 'NotReadableError')));
       });
       const devices = () => new win.Promise((resolve) => resolve(Cu.cloneInto([
@@ -436916,19 +437013,21 @@ async function mediaOpen(q) {
   const want = q.audio && q.video ? "both" : q.video ? "video" : "audio";
   const what = { both: "your camera and microphone", video: "your camera", audio: "your microphone" }[want];
   const site = /^https?:/.test(q.origin || "") ? q.origin : "A page";
-  const had = mediaAllowed.get(q.origin);
+  const place = `${q.top || q.origin} ${q.origin}`;
+  const on = q.top && q.top !== q.origin && /^https?:/.test(q.top) ? `, on ${q.top},` : "";
+  const had = mediaAllowed.get(place);
   if (!(had === "both" || had === want)) {
     const a = await askOnPage({
       id: `media-${q.id}`,
       type: "confirmEx",
       title: q.video ? "Use your camera?" : "Use your microphone?",
-      text: `${site} wants to use ${what}.`,
+      text: `${site}${on} wants to use ${what}.`,
       origin: q.origin,
       buttons: ["Allow", "Block", ""],
       defaultButton: 0
     });
     if (a.button !== 0) return { ok: false, error: "NotAllowedError" };
-    mediaAllowed.set(q.origin, had && had !== want ? "both" : want);
+    mediaAllowed.set(place, had && had !== want ? "both" : want);
   }
   let stream;
   try {
@@ -437085,7 +437184,7 @@ function saveOnPage(params, bytes2) {
   a.click();
   a.remove();
   setTimeout(() => URL.revokeObjectURL(a.href), 12e4);
-  console.log(`[proxyfox.html] download: ${name} (${blob.size} bytes) saved to the computer`);
+  console.log(`[proxyfox.html] download: a ${/\.\w{1,8}$/.exec(name)?.[0] || ""} file (${blob.size} bytes) saved to the computer`);
   return { ok: true };
 }
 function geoOnPage(q) {
@@ -437101,7 +437200,7 @@ async function notifyOnPage(q) {
   let permission = Notification.permission;
   if (permission === "default") permission = await Notification.requestPermission().catch(() => "denied");
   if (permission !== "granted") return { shown: false };
-  const n = new Notification(q.title || "Prоxyfox", { body: q.text || "", tag: q.tag || void 0 });
+  const n = new Notification(q.title || "Prоxyfox", { body: [q.text, q.site && `From ${q.site}`].filter(Boolean).join("\n"), tag: q.tag || void 0 });
   const tell = (what) => void window.gecko?.evalChrome(`(() => { globalThis.__proxyfoxAlert?.(${JSON.stringify(q.id)}, ${JSON.stringify(what)}); return 'ok'; })()`).catch(() => {
   });
   n.onclick = () => {
@@ -437131,7 +437230,7 @@ function printOnPage(params, bytes2) {
     }, { once: true });
     img.src = url;
   }, { once: true });
-  console.log(`[proxyfox.html] print: ${params.get("title") || "page"} (${bytes2.length} bytes of picture)`);
+  console.log(`[proxyfox.html] print: a page (${bytes2.length} bytes of picture)`);
   return { ok: true };
 }
 var PASSKEY_LOCK = "proxyfox-passkey-lock";
@@ -437634,6 +437733,21 @@ var MEDIA_WATCH = `(() => {
     changed();
   };
   for (const type of EVENTS) addEventListener(type, onEvent, true);
+  // Sound a site plays without putting it in the page (new Audio(), as games and music players do):
+  // its events never come through here, so with a muted video playing it was silent, and its volume
+  // and mute did nothing (patch 22). Its play() says so instead.
+  Services.obs.addObserver((win) => {
+    try {
+      const proto = Cu.waiveXrays(win).HTMLMediaElement?.prototype;
+      const play = proto?.play;
+      if (typeof play !== 'function') return;
+      proto.play = Cu.exportFunction(function () {
+        const done = play.call(Cu.waiveXrays(this));
+        try { const el = Cu.unwaiveXrays(this); if (!el.isConnected) { watch(el); changed(); } } catch (e) {}
+        return done;
+      }, win);
+    } catch (e) {}
+  }, 'content-document-global-created');
   // Back and forward: a page shown again from the back-forward cache picks up where it was.
   addEventListener('pageshow', (e) => {
     const doc = e.originalTarget;
@@ -438427,6 +438541,11 @@ function loaderUpdate(list) {
     parent.postMessage({ type: "proxyfox-update" }, "*");
   });
 }
+async function isTheUpdate(v, blob) {
+  if (!/^[0-9a-f]{64}$/.test(v.sha256 || "") || !crypto.subtle) return true;
+  const hash = new Uint8Array(await crypto.subtle.digest("SHA-256", await blob.arrayBuffer()));
+  return Array.from(hash, (b) => b.toString(16).padStart(2, "0")).join("") === v.sha256;
+}
 async function updateThroughRelay(v, fileUrl, list) {
   let keyCaches = [];
   let key = null;
@@ -438449,6 +438568,10 @@ async function updateThroughRelay(v, fileUrl, list) {
   try {
     if (got.status !== 200 || v.size && got.size !== v.size) {
       console.warn(`[proxyfox.html] update through the relay: the website answered ${got.status} (${got.size} bytes)`);
+      return false;
+    }
+    if (!await isTheUpdate(v, got.file)) {
+      console.warn("[proxyfox.html] update through the relay: not the file the website announced");
       return false;
     }
     const headers = { "Content-Type": got.headers["content-type"] || "text/html" };
@@ -438501,6 +438624,7 @@ async function saveNewFile(v, fileUrl, list) {
   }
   if (!res.ok) throw new Error(`the website answered ${res.status}`);
   const blob = await new Response(countDownload(res, v.size, "Downloading")).blob();
+  if (!await isTheUpdate(v, blob)) throw new Error("the file that came is not the one announced (an update may be going out: try again in a minute)");
   const a = document.createElement("a");
   a.href = URL.createObjectURL(blob);
   a.download = "proxyfox.html";
@@ -439007,6 +439131,7 @@ function watchTabDisguise() {
   }, 1e3);
 }
 async function main() {
+  await tabCopied;
   brandLoaderTab();
   setupQuitDialog();
   setupStartPopup();
