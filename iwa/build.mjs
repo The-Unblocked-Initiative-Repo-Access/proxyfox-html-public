@@ -325,6 +325,9 @@ const webManifest = {
     fullscreen: ['self'],
     autoplay: ['self'],
     geolocation: ['self'],
+    camera: ['self'], // these three were missing, and what isn't listed is off in an installed app (patch 29)
+    microphone: ['self'],
+    gamepad: ['self'],
     'publickey-credentials-get': ['self'],
     'publickey-credentials-create': ['self'],
     'keyboard-lock': ['self'], // Ctrl+T, Ctrl+W, Ctrl+Tab ... go to Firefox, not to the browser hosting the app

@@ -16,7 +16,7 @@
 // proxyfox.html registers this only when opened from a website; a file opened from disk
 // has no service worker.
 
-const CACHE = 'firefox-html-app-v8'; // a new name downloads the app's small files again (v8: the front page opens loader.html)
+const CACHE = 'firefox-html-app-v9'; // a new name downloads the app's small files again (v8: the front page opens loader.html; v9: one of them may be a block page)
 const APP = 'proxyfox.html';
 // The app's address before it was renamed: old links, and apps installed from it, open APP.
 const OLD_APP = 'firefox.html';
@@ -31,6 +31,24 @@ const version = (response) => response?.headers.get('etag') || response?.headers
 // (makeLight, below), stored next to the full copy and tagged with its version.
 const LIGHT = APP + '?light';
 const LIGHT_OF = 'X-Proxyfox-Light-Of';
+
+// Whether an answer is ours (patch 30). A filter's block page or a Wi-Fi sign-in page also answers 200,
+// and it was kept as Proxyfox, or as the front page, for good: opened from the device ever after, with
+// or without a network. So is a proxyfox.html that is still being uploaded.
+const isApp = (bytes) => find(bytes, MANIFEST_TAG, 0) >= 0 && /<\/html>\s*$/.test(new TextDecoder().decode(bytes.subarray(-64)));
+async function ours(key, response) {
+  if (key === url(APP)) return isApp(new Uint8Array(await response.arrayBuffer()));
+  if (key === url('./')) return /(proxyfox|loader)\.html/.test(await response.text()); // it opens one of them
+  return !/text\/html/i.test(response.headers.get('content-type') || '');
+}
+// Keeps an answer, and drops it again if it isn't ours.
+async function keep(cache, key, response) {
+  await cache.put(key, response);
+  if (await ours(key, await cache.match(key))) return true;
+  await cache.delete(key);
+  console.warn(`[sw] ${key}: what came isn't Proxyfox (a filter or a sign-in page?), so it isn't kept`);
+  return false;
+}
 
 // Cross-origin isolation headers, added to every response this worker returns.
 // 'credentialless' lets third-party no-cors subresources load (without cookies) instead of
@@ -64,11 +82,11 @@ self.addEventListener('install', (event) => {
     const kept = await caches.match(url(APP));
     const small = FILES.filter((file) => file !== './' && file !== APP);
     if (small.length) await cache.addAll(small);
-    if (kept) await cache.put(url(APP), kept);
+    if (kept) await keep(cache, url(APP), kept);
     // The front page only if it can be: with access codes (worker/proxyfox-gate.js) it needs the
     // site's access cookie, which a copy installed before access codes doesn't have yet, and
     // that copy must still get this new sw.js.
-    await cache.add('./').catch(() => {});
+    await fetch(url('./')).then((r) => r.ok && keep(cache, url('./'), r)).catch(() => {});
     await self.skipWaiting();
   })());
 });
@@ -132,7 +150,7 @@ self.addEventListener('fetch', (event) => {
       // browser's own HTTP cache has a copy, so access codes count (a copy dropped above, or
       // one from before access codes, isn't used without one).
       const response = await fetch(key === url(APP) ? new Request(request, { cache: 'no-cache' }) : request);
-      if (response.ok) event.waitUntil(cache.put(key, response.clone()));
+      if (response.ok) event.waitUntil(keep(cache, key, response.clone()));
       return isolate(response);
     }
     // everything else: straight from the network, plus the isolation headers
@@ -148,7 +166,10 @@ function checkForUpdate(cache, cached) {
   checking ??= (async () => {
     const etag = cached.headers.get('etag');
     const modified = cached.headers.get('last-modified');
-    if (!etag && !modified) return; // no cheap way to ask: don't download 77 MB every time
+    if (!etag && !modified) { // no cheap way to ask: don't download 77 MB every time
+      if (!await ours(url(APP), await cache.match(url(APP)))) await cache.delete(url(APP)); // a block page kept before patch 30
+      return;
+    }
     const headers = {};
     if (etag) headers['If-None-Match'] = etag;
     if (modified) headers['If-Modified-Since'] = modified;
@@ -172,7 +193,11 @@ function checkForUpdate(cache, cached) {
       abort.abort();
       return;
     }
-    await cache.put(url(APP), response);
+    const body = new Uint8Array(await response.arrayBuffer());
+    if (!isApp(body)) return;
+    const stored = new Headers(response.headers);
+    for (const h of ['content-encoding', 'content-length', 'transfer-encoding']) stored.delete(h);
+    await cache.put(url(APP), new Response(body, { status: 200, statusText: 'OK', headers: stored }));
     await cache.delete(url(LIGHT)); // made from the previous copy (it wouldn't be served anyway)
     for (const client of await self.clients.matchAll()) client.postMessage({ type: 'firefox-html-update' });
   })().catch(() => {}).finally(() => { checking = null; });
