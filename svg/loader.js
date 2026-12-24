@@ -381,7 +381,7 @@ async function newVersion(sig, kept, progress) {
 async function openCache() {
   try { return await caches.open(CACHE); } catch { return null; } // none on file:// and some hosts
 }
-async function keep(cache, sig, body) {
+async function keep(cache, sig, body, again) {
   if (!cache) return;
   try {
     const headers = { 'Content-Type': 'text/html', 'X-Sha256': sig.sha256 };
@@ -390,6 +390,18 @@ async function keep(cache, sig, body) {
     await cache.put(KEY(), new Response(body, { headers }));
     if (!TEST) await cache.delete(OTHER_KEY()).catch(() => {}); // the other branch's copy isn't needed now
   } catch (e) {
+    // Patch 78: no room for the new copy beside the old one, on a nearly full device. The old version
+    // opened again each time, and each time the update was downloaded again. With the old one gone it
+    // fits, if the browser says so.
+    if (!again && e?.name === 'QuotaExceededError') {
+      const old = await cache.match(KEY()).catch(() => null), size = (body.size ?? body.length) * 1.05;
+      const { quota = 0, usage = 0 } = await navigator.storage?.estimate?.().catch(() => ({})) || {};
+      const freed = old ? await old.blob().then((b) => b.size, () => size) : 0;
+      if (old && quota - usage + freed > size) {
+        await cache.delete(KEY()).catch(() => {});
+        return keep(cache, sig, body, true);
+      }
+    }
     console.warn('[proxyfox.svg] not kept on this device:', e?.message || e);
   }
 }
@@ -510,7 +522,8 @@ async function registerAppWorker() {
     const reg = await navigator.serviceWorker.register(new URL('loader-sw.js', location.href), { scope });
     if (globalThis.crossOriginIsolated) { sessionStorage.removeItem(FLAG); return; }
     if (reloadedJustNow()) { sessionStorage.removeItem(FLAG); return; } // reloaded once already
-    await navigator.serviceWorker.ready;
+    // Patch 78: a filter that lets one of the worker's files hang kept this waiting, with an empty page.
+    await Promise.race([navigator.serviceWorker.ready, new Promise((r) => setTimeout(r, 5000))]);
     if (!reg.active) return;
     sessionStorage.setItem(FLAG, String(Date.now()));
     location.reload();
@@ -543,7 +556,7 @@ addEventListener('message', async (e) => {
     const cache = await openCache();
     await notOlder(sig, cache);
     const kept = await keptCopy(cache);
-    let body = kept && kept.headers.get('X-Sha256') === sig.sha256 ? await kept.blob() : null;
+    let body = kept && kept.headers.get('X-Sha256') === sig.sha256 ? await kept.blob().catch(() => null) : null;
     if (!body) {
       body = await newVersion(sig, kept && await keptCopy(cache), (n, total) => progress(n, total || sig.size));
       await keep(cache, sig, body);
@@ -615,9 +628,13 @@ async function start() {
   void reportOpen();
   const cache = await openCache();
   const kept = await keptCopy(cache);
-  if (kept) {
+  // Patch 78: a kept copy the browser can't read any more ended it here, with an empty page at every
+  // open. It's thrown out, and Proxyfox is downloaded as the first time.
+  const copy = await kept?.blob().catch((e) => { console.warn("[proxyfox.svg] the kept copy can't be read:", e?.message || e); return null; });
+  if (kept && !copy) await cache.delete(KEY()).catch(() => {});
+  if (copy) {
     progressBar(1, 1);
-    await show(await kept.blob(), kept.headers.get('X-Sha256') || '');
+    await show(copy, kept.headers.get('X-Sha256') || '');
     // A newer signed file for the next open, in the background (Update now in Proxyfox uses it).
     background = (async () => {
       const sig = await notOlder(await latestSignature(), cache);

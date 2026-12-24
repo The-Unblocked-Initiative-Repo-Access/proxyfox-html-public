@@ -287,10 +287,13 @@ for (let i = 0, n = ico.readUInt16LE(4); i < n; i++) {
 }
 if (!icons.length) fail('favicon.ico has no PNG image for the app icon');
 const b = manifest.build || {};
-// The last number is the bundle's own revision for the same proxyfox.html build: raise it when
-// iwa/ changes without a new proxyfox.html, or installed copies would not take the new bundle.
-const IWA_REVISION = 0;
-const version = `${b.update?.id ?? 0}.${(b.date || '1970-01-01').replace(/-/g, '')}.${IWA_REVISION}`;
+// The last number is the bundle's own revision for the same proxyfox.html build. Patch 78: one more
+// than the last build's (update.json). It had to be raised by hand when iwa/ changed without a new
+// proxyfox.html, and wasn't, so installed copies never took what had changed.
+const release = `${b.update?.id ?? 0}.${(b.date || '1970-01-01').replace(/-/g, '')}.`;
+let last = '';
+try { last = JSON.parse(fs.readFileSync(path.join(ROOT, 'update.json'), 'utf8')).versions[0].version; } catch {}
+const version = release + (last.startsWith(release) ? Number(last.slice(release.length)) + 1 : 0);
 // The app's name as people see it (update 95): "Proxyfox" spelled with a Cyrillic "о" (U+043E)
 // in place of the Latin "o", like the page's title, so a filter searching for "proxy" doesn't find it.
 const appName = (b.brandName || 'Proxyfox').replace(/(pr)(o)(xyfox)/gi, (m, a, o, c) => a + (o === 'O' ? 'О' : 'о') + c);
