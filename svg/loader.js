@@ -88,7 +88,10 @@ function race(queue, name, progress, range) {
         live.delete(relay);
         if (ctrl.signal.aborted && winner !== relay) return; // lost the race
         last = e;
-        if (!/GitHub answered/.test(String(e?.message))) failed.add(relay); // GitHub's own answer isn't the relay's fault
+        // GitHub's own answer isn't the relay's fault, except "too many requests" and the like: GitHub
+        // counts per address, and a relay's is shared by everyone on it. The others weren't tried then, so where
+        // only relays reach GitHub nothing was downloaded.
+        if (!/GitHub answered (?!403|429|5\d\d)/.test(String(e?.message))) failed.add(relay);
         console.warn(`[proxyfox.svg] ${name} not through ${relay}: ${e?.message || e}`);
         if (winner === relay) finish({ retry: true, last }); // failed after it connected: race the rest again
         else if (!winner && !live.size) finish({ last }); // none of them connected
@@ -231,11 +234,15 @@ async function get(name, progress, range) {
 }
 
 // The newest signature, checked. Asked for with a fresh address each time, so no cache answers.
-async function latestSignature() {
+async function latestSignature(cache = null) {
   try {
     return await branchSignature();
   } catch (e) {
     if (!beta()) throw e;
+    // A device that has the beta keeps it. For a minute or so after each new beta it isn't signed yet
+    // (release/status.mjs): a Proxyfox opened then downloaded the stable version, deleted its beta and opened
+    // several updates back the next time.
+    if (await cache?.match(KEY()).catch(() => null)) throw new Error(`the new beta version isn't ready yet (${e?.message || e})`);
     console.warn(`[proxyfox.svg] the beta version couldn't be had (${e?.message || e}): the stable version this time`);
     betaFailed = true;
     return branchSignature();
@@ -487,13 +494,18 @@ async function lighten(full) {
 }
 
 let running = ''; // the SHA-256 of the proxyfox.html the frame runs
+let shown = ''; // the address of the page in the frame
 async function show(body, sha256 = '') {
   const frame = $('pf-frame');
   const full = body instanceof Blob ? body : new Blob([body], { type: 'text/html' });
-  const old = frame.src;
+  const old = shown;
   running = sha256;
-  frame.src = URL.createObjectURL(await lighten(full));
-  if (old.startsWith('blob:')) setTimeout(() => URL.revokeObjectURL(old), 10000);
+  shown = URL.createObjectURL(await lighten(full));
+  // In place of the old page, not after it. As a step of its own in the tab's history, the
+  // browser's Back went to the old page after an update, whose address is gone ("Your file couldn't be accessed").
+  if (old) frame.contentWindow.location.replace(shown);
+  else frame.src = shown;
+  if (old) setTimeout(() => URL.revokeObjectURL(old), 10000);
   frame.addEventListener('load', () => {
     $('pf-progress').style.display = 'none';
     try { frame.focus(); } catch {}
@@ -546,14 +558,19 @@ addEventListener('message', async (e) => {
   if (e.source !== frame.contentWindow || e.data?.type !== 'proxyfox-update' || updating) return;
   const tell = (m) => { try { frame.contentWindow?.postMessage(m, '*'); } catch {} };
   updating = true;
+  // Every relay gets another chance. Opened without a network (the installed loader), the check at
+  // the start had marked them all as failed for as long as the page was open, so Update now failed later too
+  // where only the relays reach GitHub.
+  failed.clear();
   tell({ type: 'proxyfox-update-started' });
   try {
     const progress = (got, total) => tell({ type: 'proxyfox-update-progress', got, total });
     backgroundProgress = progress;
     await background; // a download already going: let it finish instead of starting a second
-    const sig = await latestSignature();
-    if (sig.sha256 === running) { tell({ type: 'proxyfox-update-none' }); return; }
+    betaFailed = false; // asked for again, not given up on until the page is reloaded
     const cache = await openCache();
+    const sig = await latestSignature(cache);
+    if (sig.sha256 === running) { tell({ type: 'proxyfox-update-none' }); return; }
     await notOlder(sig, cache);
     const kept = await keptCopy(cache);
     let body = kept && kept.headers.get('X-Sha256') === sig.sha256 ? await kept.blob().catch(() => null) : null;
@@ -637,7 +654,7 @@ async function start() {
     await show(copy, kept.headers.get('X-Sha256') || '');
     // A newer signed file for the next open, in the background (Update now in Proxyfox uses it).
     background = (async () => {
-      const sig = await notOlder(await latestSignature(), cache);
+      const sig = await notOlder(await latestSignature(cache), cache);
       if (sig.sha256 !== kept.headers.get('X-Sha256')) {
         const old = await keptCopy(cache); // kept was read to start it: read again
         await keep(cache, sig, await newVersion(sig, old, (n, total) => backgroundProgress?.(n, total)));

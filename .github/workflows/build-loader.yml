@@ -22,6 +22,11 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v5
+        with:
+          # The branch (or the beta tag) as it is now, not as it was at the push that started this. A
+          # run that waited for the one before didn't have its commit, and the two couldn't be put together:
+          # the loader stayed as it was.
+          ref: ${{ github.ref }}
       - uses: actions/setup-node@v5
         with:
           node-version: 22
@@ -34,4 +39,13 @@ jobs:
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add loader.svg loader.html
           git commit -m "Build the loader (${GITHUB_SHA::7})"
-          git push
+          # A push that also changes svg/sign.mjs, proxyfox.html or iwa/ starts those workflows too, and one of
+          # their commits can come first. This only pushed once, and the loader stayed as it was (as in iwa.yml).
+          for i in 1 2 3 4 5; do
+            if git push; then exit 0; fi
+            echo "push rejected; rebasing onto the latest main and retrying ($i)"
+            git fetch origin main
+            git rebase origin/main || { git rebase --abort; echo "::error::the loader could not be rebased onto main"; exit 1; }
+            sleep $((RANDOM % 5 + 2))
+          done
+          echo "::error::could not push the loader after several retries"; exit 1

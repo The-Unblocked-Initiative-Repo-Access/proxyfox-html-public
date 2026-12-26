@@ -1,8 +1,8 @@
 // sw.js: makes the website an installable app (PWA) that opens from this device.
 //
 // This copy is for the public site (proxyfox-html-public, pr0xyfox.dev), which hosts proxyfox.svg,
-// proxyfox.html and this file only: version.json and wisps.json come from the main website
-// (REMOTE), and the app's manifest and icons aren't here.
+// proxyfox.html and this file only: wisps.json comes from the main website (REMOTE), and the
+// app's manifest and icons aren't here.
 //
 // proxyfox.html is one 77 MB file. This service worker keeps it, and the app's few small
 // files, in the browser's Cache Storage, so opening the app reads it from disk instead of
@@ -21,10 +21,12 @@ const APP = 'proxyfox.html';
 // The app's address before it was renamed: old links, and apps installed from it, open APP.
 const OLD_APP = 'firefox.html';
 const FILES = ['./', APP];
-// Read from the main website at every request (it allows other sites to read them): what Check for
-// updates and the relay list read. Not kept on the device.
+// Read from the main website at every request (it allows other sites to read them): what the relay
+// list reads. Not kept on the device. Version.json isn't one of them any more. This site has
+// its own since update 92, and the main website's is days ahead: Check for updates offered updates this
+// site doesn't have, and Update now reloaded the same version each time.
 const REMOTE = 'https://proxyfox.codedbyzach.com/';
-const REMOTE_FILES = ['version.json', 'wisps.json'];
+const REMOTE_FILES = ['wisps.json'];
 const url = (file) => new URL(file, self.registration.scope).href;
 const version = (response) => response?.headers.get('etag') || response?.headers.get('last-modified') || '';
 // The light copy: proxyfox.html without the Base64 of the engine files this device keeps

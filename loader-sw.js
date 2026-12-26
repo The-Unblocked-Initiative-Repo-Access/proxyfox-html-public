@@ -55,9 +55,11 @@ self.addEventListener('fetch', (event) => {
     const timer = new Promise((resolve) => setTimeout(resolve, NETWORK_WAIT, null));
     const first = await Promise.race([fromNetwork.catch(() => null), timer]);
     // Always with the isolation headers, also from hosts that send none (GitHub Pages, CDNs).
-    if (first) return isolate(first);
+    // Not a site that is down (5xx) or over its limit (429): its error page opened instead of the
+    // kept loader, which needs nothing from that site.
+    if (first && first.status < 500 && first.status !== 429) return isolate(first);
     const kept = await cache.match(key);
     if (kept) return isolate(kept);
-    return isolate(await fromNetwork); // nothing kept yet: wait for the network after all
+    return isolate(first || await fromNetwork); // nothing kept yet: wait for the network after all
   })());
 });
