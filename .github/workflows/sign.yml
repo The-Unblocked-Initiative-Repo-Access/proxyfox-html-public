@@ -18,7 +18,7 @@ permissions:
   contents: write
 
 concurrency:
-  group: sign-proxyfox
+  group: sign-proxyfox-${{ github.ref }} # main's run isn't dropped for the beta tag's (one waits at a time)
   cancel-in-progress: false
 
 jobs:
@@ -26,6 +26,11 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v5
+        with:
+          # The branch (or the beta tag) as it is now, not as it was at the push that started this. A
+          # run that waited for the one before didn't have its commit, and the two couldn't be put together:
+          # the newest proxyfox.html stayed without a signature, and no loader took it.
+          ref: ${{ github.ref }}
       - name: Sign
         env:
           PROXYFOX_SIGNING_KEY: ${{ secrets.PROXYFOX_SIGNING_KEY }}

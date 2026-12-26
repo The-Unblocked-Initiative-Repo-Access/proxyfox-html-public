@@ -247,6 +247,14 @@ app = onceOf(app, [
   ['const block2 = document.querySelector(\'script[data-asset="mpl-source.zip"]\');\n  if (!block2?.firstChild) return;\n  const bytes = await base64ToBytes(block2.textContent);',
     'const bytes = await iwaAsset("mpl-source.zip");'],
 ], 'MPL source download');
+// The worker behind video calls and game streams was made from a blob: URL, which the app's CSP
+// doesn't run (script-src 'self'), so neither ever connected here. It is a file of the bundle now.
+if (assets.has('webrtc-worker.js')) {
+  const packed = assets.get('webrtc-worker.js');
+  js('/engine/webrtc-worker.js', manifest.assets['webrtc-worker.js'].compression === 'zstd' ? zstdDecode(packed) : packed);
+  app = once(app, 'const code = await pageData("webrtc-worker.js");\n    rtc = new WispRTC(URL.createObjectURL(new Blob([code], { type: "text/javascript" })));',
+    'rtc = new WispRTC("/engine/webrtc-worker.js");', 'calls and game streams worker');
+}
 js('/app.js', app);
 js('/boot.js', fs.readFileSync(path.join(HERE, 'boot.js'), 'utf8'));
 for (const [name, bytes] of assets) files.set(`/assets/${name}`, [bytes, 'application/octet-stream']);
