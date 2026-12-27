@@ -1,20 +1,20 @@
 {
   "format": 1,
   "file": "proxyfox.html",
-  "buildId": "0080869f0b0bdce0",
+  "buildId": "ecf01b0bdeab82e7",
   "date": "2026-12-27",
-  "size": 49945925,
-  "sha256": "482a2027e4fa24691187543577a243ac3eae51e73e6db752c35ad61dfa21f39f",
+  "size": 49946008,
+  "sha256": "339754ced6a227db1cd98f1c2e66e95d3d97fa7149ae5d65389a2458319b706c",
   "update": {
-    "id": 175,
+    "id": 176,
     "date": "2026-12-26",
-    "name": "Cloud games get your IPv4 address"
+    "name": "now.gg through the YouTube relays"
   },
   "parts": [
     {
       "at": 0,
       "len": 366114,
-      "sha256": "f5830f909922ec26066332dea3ac6e644ade6f128a29069fd67e085b26c0070b"
+      "sha256": "c704e9dc65148855aad83a4cb68fd428c8ab0d3e37ab3d31ed72911f3a65ca4d"
     },
     {
       "at": 366114,
@@ -963,11 +963,19 @@
     },
     {
       "at": 49179807,
-      "len": 766118,
-      "sha256": "8ba35b97a6f93bea277e518548ed939288e6bf8e06e9ff171d61ecc16c0869c5"
+      "len": 766201,
+      "sha256": "8ac2d550e6bba8d78516bdf619af5b1526504e5faab51c0f0f917a225608ce0c"
     }
   ],
   "updates": [
+    {
+      "id": 176,
+      "date": "2026-12-26",
+      "name": "now.gg through the YouTube relays",
+      "changes": [
+        "now.gg and nowgg.fun now load through the same fast relays as YouTube and Discord, so they see that relay's address instead of yours. Game streams still go through your normal relay."
+      ]
+    },
     {
       "id": 175,
       "date": "2026-12-26",
