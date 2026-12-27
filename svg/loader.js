@@ -160,7 +160,9 @@ function fastestRelay(list) {
       if (won) return;
       won = true;
       queue.length = 0;
-      saveRelayStats(results);
+      // Without an answer at all it's this network (offline, a Wi-Fi sign-in page), not the relays: one opening without
+      // a network had them all down as dead for a week, and the next downloads took whichever came first.
+      if (relay) saveRelayStats(results);
       if (relay) console.log(`[proxyfox.svg] relay race: ${relay} answered first, in ${Math.round(performance.now() - t0)} ms, of ${total} relays`);
       else console.warn(`[proxyfox.svg] none of the ${total} relays answered`);
       resolve(relay);
@@ -188,6 +190,7 @@ async function checkAllRelays() {
   const todo = relays().filter((u) => { const st = stats[u]; return !st || now - (st.at || 0) > (st.ms >= 0 ? RELAY_RETEST : RELAY_RETEST_DEAD); });
   for (let i = 0; i < todo.length; i += 2) {
     const batch = await Promise.all(todo.slice(i, i + 2).map((u) => new Promise((r) => tryRelay(u, r))));
+    if (!navigator.onLine) return; // they didn't fail, the network went
     saveRelayStats(Object.fromEntries(batch.map((r) => [r.relay, { ms: r.ms, at: Date.now() }])));
     await new Promise((r) => setTimeout(r, 1000));
   }
