@@ -1,16 +1,16 @@
 {
  "format": 1,
  "file": "proxyfox.html",
- "sha256": "482a2027e4fa24691187543577a243ac3eae51e73e6db752c35ad61dfa21f39f",
- "size": 49945925,
- "signature": "ttjydszzMRVvVWaUrypCfXmPGrp/kVmWK5By2oG8WYItmk3CtWLgndsToWnP/3aHihL+dT+fJeHUot97CdlGig==",
- "signed": "2026-12-27T00:10:38.151Z",
- "signedSignature": "Pl8zgl6esEzr+h1qntjF6nX+YQXOqBjlFIQPihLBC7ykl0XNgDtHRxxWsHsEJFZIuZXuWluNYz4R46OumbrLzQ==",
+ "sha256": "339754ced6a227db1cd98f1c2e66e95d3d97fa7149ae5d65389a2458319b706c",
+ "size": 49946008,
+ "signature": "K77003eaXSBzgoypuDaLmfvBr07ulXKiC2xb9pBZPlh60T5qQDMkBLv95FxYZQD+ogr+sHUdrTkePk4Aa2nJ5A==",
+ "signed": "2026-12-27T00:48:08.022Z",
+ "signedSignature": "vW5Fiv+hqjnYgwMdU1fb8hlQXcu1HSYXdjoTeUdJ/oiNJPkPkwG/vnLx2WK/pmz74VodkJKatKzgZppr1GcQZQ==",
  "parts": [
   {
    "at": 0,
    "len": 366114,
-   "sha256": "f5830f909922ec26066332dea3ac6e644ade6f128a29069fd67e085b26c0070b"
+   "sha256": "c704e9dc65148855aad83a4cb68fd428c8ab0d3e37ab3d31ed72911f3a65ca4d"
   },
   {
    "at": 366114,
@@ -959,8 +959,8 @@
   },
   {
    "at": 49179807,
-   "len": 766118,
-   "sha256": "8ba35b97a6f93bea277e518548ed939288e6bf8e06e9ff171d61ecc16c0869c5"
+   "len": 766201,
+   "sha256": "8ac2d550e6bba8d78516bdf619af5b1526504e5faab51c0f0f917a225608ce0c"
   }
  ]
 }
