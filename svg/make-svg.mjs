@@ -52,6 +52,10 @@ const bundle = await build({
 // keys stay as they are (only the whole word, not part of a longer name). proxyfox.html does the
 // same for its own page (resources/pack.mjs in the private repository).
 const TITLE = 'Prоxyfox';
+// What Proxyfox may use in the loader's frame. On a website the frame is of the same site and may use all of it anyway; in
+// a loader opened from disk it isn't, and what this doesn't name is refused: the camera and the microphone, sharing the
+// screen, game controllers, and keeping the screen on.
+const ALLOW = 'cross-origin-isolated; clipboard-read; clipboard-write; fullscreen; geolocation; autoplay; publickey-credentials-create; publickey-credentials-get; camera; microphone; display-capture; gamepad; screen-wake-lock';
 const loaderJs = bundle.outputFiles[0].text.replace(/(?<![\w$-])Proxyfox(?![\w$])/g, TITLE);
 // Inside CDATA only "]]>" can end the script early: split it across two CDATA sections.
 const js = loaderJs.replace(/]]>/g, ']]]]><![CDATA[>');
@@ -67,7 +71,7 @@ const svg = `<?xml version="1.0" encoding="UTF-8"?>
   <title>${TITLE}</title>
   <foreignObject x="0" y="0" width="100%" height="100%">
     <xhtml:iframe id="pf-frame"
-      allow="cross-origin-isolated; clipboard-read; clipboard-write; fullscreen; geolocation; autoplay; publickey-credentials-create; publickey-credentials-get"
+      allow="${ALLOW}"
       style="position:absolute;inset:0;width:100%;height:100%;border:0;margin:0;padding:0;display:block;background:#131211;"></xhtml:iframe>
     <xhtml:div id="pf-progress" style="position:absolute;inset:0;display:none;flex-direction:column;align-items:center;justify-content:center;gap:10px;background:#131211;color:#ecebe8;font:600 14px/1 system-ui,-apple-system,'Segoe UI',Roboto,sans-serif;font-variant-numeric:tabular-nums;">
       <xhtml:div style="width:min(260px,70vw);height:4px;border-radius:2px;background:#2c2b29;overflow:hidden;"><xhtml:div id="pf-bar" style="height:100%;width:0;background:#7bd648;transition:width .2s;"></xhtml:div></xhtml:div>
@@ -101,7 +105,7 @@ const html = `<!doctype html>
 </head>
 <body>
 <iframe id="pf-frame"
-  allow="cross-origin-isolated; clipboard-read; clipboard-write; fullscreen; geolocation; autoplay; publickey-credentials-create; publickey-credentials-get"
+  allow="${ALLOW}"
   style="position:fixed;inset:0;width:100%;height:100%;border:0;margin:0;padding:0;display:block;background:#131211;"></iframe>
 <div id="pf-progress" style="position:fixed;inset:0;display:none;flex-direction:column;align-items:center;justify-content:center;background:#131211;">
   <div style="width:min(260px,70vw);height:4px;border-radius:2px;background:#2c2b29;overflow:hidden;"><div id="pf-bar" style="height:100%;width:0;background:#7bd648;transition:width .2s;"></div></div>
