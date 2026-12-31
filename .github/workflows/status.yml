@@ -1,6 +1,7 @@
-# Updates the release status in the #updates Discord channel after every push to main here (and after
-# the sign and loader-build workflows, whose own commits can't start workflows): it runs the private
-# repository's Release status workflow (release.yml), which reads production from this repository.
+# Updates the release status in the #updates Discord channel, once for every push to main here: it runs
+# the private repository's Release status workflow (release.yml), which reads production from this
+# repository. Not after Sign or Build the loader: they only add proxyfox.html.sig and the loader, which
+# the status doesn't read, and each extra run costs the private repository a minute or two.
 #
 # Repository secret (Settings > Secrets and variables > Actions):
 #   STATUS_TOKEN  a fine-grained GitHub token, resource owner The-Unblocked-Initiative-Repo-Access,
@@ -10,9 +11,6 @@ name: Release status
 on:
   push:
     branches: [main]
-  workflow_run:
-    workflows: [Sign proxyfox.html, Build the loader]
-    types: [completed]
   workflow_dispatch:
 
 permissions: {}
